@@ -3,6 +3,11 @@ import { Link } from "react-router-dom";
 import { Target, Eye, Heart, Star, ArrowRight, Linkedin, Twitter } from "lucide-react";
 import { Layout } from "@/components/layout/Layout";
 import { Button } from "@/components/ui/button";
+import teamCollaboration from "@/assets/team-collaboration.jpg";
+import teamMember1 from "@/assets/team-member-1.jpg";
+import teamMember2 from "@/assets/team-member-2.jpg";
+import teamMember3 from "@/assets/team-member-3.jpg";
+import teamMember4 from "@/assets/team-member-4.jpg";
 
 const values = [
   {
@@ -32,21 +37,25 @@ const team = [
     name: "Tendai Moyo",
     role: "Founder & CEO",
     bio: "15+ years in IT consulting and business strategy across Africa.",
+    image: teamMember1,
   },
   {
     name: "Grace Chirwa",
     role: "Head of Operations",
     bio: "Expert in email systems and domain management solutions.",
+    image: teamMember2,
   },
   {
     name: "Michael Ncube",
     role: "Lead Consultant",
     bio: "Specialist in digital transformation and software architecture.",
+    image: teamMember3,
   },
   {
     name: "Lisa Dube",
     role: "Client Success Manager",
     bio: "Dedicated to ensuring exceptional client experiences.",
+    image: teamMember4,
   },
 ];
 
@@ -126,24 +135,26 @@ const About = () => {
               whileInView={{ opacity: 1, x: 0 }}
               viewport={{ once: true }}
               transition={{ duration: 0.5 }}
-              className="bg-gradient-to-br from-primary/10 to-primary/5 rounded-3xl p-8 md:p-12"
+              className="relative"
             >
-              <div className="grid grid-cols-2 gap-8">
-                <div className="text-center">
-                  <div className="text-4xl md:text-5xl font-bold text-primary mb-2">500+</div>
-                  <div className="text-sm text-muted-foreground">Happy Clients</div>
-                </div>
-                <div className="text-center">
-                  <div className="text-4xl md:text-5xl font-bold text-primary mb-2">5+</div>
-                  <div className="text-sm text-muted-foreground">Years Experience</div>
-                </div>
-                <div className="text-center">
-                  <div className="text-4xl md:text-5xl font-bold text-primary mb-2">99.9%</div>
-                  <div className="text-sm text-muted-foreground">Uptime</div>
-                </div>
-                <div className="text-center">
-                  <div className="text-4xl md:text-5xl font-bold text-primary mb-2">24/7</div>
-                  <div className="text-sm text-muted-foreground">Support</div>
+              <div className="rounded-3xl overflow-hidden shadow-xl">
+                <img
+                  src={teamCollaboration}
+                  alt="Kuber team collaborating on solutions"
+                  className="w-full h-auto object-cover"
+                />
+              </div>
+              {/* Floating stats card */}
+              <div className="absolute -bottom-6 -right-6 bg-card rounded-2xl p-6 shadow-lg border border-border">
+                <div className="grid grid-cols-2 gap-6">
+                  <div className="text-center">
+                    <div className="text-3xl font-bold text-primary">500+</div>
+                    <div className="text-xs text-muted-foreground">Happy Clients</div>
+                  </div>
+                  <div className="text-center">
+                    <div className="text-3xl font-bold text-primary">5+</div>
+                    <div className="text-xs text-muted-foreground">Years</div>
+                  </div>
                 </div>
               </div>
             </motion.div>
@@ -270,10 +281,12 @@ const About = () => {
                 variants={itemVariants}
                 className="bg-card rounded-2xl p-6 border border-border text-center"
               >
-                <div className="w-20 h-20 rounded-full bg-gradient-to-br from-primary/20 to-primary/10 flex items-center justify-center mx-auto mb-4">
-                  <span className="text-2xl font-bold text-primary">
-                    {member.name.split(' ').map(n => n[0]).join('')}
-                  </span>
+                <div className="w-24 h-24 rounded-full overflow-hidden mx-auto mb-4 border-4 border-primary/20">
+                  <img
+                    src={member.image}
+                    alt={member.name}
+                    className="w-full h-full object-cover"
+                  />
                 </div>
                 <h3 className="text-lg font-semibold text-foreground">{member.name}</h3>
                 <p className="text-sm text-primary mb-2">{member.role}</p>
