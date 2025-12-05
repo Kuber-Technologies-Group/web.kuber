@@ -1,12 +1,16 @@
 import { motion } from "framer-motion";
 import { Link } from "react-router-dom";
 import { 
-  Mail, Globe, Code, Briefcase, ArrowRight, Check, 
+  Mail, Globe, Code, Briefcase, ArrowRight, 
   Server, Shield, Headphones, Zap, Database, Settings,
   TrendingUp, Users, Target, Lightbulb
 } from "lucide-react";
 import { Layout } from "@/components/layout/Layout";
 import { Button } from "@/components/ui/button";
+import emailHostingImg from "@/assets/email-hosting.jpg";
+import domainImg from "@/assets/domain-global.jpg";
+import itConsultingImg from "@/assets/it-consulting.jpg";
+import businessAdvisoryImg from "@/assets/business-advisory.jpg";
 
 const services = [
   {
@@ -15,6 +19,7 @@ const services = [
     color: "from-blue-500 to-cyan-500",
     title: "Email Hosting Services",
     description: "Professional business email solutions that help you communicate with confidence and credibility.",
+    image: emailHostingImg,
     features: [
       { icon: Server, text: "Custom domain emails (you@yourcompany.com)" },
       { icon: Shield, text: "Advanced spam & virus protection" },
@@ -30,6 +35,7 @@ const services = [
     color: "from-emerald-500 to-teal-500",
     title: "Domain Purchase & Resale",
     description: "Secure your online identity with our comprehensive domain services. From registration to resale, we've got you covered.",
+    image: domainImg,
     features: [
       { icon: Globe, text: "Wide range of TLDs (.com, .co.zw, .org, etc.)" },
       { icon: Shield, text: "Secure domain transfers" },
@@ -45,6 +51,7 @@ const services = [
     color: "from-violet-500 to-purple-500",
     title: "IT & Software Consulting",
     description: "Transform your business with expert technology guidance. We help you make smart decisions about systems and software.",
+    image: itConsultingImg,
     features: [
       { icon: Database, text: "System architecture & design" },
       { icon: Code, text: "Software development guidance" },
@@ -60,6 +67,7 @@ const services = [
     color: "from-orange-500 to-amber-500",
     title: "Business Advisory",
     description: "Strategic guidance to help your business grow. From planning to execution, we're your trusted partner.",
+    image: businessAdvisoryImg,
     features: [
       { icon: Target, text: "Business strategy development" },
       { icon: TrendingUp, text: "Digital growth planning" },
@@ -125,45 +133,60 @@ const Services = () => {
               viewport={{ once: true }}
               className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center"
             >
-              {/* Content */}
-              <motion.div variants={itemVariants} className={index % 2 === 1 ? "lg:order-2" : ""}>
-                <div
-                  className={`w-16 h-16 rounded-2xl bg-gradient-to-br ${service.color} flex items-center justify-center mb-6`}
-                >
-                  <service.icon className="w-8 h-8 text-white" />
+              {/* Image */}
+              <motion.div
+                variants={itemVariants}
+                className={index % 2 === 1 ? "lg:order-2" : ""}
+              >
+                <div className="relative">
+                  <div className="rounded-3xl overflow-hidden shadow-xl">
+                    <img
+                      src={service.image}
+                      alt={service.title}
+                      className="w-full h-[400px] object-cover"
+                    />
+                  </div>
+                  {/* Floating icon badge */}
+                  <div
+                    className={`absolute -bottom-4 ${index % 2 === 1 ? '-left-4' : '-right-4'} w-20 h-20 rounded-2xl bg-gradient-to-br ${service.color} flex items-center justify-center shadow-lg`}
+                  >
+                    <service.icon className="w-10 h-10 text-white" />
+                  </div>
                 </div>
+              </motion.div>
+
+              {/* Content */}
+              <motion.div variants={itemVariants} className={index % 2 === 1 ? "lg:order-1" : ""}>
                 <h2 className="text-3xl md:text-4xl font-bold text-foreground mb-4">
                   {service.title}
                 </h2>
                 <p className="text-lg text-muted-foreground mb-8">
                   {service.description}
                 </p>
+                
+                {/* Features grid */}
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 mb-8">
+                  {service.features.map((feature) => (
+                    <div
+                      key={feature.text}
+                      className="flex items-start gap-3 p-3 rounded-xl bg-card border border-border"
+                    >
+                      <div className="w-8 h-8 rounded-lg bg-primary/10 flex items-center justify-center flex-shrink-0">
+                        <feature.icon className="w-4 h-4 text-primary" />
+                      </div>
+                      <span className="text-sm text-foreground">
+                        {feature.text}
+                      </span>
+                    </div>
+                  ))}
+                </div>
+
                 <Button size="lg" asChild>
                   <Link to="/contact">
                     Request Consultation
                     <ArrowRight className="w-5 h-5" />
                   </Link>
                 </Button>
-              </motion.div>
-
-              {/* Features */}
-              <motion.div
-                variants={itemVariants}
-                className={`grid grid-cols-1 sm:grid-cols-2 gap-4 ${index % 2 === 1 ? "lg:order-1" : ""}`}
-              >
-                {service.features.map((feature) => (
-                  <div
-                    key={feature.text}
-                    className="flex items-start gap-3 p-4 rounded-xl bg-card border border-border"
-                  >
-                    <div className="w-10 h-10 rounded-lg bg-primary/10 flex items-center justify-center flex-shrink-0">
-                      <feature.icon className="w-5 h-5 text-primary" />
-                    </div>
-                    <span className="text-sm text-foreground font-medium">
-                      {feature.text}
-                    </span>
-                  </div>
-                ))}
               </motion.div>
             </motion.div>
           </div>
