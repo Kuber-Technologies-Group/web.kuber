@@ -4,6 +4,7 @@ import { motion, AnimatePresence } from "framer-motion";
 import { Menu, X } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
+import kuberLogo from "@/assets/kuber-logo.svg";
 
 const navLinks = [
   { href: "/", label: "Home" },
@@ -23,15 +24,10 @@ export function Navbar() {
         <div className="flex items-center justify-between h-16 md:h-20">
           {/* Logo */}
           <Link to="/" className="flex items-center gap-2">
-            <div className="w-10 h-10 rounded-xl bg-primary flex items-center justify-center">
-              <span className="text-primary-foreground font-bold text-xl">K</span>
-            </div>
-            <div className="flex flex-col">
-              <span className="font-bold text-xl text-foreground">Kuber</span>
-              <span className="text-[10px] text-muted-foreground -mt-1 hidden sm:block">
-                Empowering Smart Business Growth
-              </span>
-            </div>
+            <img src={kuberLogo} alt="Kuber Logo" className="h-10 w-auto" />
+            <span className="text-[10px] text-muted-foreground hidden sm:block">
+              Empowering Smart Business Growth
+            </span>
           </Link>
 
           {/* Desktop Navigation */}
