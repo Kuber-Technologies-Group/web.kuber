@@ -23,7 +23,7 @@ export function Navbar() {
       <nav className="container-custom">
         <div className="flex items-center justify-between h-16 md:h-20">
           {/* Logo */}
-          <Link to="/" className="flex items-center gap-2">
+          <Link to="/" className="items-center gap-2">
             <img src={kuberLogo} alt="Kuber Logo" className="h-10 w-auto" />
             <span className="text-[10px] text-muted-foreground hidden sm:block">
               Empowering Smart Business Growth

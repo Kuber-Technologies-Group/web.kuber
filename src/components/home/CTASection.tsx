@@ -41,10 +41,10 @@ export function CTASection() {
             <Button
               variant="outline"
               size="xl"
-              className="border-background/30 text-background hover:bg-background/10"
+              className="border-background/30 text-foreground hover:bg-background/10"
               asChild
             >
-              <Link to="/pricing">View Pricing</Link>
+              <Link to="/pricing" >View Pricing</Link>
             </Button>
           </div>
         </motion.div>
