@@ -248,7 +248,7 @@ const About = () => {
       </section>
 
       {/* Team */}
-      <section className="section-padding bg-secondary/30">
+      {/* <section className="section-padding bg-secondary/30">
         <div className="container-custom">
           <motion.div
             initial={{ opacity: 0, y: 20 }}
@@ -303,7 +303,7 @@ const About = () => {
             ))}
           </motion.div>
         </div>
-      </section>
+      </section> */}
 
       {/* CTA */}
       <section className="section-padding bg-foreground">
