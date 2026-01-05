@@ -1,6 +1,6 @@
 import { Link } from "react-router-dom";
 import { Mail, Phone, MapPin } from "lucide-react";
-import kuberLogo from "@/assets/kuber-logo.svg";
+import kuberLogo from "@/assets/Kuber Logo K .svg";
 
 const footerLinks = {
   services: [
@@ -28,7 +28,7 @@ export function Footer() {
           {/* Brand */}
           <div className="space-y-4">
             <div className="flex items-center gap-2">
-              <img src={kuberLogo} alt="Kuber Logo" className="h-10 w-auto brightness-0 invert" />
+              <img src={kuberLogo} alt="Kuber Logo" className="h-10 w-auto" /> Kuber
             </div>
             <p className="text-xs text-background/60">
               Empowering Smart Business Growth
