@@ -1,13 +1,9 @@
 import { motion } from "framer-motion";
 import { Link } from "react-router-dom";
-import { Target, Eye, Heart, Star, ArrowRight, Linkedin, Twitter } from "lucide-react";
+import { Target, Eye, Heart, Star, ArrowRight } from "lucide-react";
 import { Layout } from "@/components/layout/Layout";
 import { Button } from "@/components/ui/button";
 import teamCollaboration from "@/assets/team-collaboration.jpg";
-import teamMember1 from "@/assets/team-member-1.jpg";
-import teamMember2 from "@/assets/team-member-2.jpg";
-import teamMember3 from "@/assets/team-member-3.jpg";
-import teamMember4 from "@/assets/team-member-4.jpg";
 
 const values = [
   {
@@ -32,33 +28,6 @@ const values = [
   },
 ];
 
-const team = [
-  {
-    name: "Tendai Moyo",
-    role: "Founder & CEO",
-    bio: "15+ years in IT consulting and business strategy across Africa.",
-    image: teamMember1,
-  },
-  {
-    name: "Grace Chirwa",
-    role: "Head of Operations",
-    bio: "Expert in email systems and domain management solutions.",
-    image: teamMember2,
-  },
-  {
-    name: "Michael Ncube",
-    role: "Lead Consultant",
-    bio: "Specialist in digital transformation and software architecture.",
-    image: teamMember3,
-  },
-  {
-    name: "Lisa Dube",
-    role: "Client Success Manager",
-    bio: "Dedicated to ensuring exceptional client experiences.",
-    image: teamMember4,
-  },
-];
-
 const containerVariants = {
   hidden: { opacity: 0 },
   visible: {
@@ -76,23 +45,26 @@ const About = () => {
   return (
     <Layout>
       {/* Hero */}
-      <section className="section-padding bg-secondary/30">
-        <div className="container-custom">
+      <section className="dark-section relative overflow-hidden">
+        <div className="absolute inset-0">
+          <div className="absolute -top-1/3 left-1/4 w-[600px] h-[600px] rounded-full bg-primary/10 blur-[100px]" />
+        </div>
+        <div className="container-custom relative z-10 section-padding">
           <motion.div
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.5 }}
             className="max-w-3xl mx-auto text-center"
           >
-            <span className="text-sm font-semibold text-primary uppercase tracking-wider">
-              About Kuber
+            <span className="text-sm font-semibold text-kuber-cyan uppercase tracking-wider">
+              About Kuber Technologies
             </span>
-            <h1 className="text-4xl md:text-5xl font-bold text-foreground mt-3 mb-6">
-              Empowering Businesses Across Africa
+            <h1 className="text-4xl md:text-5xl font-bold text-white mt-3 mb-6">
+              Empowering Businesses Through Technology
             </h1>
-            <p className="text-lg text-muted-foreground">
-              We're on a mission to deliver reliable digital solutions that empower 
-              businesses of all sizes to grow and succeed in the digital economy.
+            <p className="text-lg text-white/60">
+              A diversified technology company delivering innovative, reliable, and 
+              scalable solutions across multiple industries.
             </p>
           </motion.div>
         </div>
@@ -113,20 +85,19 @@ const About = () => {
               </h2>
               <div className="space-y-4 text-muted-foreground">
                 <p>
-                  Founded with a vision to bridge the digital gap for businesses in Africa, 
-                  Kuber has grown from a small IT consultancy to a comprehensive digital 
-                  solutions provider trusted by hundreds of organizations.
+                  Kuber Technologies was founded with a vision to bridge the digital gap 
+                  for businesses across Africa. What started as an IT consultancy has grown 
+                  into a full-service technology company trusted by hundreds of organizations.
                 </p>
                 <p>
                   We understand the unique challenges faced by businesses in our region and 
-                  have tailored our services to address these needs. From startups to 
-                  established enterprises, we've helped businesses transform their operations 
-                  through technology.
+                  have built a comprehensive suite of services — from custom software development 
+                  and IT infrastructure to digital marketing and hardware supply.
                 </p>
                 <p>
-                  Today, we're proud to be at the forefront of digital innovation, helping 
-                  businesses navigate the complexities of email hosting, domain management, 
-                  IT consulting, and strategic business advisory.
+                  Today, we're proud to be expanding across industries including agriculture, 
+                  real estate, logistics, and e-commerce, bringing the same commitment to 
+                  innovation and reliability to every sector we serve.
                 </p>
               </div>
             </motion.div>
@@ -140,11 +111,10 @@ const About = () => {
               <div className="rounded-3xl overflow-hidden shadow-xl">
                 <img
                   src={teamCollaboration}
-                  alt="Kuber team collaborating on solutions"
+                  alt="Kuber Technologies team collaborating"
                   className="w-full h-auto object-cover"
                 />
               </div>
-              {/* Floating stats card */}
               <div className="absolute -bottom-6 -right-6 bg-card rounded-2xl p-6 shadow-lg border border-border">
                 <div className="grid grid-cols-2 gap-6">
                   <div className="text-center">
@@ -178,7 +148,7 @@ const About = () => {
               </div>
               <h3 className="text-2xl font-bold text-foreground mb-4">Our Mission</h3>
               <p className="text-muted-foreground">
-                To deliver reliable, innovative digital solutions that empower businesses 
+                To deliver innovative, reliable technology solutions that empower businesses 
                 to achieve their growth objectives and thrive in an increasingly connected world.
               </p>
             </motion.div>
@@ -194,8 +164,8 @@ const About = () => {
               </div>
               <h3 className="text-2xl font-bold text-foreground mb-4">Our Vision</h3>
               <p className="text-muted-foreground">
-                To become Africa's most trusted digital consultancy brand, setting the standard 
-                for excellence in email hosting, domain services, and business technology solutions.
+                To become Africa's most trusted technology company, setting the standard 
+                for excellence across software, infrastructure, and digital solutions.
               </p>
             </motion.div>
           </div>
@@ -218,9 +188,6 @@ const About = () => {
             <h2 className="text-3xl md:text-4xl font-bold text-foreground mt-3 mb-4">
               What We Stand For
             </h2>
-            <p className="text-muted-foreground">
-              Our core values guide everything we do and shape how we serve our clients.
-            </p>
           </motion.div>
 
           <motion.div
@@ -234,7 +201,7 @@ const About = () => {
               <motion.div
                 key={value.title}
                 variants={itemVariants}
-                className="bg-card rounded-2xl p-6 border border-border text-center"
+                className="bg-card rounded-2xl p-6 border border-border text-center hover:shadow-lg transition-all duration-300"
               >
                 <div className="w-14 h-14 rounded-2xl bg-primary/10 flex items-center justify-center mx-auto mb-4">
                   <value.icon className="w-7 h-7 text-primary" />
@@ -247,67 +214,12 @@ const About = () => {
         </div>
       </section>
 
-      {/* Team */}
-      {/* <section className="section-padding bg-secondary/30">
-        <div className="container-custom">
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.5 }}
-            className="text-center max-w-2xl mx-auto mb-16"
-          >
-            <span className="text-sm font-semibold text-primary uppercase tracking-wider">
-              Our Team
-            </span>
-            <h2 className="text-3xl md:text-4xl font-bold text-foreground mt-3 mb-4">
-              Meet the Experts
-            </h2>
-            <p className="text-muted-foreground">
-              A dedicated team of professionals committed to your success.
-            </p>
-          </motion.div>
-
-          <motion.div
-            variants={containerVariants}
-            initial="hidden"
-            whileInView="visible"
-            viewport={{ once: true }}
-            className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6"
-          >
-            {team.map((member) => (
-              <motion.div
-                key={member.name}
-                variants={itemVariants}
-                className="bg-card rounded-2xl p-6 border border-border text-center"
-              >
-                <div className="w-24 h-24 rounded-full overflow-hidden mx-auto mb-4 border-4 border-primary/20">
-                  <img
-                    src={member.image}
-                    alt={member.name}
-                    className="w-full h-full object-cover"
-                  />
-                </div>
-                <h3 className="text-lg font-semibold text-foreground">{member.name}</h3>
-                <p className="text-sm text-primary mb-2">{member.role}</p>
-                <p className="text-sm text-muted-foreground mb-4">{member.bio}</p>
-                <div className="flex items-center justify-center gap-3">
-                  <a href="#" className="text-muted-foreground hover:text-primary transition-colors">
-                    <Linkedin className="w-4 h-4" />
-                  </a>
-                  <a href="#" className="text-muted-foreground hover:text-primary transition-colors">
-                    <Twitter className="w-4 h-4" />
-                  </a>
-                </div>
-              </motion.div>
-            ))}
-          </motion.div>
-        </div>
-      </section> */}
-
       {/* CTA */}
-      <section className="section-padding bg-foreground">
-        <div className="container-custom">
+      <section className="dark-section section-padding relative overflow-hidden">
+        <div className="absolute inset-0">
+          <div className="absolute bottom-0 right-1/3 w-[500px] h-[500px] rounded-full bg-primary/10 blur-[100px]" />
+        </div>
+        <div className="container-custom relative z-10">
           <motion.div
             initial={{ opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
@@ -315,17 +227,13 @@ const About = () => {
             transition={{ duration: 0.5 }}
             className="max-w-2xl mx-auto text-center"
           >
-            <h2 className="text-3xl md:text-4xl font-bold text-background mb-6">
+            <h2 className="text-3xl md:text-4xl font-bold text-white mb-6">
               Ready to Work Together?
             </h2>
-            <p className="text-lg text-background/70 mb-8">
-              Let's discuss how Kuber can help your business achieve its digital goals.
+            <p className="text-lg text-white/60 mb-8">
+              Let's discuss how Kuber Technologies can help your business achieve its goals.
             </p>
-            <Button
-              size="xl"
-              className="bg-background text-foreground hover:bg-background/90"
-              asChild
-            >
+            <Button size="xl" asChild className="shadow-glow">
               <Link to="/contact">
                 Get in Touch
                 <ArrowRight className="w-5 h-5" />

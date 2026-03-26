@@ -1,80 +1,88 @@
 import { motion } from "framer-motion";
 import { Link } from "react-router-dom";
 import { 
-  Mail, Globe, Code, Briefcase, ArrowRight, 
-  Server, Shield, Headphones, Zap, Database, Settings,
-  TrendingUp, Users, Target, Lightbulb
+  Code, Globe, Headphones, Megaphone, Monitor, ArrowRight,
+  Server, Shield, Zap, Database, Settings, Users,
+  Wifi, Cloud, HardDrive, TrendingUp, Target, Lightbulb,
+  Palette, Volume2, Mail, Smartphone
 } from "lucide-react";
 import { Layout } from "@/components/layout/Layout";
 import { Button } from "@/components/ui/button";
-import emailHostingImg from "@/assets/email-hosting.jpg";
-import domainImg from "@/assets/domain-global.jpg";
-import itConsultingImg from "@/assets/it-consulting.jpg";
-import businessAdvisoryImg from "@/assets/business-advisory.jpg";
 
-const services = [
+const serviceCategories = [
   {
-    id: "email",
-    icon: Mail,
-    color: "from-blue-500 to-cyan-500",
-    title: "Email Hosting Services",
-    description: "Professional business email solutions that help you communicate with confidence and credibility.",
-    image: emailHostingImg,
-    features: [
-      { icon: Server, text: "Custom domain emails (you@yourcompany.com)" },
-      { icon: Shield, text: "Advanced spam & virus protection" },
-      { icon: Headphones, text: "24/7 technical support" },
-      { icon: Zap, text: "99.9% uptime guarantee" },
-      { icon: Database, text: "Generous storage options" },
-      { icon: Settings, text: "Easy setup & migration assistance" },
+    id: "technology",
+    icon: Code,
+    gradient: "from-primary to-kuber-cyan",
+    title: "Technology Services",
+    description: "Custom software solutions built to drive your business forward with modern, scalable architectures.",
+    services: [
+      { icon: Code, text: "Custom Software Development" },
+      { icon: Smartphone, text: "Web & Mobile Applications" },
+      { icon: Database, text: "System Integration" },
+      { icon: Settings, text: "API Development & Management" },
+      { icon: Cloud, text: "SaaS Product Development" },
+      { icon: Shield, text: "Quality Assurance & Testing" },
     ],
   },
   {
-    id: "domains",
+    id: "infrastructure",
     icon: Globe,
-    color: "from-emerald-500 to-teal-500",
-    title: "Domain Purchase & Resale",
-    description: "Secure your online identity with our comprehensive domain services. From registration to resale, we've got you covered.",
-    image: domainImg,
-    features: [
-      { icon: Globe, text: "Wide range of TLDs (.com, .co.zw, .org, etc.)" },
-      { icon: Shield, text: "Secure domain transfers" },
-      { icon: Settings, text: "DNS management & configuration" },
-      { icon: TrendingUp, text: "Domain valuation & resale services" },
-      { icon: Zap, text: "Instant domain registration" },
-      { icon: Headphones, text: "Expert consultation on domain strategy" },
+    gradient: "from-kuber-cyan to-emerald-500",
+    title: "IT Infrastructure",
+    description: "Robust networking and hosting solutions that keep your business running 24/7 with enterprise reliability.",
+    services: [
+      { icon: Wifi, text: "Networking & LAN/WAN Setup" },
+      { icon: Mail, text: "Email & Web Hosting" },
+      { icon: Cloud, text: "Cloud Services & Migration" },
+      { icon: Server, text: "Server Setup & Management" },
+      { icon: Globe, text: "Domain Registration & DNS" },
+      { icon: Shield, text: "Cybersecurity Solutions" },
     ],
   },
   {
     id: "consulting",
-    icon: Code,
-    color: "from-violet-500 to-purple-500",
-    title: "IT & Software Consulting",
-    description: "Transform your business with expert technology guidance. We help you make smart decisions about systems and software.",
-    image: itConsultingImg,
-    features: [
-      { icon: Database, text: "System architecture & design" },
-      { icon: Code, text: "Software development guidance" },
-      { icon: TrendingUp, text: "Digital transformation roadmaps" },
-      { icon: Shield, text: "Security assessments & recommendations" },
-      { icon: Settings, text: "Technology stack optimization" },
-      { icon: Users, text: "Team training & capability building" },
+    icon: Headphones,
+    gradient: "from-violet-500 to-primary",
+    title: "Support & Consulting",
+    description: "Expert guidance and ongoing support to ensure your technology investments deliver maximum value.",
+    services: [
+      { icon: Headphones, text: "IT Support & Maintenance" },
+      { icon: Target, text: "Business Consulting" },
+      { icon: Users, text: "Professional Training" },
+      { icon: TrendingUp, text: "Digital Transformation" },
+      { icon: Lightbulb, text: "Technology Strategy" },
+      { icon: Settings, text: "Process Optimization" },
     ],
   },
   {
-    id: "advisory",
-    icon: Briefcase,
-    color: "from-orange-500 to-amber-500",
-    title: "Business Advisory",
-    description: "Strategic guidance to help your business grow. From planning to execution, we're your trusted partner.",
-    image: businessAdvisoryImg,
-    features: [
-      { icon: Target, text: "Business strategy development" },
-      { icon: TrendingUp, text: "Digital growth planning" },
-      { icon: Lightbulb, text: "Innovation & market analysis" },
-      { icon: Users, text: "SME support & mentorship" },
-      { icon: Database, text: "Process optimization" },
-      { icon: Briefcase, text: "Operational efficiency consulting" },
+    id: "digital",
+    icon: Megaphone,
+    gradient: "from-orange-500 to-rose-500",
+    title: "Digital & Media",
+    description: "Comprehensive digital marketing and media production to amplify your brand's presence and reach.",
+    services: [
+      { icon: Megaphone, text: "Digital Marketing Campaigns" },
+      { icon: Palette, text: "Branding & Identity Design" },
+      { icon: Volume2, text: "Audio, Sound & Lighting" },
+      { icon: TrendingUp, text: "SEO & Content Strategy" },
+      { icon: Globe, text: "Social Media Management" },
+      { icon: Zap, text: "Video & Media Production" },
+    ],
+  },
+  {
+    id: "hardware",
+    icon: Monitor,
+    gradient: "from-emerald-500 to-teal-500",
+    title: "Hardware Supply",
+    description: "Quality computer hardware and accessories sourced from trusted manufacturers at competitive prices.",
+    services: [
+      { icon: Monitor, text: "Desktop & Laptop Computers" },
+      { icon: HardDrive, text: "Storage & Backup Solutions" },
+      { icon: Wifi, text: "Networking Equipment" },
+      { icon: Server, text: "Servers & Racks" },
+      { icon: Settings, text: "Peripherals & Accessories" },
+      { icon: Shield, text: "Warranty & Support Plans" },
     ],
   },
 ];
@@ -96,33 +104,36 @@ const Services = () => {
   return (
     <Layout>
       {/* Hero */}
-      <section className="section-padding bg-secondary/30">
-        <div className="container-custom">
+      <section className="dark-section relative overflow-hidden">
+        <div className="absolute inset-0">
+          <div className="absolute -top-1/3 -right-1/4 w-[600px] h-[600px] rounded-full bg-primary/10 blur-[100px]" />
+        </div>
+        <div className="container-custom relative z-10 section-padding">
           <motion.div
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.5 }}
             className="max-w-3xl mx-auto text-center"
           >
-            <span className="text-sm font-semibold text-primary uppercase tracking-wider">
+            <span className="text-sm font-semibold text-kuber-cyan uppercase tracking-wider">
               Our Services
             </span>
-            <h1 className="text-4xl md:text-5xl font-bold text-foreground mt-3 mb-6">
-              Comprehensive Digital Solutions
+            <h1 className="text-4xl md:text-5xl font-bold text-white mt-3 mb-6">
+              Comprehensive Technology Solutions
             </h1>
-            <p className="text-lg text-muted-foreground">
-              From email hosting to business strategy, we provide end-to-end solutions
-              designed to help your business thrive in the digital age.
+            <p className="text-lg text-white/60">
+              From software development to IT infrastructure, digital marketing to hardware 
+              supply — we deliver full-spectrum technology services.
             </p>
           </motion.div>
         </div>
       </section>
 
       {/* Services */}
-      {services.map((service, index) => (
+      {serviceCategories.map((category, index) => (
         <section
-          key={service.id}
-          id={service.id}
+          key={category.id}
+          id={category.id}
           className={`section-padding ${index % 2 === 0 ? "bg-background" : "bg-secondary/30"}`}
         >
           <div className="container-custom">
@@ -133,54 +144,17 @@ const Services = () => {
               viewport={{ once: true }}
               className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center"
             >
-              {/* Image */}
-              <motion.div
-                variants={itemVariants}
-                className={index % 2 === 1 ? "lg:order-2" : ""}
-              >
-                <div className="relative">
-                  <div className="rounded-3xl overflow-hidden shadow-xl">
-                    <img
-                      src={service.image}
-                      alt={service.title}
-                      className="w-full h-[400px] object-cover"
-                    />
-                  </div>
-                  {/* Floating icon badge */}
-                  <div
-                    className={`absolute -bottom-4 ${index % 2 === 1 ? '-left-4' : '-right-4'} w-20 h-20 rounded-2xl bg-gradient-to-br ${service.color} flex items-center justify-center shadow-lg`}
-                  >
-                    <service.icon className="w-10 h-10 text-white" />
-                  </div>
-                </div>
-              </motion.div>
-
               {/* Content */}
-              <motion.div variants={itemVariants} className={index % 2 === 1 ? "lg:order-1" : ""}>
+              <motion.div variants={itemVariants} className={index % 2 === 1 ? "lg:order-2" : ""}>
+                <div className={`inline-flex w-16 h-16 rounded-2xl bg-gradient-to-br ${category.gradient} items-center justify-center mb-6`}>
+                  <category.icon className="w-8 h-8 text-white" />
+                </div>
                 <h2 className="text-3xl md:text-4xl font-bold text-foreground mb-4">
-                  {service.title}
+                  {category.title}
                 </h2>
                 <p className="text-lg text-muted-foreground mb-8">
-                  {service.description}
+                  {category.description}
                 </p>
-                
-                {/* Features grid */}
-                <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 mb-8">
-                  {service.features.map((feature) => (
-                    <div
-                      key={feature.text}
-                      className="flex items-start gap-3 p-3 rounded-xl bg-card border border-border"
-                    >
-                      <div className="w-8 h-8 rounded-lg bg-primary/10 flex items-center justify-center flex-shrink-0">
-                        <feature.icon className="w-4 h-4 text-primary" />
-                      </div>
-                      <span className="text-sm text-foreground">
-                        {feature.text}
-                      </span>
-                    </div>
-                  ))}
-                </div>
-
                 <Button size="lg" asChild>
                   <Link to="/contact">
                     Request Consultation
@@ -188,14 +162,36 @@ const Services = () => {
                   </Link>
                 </Button>
               </motion.div>
+
+              {/* Services grid */}
+              <motion.div variants={itemVariants} className={index % 2 === 1 ? "lg:order-1" : ""}>
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                  {category.services.map((service) => (
+                    <div
+                      key={service.text}
+                      className="flex items-start gap-3 p-4 rounded-xl bg-card border border-border hover:border-primary/30 transition-colors"
+                    >
+                      <div className="w-9 h-9 rounded-lg bg-primary/10 flex items-center justify-center flex-shrink-0">
+                        <service.icon className="w-4 h-4 text-primary" />
+                      </div>
+                      <span className="text-sm font-medium text-foreground mt-1.5">
+                        {service.text}
+                      </span>
+                    </div>
+                  ))}
+                </div>
+              </motion.div>
             </motion.div>
           </div>
         </section>
       ))}
 
       {/* CTA */}
-      <section className="section-padding bg-foreground">
-        <div className="container-custom">
+      <section className="dark-section section-padding relative overflow-hidden">
+        <div className="absolute inset-0">
+          <div className="absolute bottom-0 left-1/3 w-[500px] h-[500px] rounded-full bg-primary/10 blur-[100px]" />
+        </div>
+        <div className="container-custom relative z-10">
           <motion.div
             initial={{ opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
@@ -203,18 +199,14 @@ const Services = () => {
             transition={{ duration: 0.5 }}
             className="max-w-2xl mx-auto text-center"
           >
-            <h2 className="text-3xl md:text-4xl font-bold text-background mb-6">
+            <h2 className="text-3xl md:text-4xl font-bold text-white mb-6">
               Not Sure What You Need?
             </h2>
-            <p className="text-lg text-background/70 mb-8">
-              Our team will help you identify the right solutions for your business.
+            <p className="text-lg text-white/60 mb-8">
+              Our team will help you identify the right solutions for your business. 
               Schedule a free consultation today.
             </p>
-            <Button
-              size="xl"
-              className="bg-background text-foreground hover:bg-background/90"
-              asChild
-            >
+            <Button size="xl" asChild className="shadow-glow">
               <Link to="/contact">
                 Talk to an Expert
                 <ArrowRight className="w-5 h-5" />
