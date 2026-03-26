@@ -1,26 +1,36 @@
 import { motion } from "framer-motion";
-import { Shield, HeadphonesIcon, Lock, Lightbulb } from "lucide-react";
+import { Lightbulb, Layers, TrendingUp, Users, Shield, Headphones } from "lucide-react";
 
-const pillars = [
-  {
-    icon: Shield,
-    title: "Reliability",
-    description: "99.9% uptime guarantee with enterprise-grade infrastructure you can depend on.",
-  },
-  {
-    icon: HeadphonesIcon,
-    title: "Expert Support",
-    description: "Dedicated support team available 24/7 to help you succeed at every step.",
-  },
-  {
-    icon: Lock,
-    title: "Security",
-    description: "Advanced security protocols and encryption to protect your data and privacy.",
-  },
+const reasons = [
   {
     icon: Lightbulb,
-    title: "Innovation",
-    description: "Cutting-edge solutions that keep your business ahead of the competition.",
+    title: "Innovative Solutions",
+    description: "Cutting-edge technology that keeps your business ahead of the curve.",
+  },
+  {
+    icon: Layers,
+    title: "End-to-End Services",
+    description: "From strategy to execution, we cover every step of your digital journey.",
+  },
+  {
+    icon: TrendingUp,
+    title: "Scalable Systems",
+    description: "Solutions that grow with your business, from startup to enterprise.",
+  },
+  {
+    icon: Users,
+    title: "Customer-Centric",
+    description: "Your success is our priority. We tailor every solution to your needs.",
+  },
+  {
+    icon: Shield,
+    title: "Reliable & Secure",
+    description: "Enterprise-grade security and 99.9% uptime you can count on.",
+  },
+  {
+    icon: Headphones,
+    title: "Dedicated Support",
+    description: "24/7 expert support ensuring your operations never miss a beat.",
   },
 ];
 
@@ -28,7 +38,7 @@ const containerVariants = {
   hidden: { opacity: 0 },
   visible: {
     opacity: 1,
-    transition: { staggerChildren: 0.1 },
+    transition: { staggerChildren: 0.08 },
   },
 };
 
@@ -39,8 +49,13 @@ const itemVariants = {
 
 export function WhyChooseUs() {
   return (
-    <section className="section-padding bg-secondary/50">
-      <div className="container-custom">
+    <section className="section-padding dark-section relative overflow-hidden">
+      {/* Background glow */}
+      <div className="absolute inset-0 overflow-hidden">
+        <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[600px] rounded-full bg-primary/5 blur-[100px]" />
+      </div>
+
+      <div className="container-custom relative z-10">
         {/* Header */}
         <motion.div
           initial={{ opacity: 0, y: 20 }}
@@ -49,40 +64,40 @@ export function WhyChooseUs() {
           transition={{ duration: 0.5 }}
           className="text-center max-w-2xl mx-auto mb-16"
         >
-          <span className="text-sm font-semibold text-primary uppercase tracking-wider">
-            Why Choose Kuber
+          <span className="text-sm font-semibold text-kuber-cyan uppercase tracking-wider">
+            Why Choose Us
           </span>
-          <h2 className="text-3xl md:text-4xl font-bold text-foreground mt-3 mb-4">
-            Built on Four Core Pillars
+          <h2 className="text-3xl md:text-4xl font-bold text-white mt-3 mb-4">
+            Why Kuber Technologies?
           </h2>
-          <p className="text-muted-foreground">
-            We're committed to delivering excellence in everything we do. Here's what
-            sets us apart from the competition.
+          <p className="text-white/60">
+            We combine technical excellence with business understanding to deliver 
+            solutions that truly make a difference.
           </p>
         </motion.div>
 
-        {/* Pillars Grid */}
+        {/* Grid */}
         <motion.div
           variants={containerVariants}
           initial="hidden"
           whileInView="visible"
           viewport={{ once: true }}
-          className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6"
+          className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6"
         >
-          {pillars.map((pillar) => (
+          {reasons.map((reason) => (
             <motion.div
-              key={pillar.title}
+              key={reason.title}
               variants={itemVariants}
-              className="bg-card rounded-2xl p-8 border border-border text-center card-hover"
+              className="glass-dark rounded-2xl p-8 hover:bg-white/10 transition-all duration-300 group"
             >
-              <div className="w-16 h-16 rounded-2xl bg-primary/10 flex items-center justify-center mx-auto mb-6">
-                <pillar.icon className="w-8 h-8 text-primary" />
+              <div className="w-14 h-14 rounded-2xl bg-primary/20 flex items-center justify-center mb-6 group-hover:bg-primary/30 transition-colors">
+                <reason.icon className="w-7 h-7 text-kuber-cyan" />
               </div>
-              <h3 className="text-lg font-semibold text-foreground mb-3">
-                {pillar.title}
+              <h3 className="text-lg font-semibold text-white mb-3">
+                {reason.title}
               </h3>
-              <p className="text-sm text-muted-foreground leading-relaxed">
-                {pillar.description}
+              <p className="text-sm text-white/60 leading-relaxed">
+                {reason.description}
               </p>
             </motion.div>
           ))}
