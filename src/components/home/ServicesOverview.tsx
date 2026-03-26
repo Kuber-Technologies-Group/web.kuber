@@ -1,35 +1,44 @@
 import { motion } from "framer-motion";
 import { Link } from "react-router-dom";
-import { Mail, Globe, Code, Briefcase, ArrowRight } from "lucide-react";
+import { 
+  Code, Globe, Headphones, Megaphone, Monitor, ArrowRight 
+} from "lucide-react";
 
-const services = [
+const serviceCategories = [
   {
-    icon: Mail,
-    title: "Email Hosting",
-    description: "Professional business email solutions with custom domains, reliable servers, and expert support.",
-    href: "/services#email",
-    color: "from-blue-500 to-cyan-500",
+    icon: Code,
+    title: "Technology Services",
+    description: "Custom software, web & mobile apps, and system integration.",
+    href: "/services#technology",
+    gradient: "from-primary to-kuber-cyan",
   },
   {
     icon: Globe,
-    title: "Domain Services",
-    description: "Domain registration, acquisition, resale, and secure DNS management for your business.",
-    href: "/services#domains",
-    color: "from-emerald-500 to-teal-500",
+    title: "IT Infrastructure",
+    description: "Networking, hosting solutions, and cloud services.",
+    href: "/services#infrastructure",
+    gradient: "from-kuber-cyan to-emerald-500",
   },
   {
-    icon: Code,
-    title: "IT Consulting",
-    description: "Expert guidance on system design, software development, and digital transformation.",
+    icon: Headphones,
+    title: "Support & Consulting",
+    description: "IT support, business consulting, and professional training.",
     href: "/services#consulting",
-    color: "from-violet-500 to-purple-500",
+    gradient: "from-violet-500 to-primary",
   },
   {
-    icon: Briefcase,
-    title: "Business Advisory",
-    description: "Strategic planning, digital growth support, and tailored solutions for SMEs.",
-    href: "/services#advisory",
-    color: "from-orange-500 to-amber-500",
+    icon: Megaphone,
+    title: "Digital & Media",
+    description: "Digital marketing, branding, and media production.",
+    href: "/services#digital",
+    gradient: "from-orange-500 to-rose-500",
+  },
+  {
+    icon: Monitor,
+    title: "Hardware Supply",
+    description: "Computers, accessories, and equipment procurement.",
+    href: "/services#hardware",
+    gradient: "from-emerald-500 to-teal-500",
   },
 ];
 
@@ -37,7 +46,7 @@ const containerVariants = {
   hidden: { opacity: 0 },
   visible: {
     opacity: 1,
-    transition: { staggerChildren: 0.1 },
+    transition: { staggerChildren: 0.08 },
   },
 };
 
@@ -62,11 +71,11 @@ export function ServicesOverview() {
             Our Services
           </span>
           <h2 className="text-3xl md:text-4xl font-bold text-foreground mt-3 mb-4">
-            Everything You Need to Grow
+            Comprehensive Technology Solutions
           </h2>
           <p className="text-muted-foreground">
-            From email hosting to business strategy, we provide comprehensive solutions
-            to power your digital success.
+            End-to-end technology and business services designed to help 
+            organizations innovate, scale, and succeed.
           </p>
         </motion.div>
 
@@ -76,33 +85,27 @@ export function ServicesOverview() {
           initial="hidden"
           whileInView="visible"
           viewport={{ once: true }}
-          className="grid grid-cols-1 md:grid-cols-2 gap-6"
+          className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6"
         >
-          {services.map((service) => (
+          {serviceCategories.map((service) => (
             <motion.div key={service.title} variants={itemVariants}>
               <Link
                 to={service.href}
-                className="group block card-elevated p-8 card-hover"
+                className="group block bg-card rounded-2xl p-8 border border-border hover:border-primary/30 transition-all duration-300 hover:-translate-y-1 hover:shadow-xl"
               >
-                <div className="flex items-start gap-5">
-                  <div
-                    className={`w-14 h-14 rounded-2xl bg-gradient-to-br ${service.color} flex items-center justify-center flex-shrink-0`}
-                  >
-                    <service.icon className="w-7 h-7 text-white" />
-                  </div>
-                  <div className="flex-1">
-                    <h3 className="text-xl font-semibold text-foreground mb-2 group-hover:text-primary transition-colors">
-                      {service.title}
-                    </h3>
-                    <p className="text-muted-foreground text-sm leading-relaxed mb-4">
-                      {service.description}
-                    </p>
-                    <span className="inline-flex items-center gap-2 text-sm font-medium text-primary">
-                      Learn more
-                      <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
-                    </span>
-                  </div>
+                <div className={`w-14 h-14 rounded-2xl bg-gradient-to-br ${service.gradient} flex items-center justify-center mb-6`}>
+                  <service.icon className="w-7 h-7 text-white" />
                 </div>
+                <h3 className="text-xl font-semibold text-foreground mb-2 group-hover:text-primary transition-colors">
+                  {service.title}
+                </h3>
+                <p className="text-muted-foreground text-sm leading-relaxed mb-4">
+                  {service.description}
+                </p>
+                <span className="inline-flex items-center gap-2 text-sm font-medium text-primary">
+                  Learn more
+                  <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
+                </span>
               </Link>
             </motion.div>
           ))}

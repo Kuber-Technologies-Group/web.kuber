@@ -19,15 +19,18 @@ export function Navbar() {
   const location = useLocation();
 
   return (
-    <header className="fixed top-0 left-0 right-0 z-50 bg-background/80 backdrop-blur-lg border-b border-border/50">
+    <header className="fixed top-0 left-0 right-0 z-50 bg-background/80 backdrop-blur-xl border-b border-border/50">
       <nav className="container-custom">
         <div className="flex items-center justify-between h-16 md:h-20">
           {/* Logo */}
-          <Link to="/" className="items-center gap-2">
-            <img src={kuberLogo} alt="Kuber Logo" className="h-10 w-auto" />
-            <span className="text-[10px] text-muted-foreground hidden sm:block">
-              Empowering Smart Business Growth
-            </span>
+          <Link to="/" className="flex items-center gap-3">
+            <img src={kuberLogo} alt="Kuber Technologies Logo" className="h-10 w-auto" />
+            <div className="hidden sm:block">
+              <span className="text-sm font-bold text-foreground leading-none">Kuber Technologies</span>
+              <span className="block text-[10px] text-muted-foreground">
+                Innovating Technology. Powering Businesses.
+              </span>
+            </div>
           </Link>
 
           {/* Desktop Navigation */}
@@ -96,14 +99,10 @@ export function Navbar() {
               ))}
               <div className="pt-4 flex flex-col gap-2">
                 <Button variant="outline" asChild className="w-full">
-                  <Link to="/contact" onClick={() => setIsOpen(false)}>
-                    Request Quote
-                  </Link>
+                  <Link to="/contact" onClick={() => setIsOpen(false)}>Request Quote</Link>
                 </Button>
                 <Button asChild className="w-full">
-                  <Link to="/contact" onClick={() => setIsOpen(false)}>
-                    Get Started
-                  </Link>
+                  <Link to="/contact" onClick={() => setIsOpen(false)}>Get Started</Link>
                 </Button>
               </div>
             </div>

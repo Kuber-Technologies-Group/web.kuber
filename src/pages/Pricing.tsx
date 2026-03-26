@@ -81,21 +81,24 @@ const Pricing = () => {
   return (
     <Layout>
       {/* Hero */}
-      <section className="section-padding bg-secondary/30">
-        <div className="container-custom">
+      <section className="dark-section relative overflow-hidden">
+        <div className="absolute inset-0">
+          <div className="absolute -top-1/3 left-1/3 w-[600px] h-[600px] rounded-full bg-primary/10 blur-[100px]" />
+        </div>
+        <div className="container-custom relative z-10 section-padding">
           <motion.div
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.5 }}
             className="max-w-3xl mx-auto text-center"
           >
-            <span className="text-sm font-semibold text-primary uppercase tracking-wider">
+            <span className="text-sm font-semibold text-kuber-cyan uppercase tracking-wider">
               Pricing
             </span>
-            <h1 className="text-4xl md:text-5xl font-bold text-foreground mt-3 mb-6">
+            <h1 className="text-4xl md:text-5xl font-bold text-white mt-3 mb-6">
               Simple, Transparent Pricing
             </h1>
-            <p className="text-lg text-muted-foreground">
+            <p className="text-lg text-white/60">
               Choose the plan that's right for your business. No hidden fees,
               no surprises. Scale up or down as you grow.
             </p>
@@ -103,7 +106,7 @@ const Pricing = () => {
         </div>
       </section>
 
-      {/* Email Hosting Plans */}
+      {/* Email Plans */}
       <section className="section-padding bg-background">
         <div className="container-custom">
           <motion.div
@@ -137,10 +140,10 @@ const Pricing = () => {
               <motion.div
                 key={plan.name}
                 variants={itemVariants}
-                className={`relative rounded-2xl p-8 border ${
+                className={`relative rounded-2xl p-8 border transition-all duration-300 ${
                   plan.highlighted
-                    ? "bg-foreground text-background border-foreground"
-                    : "bg-card text-foreground border-border"
+                    ? "bg-foreground text-background border-foreground shadow-blue"
+                    : "bg-card text-foreground border-border hover:shadow-lg"
                 }`}
               >
                 {plan.highlighted && (
@@ -151,38 +154,30 @@ const Pricing = () => {
                     </span>
                   </div>
                 )}
-
                 <div className="mb-6">
                   <h3 className="text-xl font-bold mb-2">{plan.name}</h3>
                   <p className={`text-sm ${plan.highlighted ? "text-background/70" : "text-muted-foreground"}`}>
                     {plan.description}
                   </p>
                 </div>
-
                 <div className="mb-6">
                   <span className="text-4xl font-bold">{plan.price}</span>
                   <span className={`text-sm ${plan.highlighted ? "text-background/70" : "text-muted-foreground"}`}>
                     {plan.period}
                   </span>
                 </div>
-
                 <ul className="space-y-3 mb-8">
                   {plan.features.map((feature) => (
                     <li key={feature} className="flex items-start gap-3">
-                      <Check className={`w-5 h-5 flex-shrink-0 ${plan.highlighted ? "text-primary" : "text-primary"}`} />
+                      <Check className="w-5 h-5 flex-shrink-0 text-primary" />
                       <span className={`text-sm ${plan.highlighted ? "text-background/90" : "text-foreground/80"}`}>
                         {feature}
                       </span>
                     </li>
                   ))}
                 </ul>
-
                 <Button
-                  className={`w-full ${
-                    plan.highlighted
-                      ? "bg-background text-foreground hover:bg-background/90"
-                      : ""
-                  }`}
+                  className={`w-full ${plan.highlighted ? "bg-background text-foreground hover:bg-background/90" : ""}`}
                   variant={plan.highlighted ? "default" : "outline"}
                   asChild
                 >
@@ -211,10 +206,6 @@ const Pricing = () => {
             <h2 className="text-3xl md:text-4xl font-bold text-foreground mb-4">
               Domain Registration Pricing
             </h2>
-            <p className="text-muted-foreground max-w-2xl mx-auto">
-              Secure your perfect domain name. Prices include DNS management,
-              WHOIS privacy, and transfer lock.
-            </p>
           </motion.div>
 
           <motion.div
@@ -228,7 +219,7 @@ const Pricing = () => {
               <motion.div
                 key={domain.tld}
                 variants={itemVariants}
-                className={`relative bg-card rounded-2xl p-6 border text-center ${
+                className={`relative bg-card rounded-2xl p-6 border text-center hover:shadow-lg transition-all duration-300 ${
                   domain.popular ? "border-primary" : "border-border"
                 }`}
               >
@@ -256,34 +247,23 @@ const Pricing = () => {
             transition={{ duration: 0.5 }}
             className="max-w-4xl mx-auto"
           >
-            <div className="bg-gradient-to-br from-primary/10 to-primary/5 rounded-3xl p-8 md:p-12 border border-primary/20">
+            <div className="bg-gradient-to-br from-primary/10 to-accent/10 rounded-3xl p-8 md:p-12 border border-primary/20">
               <div className="grid grid-cols-1 md:grid-cols-2 gap-8 items-center">
                 <div>
                   <h2 className="text-2xl md:text-3xl font-bold text-foreground mb-4">
                     Need a Custom Solution?
                   </h2>
                   <p className="text-muted-foreground mb-6">
-                    For IT consulting, business advisory, or custom packages,
+                    For software development, IT infrastructure, or custom packages, 
                     we offer tailored solutions to meet your specific requirements.
-                    Contact us for a personalized quote.
                   </p>
                   <ul className="space-y-2 mb-6">
-                    <li className="flex items-center gap-2 text-sm text-foreground">
-                      <Check className="w-4 h-4 text-primary" />
-                      IT & Software Consulting
-                    </li>
-                    <li className="flex items-center gap-2 text-sm text-foreground">
-                      <Check className="w-4 h-4 text-primary" />
-                      Business Advisory Services
-                    </li>
-                    <li className="flex items-center gap-2 text-sm text-foreground">
-                      <Check className="w-4 h-4 text-primary" />
-                      Custom Email & Domain Packages
-                    </li>
-                    <li className="flex items-center gap-2 text-sm text-foreground">
-                      <Check className="w-4 h-4 text-primary" />
-                      Volume Discounts Available
-                    </li>
+                    {["Software Development", "IT Infrastructure", "Digital Marketing", "Hardware Supply", "Volume Discounts"].map((item) => (
+                      <li key={item} className="flex items-center gap-2 text-sm text-foreground">
+                        <Check className="w-4 h-4 text-primary" />
+                        {item}
+                      </li>
+                    ))}
                   </ul>
                 </div>
                 <div className="text-center md:text-right">
@@ -300,9 +280,12 @@ const Pricing = () => {
         </div>
       </section>
 
-      {/* FAQ Teaser */}
-      <section className="section-padding bg-foreground">
-        <div className="container-custom">
+      {/* CTA */}
+      <section className="dark-section section-padding relative overflow-hidden">
+        <div className="absolute inset-0">
+          <div className="absolute bottom-0 left-1/3 w-[500px] h-[500px] rounded-full bg-primary/10 blur-[100px]" />
+        </div>
+        <div className="container-custom relative z-10">
           <motion.div
             initial={{ opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
@@ -310,18 +293,14 @@ const Pricing = () => {
             transition={{ duration: 0.5 }}
             className="max-w-2xl mx-auto text-center"
           >
-            <h2 className="text-3xl md:text-4xl font-bold text-background mb-6">
+            <h2 className="text-3xl md:text-4xl font-bold text-white mb-6">
               Have Questions?
             </h2>
-            <p className="text-lg text-background/70 mb-8">
-              Our team is ready to help you choose the right plan and answer any
-              questions you might have about our services.
+            <p className="text-lg text-white/60 mb-8">
+              Our team is ready to help you choose the right plan and answer any 
+              questions about our services.
             </p>
-            <Button
-              size="xl"
-              className="bg-background text-foreground hover:bg-background/90"
-              asChild
-            >
+            <Button size="xl" asChild className="shadow-glow">
               <Link to="/contact">
                 Talk to Sales
                 <ArrowRight className="w-5 h-5" />

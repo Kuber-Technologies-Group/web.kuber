@@ -57,46 +57,38 @@ const Contact = () => {
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     setIsSubmitting(true);
-
-    // Simulate form submission
     await new Promise((resolve) => setTimeout(resolve, 1000));
-
     toast({
       title: "Message Sent!",
       description: "We'll get back to you within 24 hours.",
     });
-
-    setFormData({
-      name: "",
-      email: "",
-      phone: "",
-      company: "",
-      service: "",
-      message: "",
-    });
+    setFormData({ name: "", email: "", phone: "", company: "", service: "", message: "" });
     setIsSubmitting(false);
   };
 
   return (
     <Layout>
       {/* Hero */}
-      <section className="section-padding bg-secondary/30">
-        <div className="container-custom">
+      <section className="dark-section relative overflow-hidden">
+        <div className="absolute inset-0">
+          <div className="absolute -top-1/3 right-1/4 w-[600px] h-[600px] rounded-full bg-primary/10 blur-[100px]" />
+        </div>
+        <div className="container-custom relative z-10 section-padding">
           <motion.div
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.5 }}
             className="max-w-3xl mx-auto text-center"
           >
-            <span className="text-sm font-semibold text-primary uppercase tracking-wider">
+            <span className="text-sm font-semibold text-kuber-cyan uppercase tracking-wider">
               Contact Us
             </span>
-            <h1 className="text-4xl md:text-5xl font-bold text-foreground mt-3 mb-6">
-              Let's Talk About Your Business
+            <h1 className="text-4xl md:text-5xl font-bold text-white mt-3 mb-6">
+              Let's Build Something Great Together
             </h1>
-            <p className="text-lg text-muted-foreground">
+            <p className="text-lg text-white/60">
               Have a question or ready to get started? Our team is here to help
-              you find the perfect solution for your needs.
+              you find the perfect technology solution.
             </p>
           </motion.div>
         </div>
@@ -151,65 +143,28 @@ const Contact = () => {
                 <form onSubmit={handleSubmit} className="space-y-6">
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                     <div>
-                      <label className="block text-sm font-medium text-foreground mb-2">
-                        Your Name *
-                      </label>
-                      <Input
-                        name="name"
-                        value={formData.name}
-                        onChange={handleChange}
-                        placeholder="John Doe"
-                        required
-                        className="h-12"
-                      />
+                      <label className="block text-sm font-medium text-foreground mb-2">Your Name *</label>
+                      <Input name="name" value={formData.name} onChange={handleChange} placeholder="John Doe" required className="h-12" />
                     </div>
                     <div>
-                      <label className="block text-sm font-medium text-foreground mb-2">
-                        Email Address *
-                      </label>
-                      <Input
-                        name="email"
-                        type="email"
-                        value={formData.email}
-                        onChange={handleChange}
-                        placeholder="john@company.com"
-                        required
-                        className="h-12"
-                      />
+                      <label className="block text-sm font-medium text-foreground mb-2">Email Address *</label>
+                      <Input name="email" type="email" value={formData.email} onChange={handleChange} placeholder="john@company.com" required className="h-12" />
                     </div>
                   </div>
 
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                     <div>
-                      <label className="block text-sm font-medium text-foreground mb-2">
-                        Phone Number
-                      </label>
-                      <Input
-                        name="phone"
-                        value={formData.phone}
-                        onChange={handleChange}
-                        placeholder="+263 77 123 4567"
-                        className="h-12"
-                      />
+                      <label className="block text-sm font-medium text-foreground mb-2">Phone Number</label>
+                      <Input name="phone" value={formData.phone} onChange={handleChange} placeholder="+263 77 123 4567" className="h-12" />
                     </div>
                     <div>
-                      <label className="block text-sm font-medium text-foreground mb-2">
-                        Company Name
-                      </label>
-                      <Input
-                        name="company"
-                        value={formData.company}
-                        onChange={handleChange}
-                        placeholder="Your Company"
-                        className="h-12"
-                      />
+                      <label className="block text-sm font-medium text-foreground mb-2">Company Name</label>
+                      <Input name="company" value={formData.company} onChange={handleChange} placeholder="Your Company" className="h-12" />
                     </div>
                   </div>
 
                   <div>
-                    <label className="block text-sm font-medium text-foreground mb-2">
-                      Service Interested In
-                    </label>
+                    <label className="block text-sm font-medium text-foreground mb-2">Service Interested In</label>
                     <select
                       name="service"
                       value={formData.service}
@@ -217,33 +172,23 @@ const Contact = () => {
                       className="w-full h-12 px-4 rounded-xl border border-input bg-background text-foreground focus:outline-none focus:ring-2 focus:ring-ring"
                     >
                       <option value="">Select a service</option>
-                      <option value="email">Email Hosting</option>
-                      <option value="domain">Domain Services</option>
+                      <option value="software">Software Development</option>
+                      <option value="infrastructure">IT Infrastructure</option>
                       <option value="consulting">IT Consulting</option>
-                      <option value="advisory">Business Advisory</option>
+                      <option value="digital">Digital Marketing</option>
+                      <option value="hardware">Hardware Supply</option>
+                      <option value="hosting">Email & Web Hosting</option>
                       <option value="other">Other</option>
                     </select>
                   </div>
 
                   <div>
-                    <label className="block text-sm font-medium text-foreground mb-2">
-                      Your Message *
-                    </label>
-                    <Textarea
-                      name="message"
-                      value={formData.message}
-                      onChange={handleChange}
-                      placeholder="Tell us about your project or inquiry..."
-                      required
-                      rows={5}
-                      className="resize-none"
-                    />
+                    <label className="block text-sm font-medium text-foreground mb-2">Your Message *</label>
+                    <Textarea name="message" value={formData.message} onChange={handleChange} placeholder="Tell us about your project or inquiry..." required rows={5} className="resize-none" />
                   </div>
 
                   <Button type="submit" size="lg" className="w-full" disabled={isSubmitting}>
-                    {isSubmitting ? (
-                      "Sending..."
-                    ) : (
+                    {isSubmitting ? "Sending..." : (
                       <>
                         Send Message
                         <Send className="w-5 h-5" />
@@ -254,7 +199,7 @@ const Contact = () => {
               </div>
             </motion.div>
 
-            {/* Map & Additional Info */}
+            {/* Sidebar */}
             <motion.div
               initial={{ opacity: 0, x: 20 }}
               whileInView={{ opacity: 1, x: 0 }}
@@ -262,16 +207,14 @@ const Contact = () => {
               transition={{ duration: 0.5 }}
               className="space-y-8"
             >
-              {/* Map Placeholder */}
               <div className="bg-secondary/50 rounded-2xl h-80 flex items-center justify-center border border-border">
                 <div className="text-center">
                   <MapPin className="w-12 h-12 text-muted-foreground mx-auto mb-4" />
                   <p className="text-muted-foreground">Map will be displayed here</p>
-                  <p className="text-sm text-muted-foreground">Harare, Zimbabwe</p>
+                  <p className="text-sm text-muted-foreground">Bulawayo, Zimbabwe</p>
                 </div>
               </div>
 
-              {/* Office Hours */}
               <div className="bg-card rounded-2xl p-8 border border-border">
                 <div className="flex items-center gap-3 mb-6">
                   <div className="w-12 h-12 rounded-xl bg-primary/10 flex items-center justify-center">
@@ -298,11 +241,10 @@ const Contact = () => {
                 </div>
               </div>
 
-              {/* Response Time */}
-              <div className="bg-gradient-to-br from-primary/10 to-primary/5 rounded-2xl p-8 border border-primary/20">
+              <div className="bg-gradient-to-br from-primary/10 to-accent/10 rounded-2xl p-8 border border-primary/20">
                 <h3 className="font-semibold text-foreground mb-2">Quick Response Guarantee</h3>
                 <p className="text-sm text-muted-foreground">
-                  We typically respond to all inquiries within 24 hours during business days.
+                  We typically respond to all inquiries within 24 hours during business days. 
                   For urgent matters, please call or WhatsApp us directly.
                 </p>
               </div>
