@@ -57,6 +57,8 @@ export default {
           charcoal: "hsl(var(--kuber-charcoal))",
           gray: "hsl(var(--kuber-gray))",
           "gray-light": "hsl(var(--kuber-gray-light))",
+          navy: "hsl(var(--kuber-navy))",
+          cyan: "hsl(var(--kuber-cyan))",
         },
         sidebar: {
           DEFAULT: "hsl(var(--sidebar-background))",
@@ -83,6 +85,7 @@ export default {
         large: "var(--shadow-lg)",
         xl: "var(--shadow-xl)",
         glow: "var(--shadow-glow)",
+        blue: "var(--shadow-blue)",
       },
       keyframes: {
         "accordion-down": {
@@ -109,6 +112,10 @@ export default {
           "0%, 100%": { transform: "translateY(0)" },
           "50%": { transform: "translateY(-10px)" },
         },
+        "pulse-glow": {
+          "0%, 100%": { opacity: "0.4" },
+          "50%": { opacity: "0.8" },
+        },
       },
       animation: {
         "accordion-down": "accordion-down 0.2s ease-out",
@@ -117,6 +124,7 @@ export default {
         "fade-in": "fade-in 0.5s ease-out forwards",
         "slide-in-right": "slide-in-right 0.3s ease-out",
         float: "float 3s ease-in-out infinite",
+        "pulse-glow": "pulse-glow 3s ease-in-out infinite",
       },
     },
   },
