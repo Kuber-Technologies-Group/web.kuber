@@ -4,21 +4,21 @@ import kuberLogo from "@/assets/kuber-logo.svg";
 
 const footerLinks = {
   services: [
-    { label: "Software Development", href: "/services#technology" },
-    { label: "IT Infrastructure", href: "/services#infrastructure" },
-    { label: "IT Consulting", href: "/services#consulting" },
-    { label: "Digital Marketing", href: "/services#digital" },
-    { label: "Hardware Supply", href: "/services#hardware" },
-  ],
+  { label: "Software Development", href: "/services#technology" },
+  { label: "IT Infrastructure", href: "/services#infrastructure" },
+  { label: "IT Consulting", href: "/services#consulting" },
+  { label: "Digital Marketing", href: "/services#digital" },
+  { label: "Hardware Supply", href: "/services#hardware" }],
+
   company: [
-    { label: "About Us", href: "/about" },
-    { label: "Pricing", href: "/pricing" },
-    { label: "Contact", href: "/contact" },
-  ],
+  { label: "About Us", href: "/about" },
+  { label: "Pricing", href: "/pricing" },
+  { label: "Contact", href: "/contact" }],
+
   legal: [
-    { label: "Privacy Policy", href: "#" },
-    { label: "Terms of Service", href: "#" },
-  ],
+  { label: "Privacy Policy", href: "#" },
+  { label: "Terms of Service", href: "#" }]
+
 };
 
 export function Footer() {
@@ -29,8 +29,9 @@ export function Footer() {
           {/* Brand */}
           <div className="space-y-4">
             <div className="flex items-center gap-3">
-              <img src={kuberLogo} alt="Kuber Technologies Logo" className="h-10 w-auto" />
-              <span className="font-bold text-white">Kuber Technologies</span>
+              <img alt="Kuber Technologies Logo" className="h-10 w-auto" src="/lovable-uploads/9aff0af0-0ae6-474f-bc44-23c97476a221.png" />
+              <span className="font-bold text-white">
+</span>
             </div>
             <p className="text-xs text-kuber-cyan">
               Innovating Technology. Powering Businesses.
@@ -41,19 +42,18 @@ export function Footer() {
             </p>
             {/* Social icons */}
             <div className="flex items-center gap-3 pt-2">
-              {[
-                { icon: Linkedin, href: "#" },
-                { icon: Twitter, href: "#" },
-                { icon: Facebook, href: "#" },
-              ].map((social, i) => (
-                <a
-                  key={i}
-                  href={social.href}
-                  className="w-10 h-10 rounded-xl bg-white/10 flex items-center justify-center hover:bg-primary/30 transition-colors"
-                >
+              {[{ icon: Linkedin, href: "#" },
+              { icon: Twitter, href: "#" },
+              { icon: Facebook, href: "#" }].
+              map((social, i) =>
+              <a
+                key={i}
+                href={social.href}
+                className="w-10 h-10 rounded-xl bg-white/10 flex items-center justify-center hover:bg-primary/30 transition-colors">
+                
                   <social.icon className="w-4 h-4 text-white/70" />
                 </a>
-              ))}
+              )}
             </div>
           </div>
 
@@ -61,13 +61,13 @@ export function Footer() {
           <div>
             <h4 className="font-semibold mb-4 text-white">Services</h4>
             <ul className="space-y-3">
-              {footerLinks.services.map((link) => (
-                <li key={link.href}>
+              {footerLinks.services.map((link) =>
+              <li key={link.href}>
                   <Link to={link.href} className="text-sm text-white/60 hover:text-white transition-colors">
                     {link.label}
                   </Link>
                 </li>
-              ))}
+              )}
             </ul>
           </div>
 
@@ -75,13 +75,13 @@ export function Footer() {
           <div>
             <h4 className="font-semibold mb-4 text-white">Company</h4>
             <ul className="space-y-3">
-              {footerLinks.company.map((link) => (
-                <li key={link.href}>
+              {footerLinks.company.map((link) =>
+              <li key={link.href}>
                   <Link to={link.href} className="text-sm text-white/60 hover:text-white transition-colors">
                     {link.label}
                   </Link>
                 </li>
-              ))}
+              )}
             </ul>
           </div>
 
@@ -111,14 +111,14 @@ export function Footer() {
             © {new Date().getFullYear()} Kuber Technologies. All rights reserved.
           </p>
           <div className="flex items-center gap-6">
-            {footerLinks.legal.map((link) => (
-              <Link key={link.href} to={link.href} className="text-sm text-white/40 hover:text-white transition-colors">
+            {footerLinks.legal.map((link) =>
+            <Link key={link.href} to={link.href} className="text-sm text-white/40 hover:text-white transition-colors">
                 {link.label}
               </Link>
-            ))}
+            )}
           </div>
         </div>
       </div>
-    </footer>
-  );
+    </footer>);
+
 }
