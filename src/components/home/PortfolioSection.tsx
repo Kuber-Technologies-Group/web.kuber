@@ -1,7 +1,7 @@
 import { motion } from "framer-motion";
 import { ArrowRight, ExternalLink } from "lucide-react";
 import atomChickensImg from "@/assets/portfolio-atomchickens.png";
-import brandingHubImg from "@/assets/portfolio-brandinghub.jpg";
+import brandingHubImg from "@/assets/portfolio-brandinghub-new.png";
 import kuberImg from "@/assets/portfolio-kuber.png";
 
 const projects = [
