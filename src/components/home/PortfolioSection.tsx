@@ -10,7 +10,7 @@ const projects = [
     category: "Website Development",
     description: "Designed and developed a modern website for a leading poultry farming company, showcasing their products and services.",
     image: atomChickensImg,
-    url: "https://atomchickens.co.zw",
+    url: "https://atomcchickens.co.zw",
   },
   {
     title: "BrandingHub",
