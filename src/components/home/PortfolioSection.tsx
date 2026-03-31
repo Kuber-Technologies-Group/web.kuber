@@ -3,6 +3,9 @@ import { ArrowRight, ExternalLink } from "lucide-react";
 import atomChickensImg from "@/assets/portfolio-atomchickens.png";
 import brandingHubImg from "@/assets/portfolio-brandinghub-new.png";
 import kuberImg from "@/assets/portfolio-kuber.png";
+import ecommerceImg from "@/assets/portfolio-ecommerce.jpg";
+import mobileAppImg from "@/assets/portfolio-mobileapp.jpg";
+import itInfraImg from "@/assets/portfolio-itinfra.jpg";
 
 const projects = [
   {
@@ -25,6 +28,27 @@ const projects = [
     description: "Our own corporate website — a full-service technology company site built with modern design principles and seamless UX.",
     image: kuberImg,
     url: "https://kuber.co.zw",
+  },
+  {
+    title: "ShopEase Online Store",
+    category: "E-Commerce Platform",
+    description: "Developed a full-featured e-commerce platform with product management, secure checkout, and inventory tracking for a retail client.",
+    image: ecommerceImg,
+    url: "#",
+  },
+  {
+    title: "FinTrack Mobile App",
+    category: "Mobile App Development",
+    description: "Built a cross-platform mobile application for financial portfolio tracking with real-time analytics and data visualization.",
+    image: mobileAppImg,
+    url: "#",
+  },
+  {
+    title: "NetGuard IT Dashboard",
+    category: "IT Infrastructure",
+    description: "Created an enterprise server monitoring dashboard with real-time uptime tracking, alerts, and performance analytics.",
+    image: itInfraImg,
+    url: "#",
   },
 ];
 
