@@ -1,21 +1,30 @@
 import { motion } from "framer-motion";
-import { ArrowRight } from "lucide-react";
+import { ArrowRight, ExternalLink } from "lucide-react";
+import atomChickensImg from "@/assets/portfolio-atomchickens.jpg";
+import brandingHubImg from "@/assets/portfolio-brandinghub.jpg";
+import kuberImg from "@/assets/portfolio-kuber.png";
 
 const projects = [
   {
-    title: "Enterprise Email Migration",
-    category: "Email Hosting",
-    description: "Migrated 500+ mailboxes for a national banking institution.",
+    title: "Atom Chickens",
+    category: "Website Development",
+    description: "Designed and developed a modern website for a leading poultry farming company, showcasing their products and services.",
+    image: atomChickensImg,
+    url: "https://atomchickens.co.zw",
   },
   {
-    title: "E-Commerce Platform",
-    category: "Software Development",
-    description: "Built a scalable marketplace connecting rural farmers to urban buyers.",
+    title: "BrandingHub",
+    category: "Website Development",
+    description: "Built a sleek, creative agency website for a branding and design company, featuring portfolio showcases and service listings.",
+    image: brandingHubImg,
+    url: "https://brandinghub.co.zw",
   },
   {
-    title: "Corporate Network Setup",
-    category: "IT Infrastructure",
-    description: "Designed and deployed a multi-branch network for a retail chain.",
+    title: "Kuber Technologies",
+    category: "Website Development",
+    description: "Our own corporate website — a full-service technology company site built with modern design principles and seamless UX.",
+    image: kuberImg,
+    url: "https://kuber.co.zw",
   },
 ];
 
@@ -23,7 +32,6 @@ export function PortfolioSection() {
   return (
     <section className="section-padding bg-background">
       <div className="container-custom">
-        {/* Header */}
         <motion.div
           initial={{ opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
@@ -38,24 +46,32 @@ export function PortfolioSection() {
             Featured Projects
           </h2>
           <p className="text-muted-foreground">
-            A glimpse at some of the solutions we've delivered for our clients.
+            A glimpse at some of the websites and solutions we've delivered for our clients.
           </p>
         </motion.div>
 
-        {/* Projects Grid */}
         <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
           {projects.map((project, index) => (
-            <motion.div
+            <motion.a
               key={project.title}
+              href={project.url}
+              target="_blank"
+              rel="noopener noreferrer"
               initial={{ opacity: 0, y: 20 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
               transition={{ duration: 0.5, delay: index * 0.1 }}
               className="group bg-card rounded-2xl border border-border overflow-hidden hover:shadow-xl transition-all duration-300"
             >
-              {/* Placeholder image area */}
-              <div className="h-48 bg-gradient-to-br from-primary/10 to-kuber-cyan/10 flex items-center justify-center">
-                <span className="text-sm text-muted-foreground">Project Preview</span>
+              <div className="h-52 overflow-hidden">
+                <img
+                  src={project.image}
+                  alt={`${project.title} website preview`}
+                  loading="lazy"
+                  width={1280}
+                  height={720}
+                  className="w-full h-full object-cover object-top group-hover:scale-105 transition-transform duration-500"
+                />
               </div>
               <div className="p-6">
                 <span className="text-xs font-medium text-primary uppercase tracking-wider">
@@ -68,11 +84,11 @@ export function PortfolioSection() {
                   {project.description}
                 </p>
                 <span className="inline-flex items-center gap-2 text-sm font-medium text-primary group-hover:gap-3 transition-all">
-                  View Details
-                  <ArrowRight className="w-4 h-4" />
+                  Visit Website
+                  <ExternalLink className="w-4 h-4" />
                 </span>
               </div>
-            </motion.div>
+            </motion.a>
           ))}
         </div>
       </div>
