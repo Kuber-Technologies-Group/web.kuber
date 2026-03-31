@@ -6,7 +6,7 @@ import kuberImg from "@/assets/portfolio-kuber.png";
 
 const projects = [
   {
-    title: "Atom Chickens",
+    title: "Atomc Chickens",
     category: "Website Development",
     description: "Designed and developed a modern website for a leading poultry farming company, showcasing their products and services.",
     image: atomChickensImg,
