@@ -60,7 +60,7 @@ const domainPricing = [
   { tld: ".co.zw", price: "$5", period: "/year", popular: true },
   { tld: ".org", price: "$30", period: "/year", popular: false },
   { tld: ".net", price: "$25", period: "/year", popular: false },
-  { tld: "Custom TLD", price: "From $30 - Get Quote", period: "/year", popular: false },
+  { tld: "Custom TLD", price: "Get Quote", period: "/year", popular: false },
 ];
 
 const containerVariants = {
