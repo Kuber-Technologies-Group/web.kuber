@@ -56,11 +56,10 @@ const emailPlans = [
 ];
 
 const domainPricing = [
-  { tld: ".com", price: "$12", period: "/year", popular: true },
-  { tld: ".co.zw", price: "$25", period: "/year", popular: false },
-  { tld: ".org", price: "$14", period: "/year", popular: false },
-  { tld: ".net", price: "$12", period: "/year", popular: false },
-  { tld: ".africa", price: "$18", period: "/year", popular: false },
+  { tld: ".com", price: "$25", period: "/year", popular: false },
+  { tld: ".co.zw", price: "$5", period: "/year", popular: true },
+  { tld: ".org", price: "$8", period: "/year", popular: false },
+  { tld: ".net", price: "$25", period: "/year", popular: false },
   { tld: "Custom TLD", price: "From $30", period: "/year", popular: false },
 ];
 
