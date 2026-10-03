@@ -6,16 +6,26 @@ import { IndustriesSection } from "@/components/home/IndustriesSection";
 import { PortfolioSection } from "@/components/home/PortfolioSection";
 import { Testimonials } from "@/components/home/Testimonials";
 import { CTASection } from "@/components/home/CTASection";
+import { ValueStrip } from "@/components/home/ValueStrip";
+import { EmailFeature } from "@/components/home/EmailFeature";
+import { WebsiteSolutions } from "@/components/home/WebsiteSolutions";
+import { ProcessSection } from "@/components/home/ProcessSection";
+import { AboutBrief } from "@/components/home/AboutBrief";
 
 const Index = () => {
   return (
     <Layout>
       <HeroSection />
+      <ValueStrip />
       <ServicesOverview />
       <WhyChooseUs />
       <IndustriesSection />
+      <WebsiteSolutions />
+      <EmailFeature />
       <PortfolioSection />
       <Testimonials />
+      <ProcessSection />
+      <AboutBrief />
       <CTASection />
     </Layout>
   );

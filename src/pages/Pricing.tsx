@@ -3,57 +3,7 @@ import { Link } from "react-router-dom";
 import { Check, ArrowRight, Mail, Globe, Zap } from "lucide-react";
 import { Layout } from "@/components/layout/Layout";
 import { Button } from "@/components/ui/button";
-
-const emailPlans = [
-  {
-    name: "Basic",
-    description: "Perfect for startups and small teams",
-    price: "$5",
-    period: "/user/month",
-    features: [
-      "5GB mailbox storage",
-      "Custom domain email",
-      "Webmail access",
-      "Mobile sync",
-      "Basic spam protection",
-      "Email support",
-    ],
-    highlighted: false,
-  },
-  {
-    name: "Business",
-    description: "For growing businesses that need more",
-    price: "$12",
-    period: "/user/month",
-    features: [
-      "25GB mailbox storage",
-      "Custom domain email",
-      "Calendar & contacts sync",
-      "Advanced spam & virus protection",
-      "Priority support",
-      "Email archiving",
-      "99.9% uptime SLA",
-    ],
-    highlighted: true,
-  },
-  {
-    name: "Enterprise",
-    description: "For organizations requiring premium features",
-    price: "$25",
-    period: "/user/month",
-    features: [
-      "Unlimited storage",
-      "Multiple domain support",
-      "Advanced security features",
-      "Compliance & eDiscovery",
-      "24/7 dedicated support",
-      "Custom integrations",
-      "99.99% uptime SLA",
-      "Data loss prevention",
-    ],
-    highlighted: false,
-  },
-];
+import { EmailPlansSection } from "@/components/pricing/EmailPlansSection";
 
 const domainPricing = [
   { tld: ".com", price: "$25", period: "/year", popular: false },
@@ -106,87 +56,7 @@ const Pricing = () => {
       </section>
 
       {/* Email Plans */}
-      <section className="section-padding bg-background">
-        <div className="container-custom">
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.5 }}
-            className="text-center mb-12"
-          >
-            <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-primary/10 mb-4">
-              <Mail className="w-4 h-4 text-primary" />
-              <span className="text-sm font-medium text-primary">Email Hosting</span>
-            </div>
-            <h2 className="text-3xl md:text-4xl font-bold text-foreground mb-4">
-              Professional Email Plans
-            </h2>
-            <p className="text-muted-foreground max-w-2xl mx-auto">
-              Get professional business email with your own domain. All plans include
-              setup assistance and migration support.
-            </p>
-          </motion.div>
-
-          <motion.div
-            variants={containerVariants}
-            initial="hidden"
-            whileInView="visible"
-            viewport={{ once: true }}
-            className="grid grid-cols-1 md:grid-cols-3 gap-8"
-          >
-            {emailPlans.map((plan) => (
-              <motion.div
-                key={plan.name}
-                variants={itemVariants}
-                className={`relative rounded-2xl p-8 border transition-all duration-300 ${
-                  plan.highlighted
-                    ? "bg-foreground text-background border-foreground shadow-blue"
-                    : "bg-card text-foreground border-border hover:shadow-lg"
-                }`}
-              >
-                {plan.highlighted && (
-                  <div className="absolute -top-4 left-1/2 -translate-x-1/2">
-                    <span className="inline-flex items-center gap-1 px-4 py-1 rounded-full bg-primary text-primary-foreground text-sm font-medium">
-                      <Zap className="w-3 h-3" />
-                      Most Popular
-                    </span>
-                  </div>
-                )}
-                <div className="mb-6">
-                  <h3 className="text-xl font-bold mb-2">{plan.name}</h3>
-                  <p className={`text-sm ${plan.highlighted ? "text-background/70" : "text-muted-foreground"}`}>
-                    {plan.description}
-                  </p>
-                </div>
-                <div className="mb-6">
-                  <span className="text-4xl font-bold">{plan.price}</span>
-                  <span className={`text-sm ${plan.highlighted ? "text-background/70" : "text-muted-foreground"}`}>
-                    {plan.period}
-                  </span>
-                </div>
-                <ul className="space-y-3 mb-8">
-                  {plan.features.map((feature) => (
-                    <li key={feature} className="flex items-start gap-3">
-                      <Check className="w-5 h-5 flex-shrink-0 text-primary" />
-                      <span className={`text-sm ${plan.highlighted ? "text-background/90" : "text-foreground/80"}`}>
-                        {feature}
-                      </span>
-                    </li>
-                  ))}
-                </ul>
-                <Button
-                  className={`w-full ${plan.highlighted ? "bg-background text-foreground hover:bg-background/90" : ""}`}
-                  variant={plan.highlighted ? "default" : "outline"}
-                  asChild
-                >
-                  <Link to="/contact">Get Started</Link>
-                </Button>
-              </motion.div>
-            ))}
-          </motion.div>
-        </div>
-      </section>
+      <EmailPlansSection />
 
       {/* Domain Pricing */}
       <section className="section-padding bg-secondary/30">

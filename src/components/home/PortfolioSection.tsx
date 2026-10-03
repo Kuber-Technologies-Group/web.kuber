@@ -6,8 +6,23 @@ import kuberImg from "@/assets/portfolio-kuber.png";
 import ecommerceImg from "@/assets/portfolio-ecommerce.jpg";
 import mobileAppImg from "@/assets/portfolio-mobileapp.jpg";
 import itInfraImg from "@/assets/portfolio-itinfra.jpg";
+import { DriftPreview } from "./DriftPreview";
 
-const projects = [
+const projects: {
+  title: string;
+  category: string;
+  description: string;
+  image?: string;
+  url: string;
+  preview?: boolean;
+}[] = [
+  {
+    title: "Drift Solutions",
+    category: "Website Design & Development",
+    description: "A corporate website for DRIFT People & Management Solutions, a people and management advisory firm, built around its navy and gold identity.",
+    url: "/contact?service=websites",
+    preview: true,
+  },
   {
     title: "Atomc Chickens",
     category: "Website Development",
@@ -79,8 +94,7 @@ export function PortfolioSection() {
             <motion.a
               key={project.title}
               href={project.url}
-              target="_blank"
-              rel="noopener noreferrer"
+              {...(project.url.startsWith("http") ? { target: "_blank", rel: "noopener noreferrer" } : {})}
               initial={{ opacity: 0, y: 20 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
@@ -88,6 +102,9 @@ export function PortfolioSection() {
               className="group bg-card rounded-2xl border border-border overflow-hidden hover:shadow-xl transition-all duration-300"
             >
               <div className="h-52 overflow-hidden">
+                {project.preview ? (
+                  <DriftPreview />
+                ) : (
                 <img
                   src={project.image}
                   alt={`${project.title} website preview`}
@@ -96,6 +113,7 @@ export function PortfolioSection() {
                   height={720}
                   className="w-full h-full object-cover object-top group-hover:scale-105 transition-transform duration-500"
                 />
+                )}
               </div>
               <div className="p-6">
                 <span className="text-xs font-medium text-primary uppercase tracking-wider">
@@ -108,8 +126,8 @@ export function PortfolioSection() {
                   {project.description}
                 </p>
                 <span className="inline-flex items-center gap-2 text-sm font-medium text-primary group-hover:gap-3 transition-all">
-                  Visit Website
-                  <ExternalLink className="w-4 h-4" />
+                  {project.url.startsWith("http") ? "Visit Website" : "Discuss a similar project"}
+                  {project.url.startsWith("http") ? <ExternalLink className="w-4 h-4" /> : <ArrowRight className="w-4 h-4" />}
                 </span>
               </div>
             </motion.a>

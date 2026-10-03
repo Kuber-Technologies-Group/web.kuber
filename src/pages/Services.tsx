@@ -186,6 +186,33 @@ const Services = () => {
         </section>
       ))}
 
+      {/* Business Email plans callout */}
+      <section className="section-padding bg-secondary/30">
+        <div className="container-custom">
+          <motion.div
+            initial={{ opacity: 0, y: 20 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            transition={{ duration: 0.5 }}
+            className="grid items-center gap-8 rounded-3xl border border-primary/20 bg-gradient-to-br from-primary/10 to-accent/10 p-8 md:grid-cols-[1fr_auto] md:p-12"
+          >
+            <div>
+              <h2 className="mb-3 text-2xl font-bold text-foreground md:text-3xl">Business Email on Your Own Domain</h2>
+              <p className="max-w-2xl text-muted-foreground">
+                Secure mail hosting, webmail access and technical support, with plans from $3.99 a month. Compare
+                mailboxes, aliases and storage, billed monthly or annually.
+              </p>
+            </div>
+            <Button size="xl" asChild>
+              <Link to="/services/business-email">
+                View Email Plans
+                <ArrowRight className="w-5 h-5" />
+              </Link>
+            </Button>
+          </motion.div>
+        </div>
+      </section>
+
       {/* CTA */}
       <section className="dark-section section-padding relative overflow-hidden">
         <div className="absolute inset-0">

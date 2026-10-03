@@ -1,7 +1,7 @@
 import { motion } from "framer-motion";
 import { Link } from "react-router-dom";
 import { 
-  Code, Globe, Headphones, Megaphone, Monitor, ArrowRight 
+  Code, Globe, Headphones, Megaphone, Monitor, Mail, ArrowRight 
 } from "lucide-react";
 
 const serviceCategories = [
@@ -11,6 +11,13 @@ const serviceCategories = [
     description: "Custom software, web & mobile apps, and system integration.",
     href: "/services#technology",
     gradient: "from-primary to-kuber-cyan",
+  },
+  {
+    icon: Mail,
+    title: "Business Email",
+    description: "Professional email on your own domain, from $3.99 a month. See plans and pricing.",
+    href: "/services/business-email",
+    gradient: "from-primary to-violet-500",
   },
   {
     icon: Globe,
@@ -88,10 +95,10 @@ export function ServicesOverview() {
           className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6"
         >
           {serviceCategories.map((service) => (
-            <motion.div key={service.title} variants={itemVariants}>
+            <motion.div key={service.title} variants={itemVariants} className="h-full">
               <Link
                 to={service.href}
-                className="group block bg-card rounded-2xl p-8 border border-border hover:border-primary/30 transition-all duration-300 hover:-translate-y-1 hover:shadow-xl"
+                className="group block h-full bg-card rounded-2xl p-8 border border-border hover:border-primary/30 transition-all duration-300 hover:-translate-y-1 hover:shadow-xl"
               >
                 <div className={`w-14 h-14 rounded-2xl bg-gradient-to-br ${service.gradient} flex items-center justify-center mb-6`}>
                   <service.icon className="w-7 h-7 text-white" />

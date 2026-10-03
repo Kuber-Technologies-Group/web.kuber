@@ -5,6 +5,7 @@ import kuberLogo from "@/assets/kuber-logo.svg";
 const footerLinks = {
   services: [
   { label: "Software Development", href: "/services#technology" },
+  { label: "Business Email", href: "/services/business-email" },
   { label: "IT Infrastructure", href: "/services#infrastructure" },
   { label: "IT Consulting", href: "/services#consulting" },
   { label: "Digital Marketing", href: "/services#digital" },
@@ -17,7 +18,7 @@ const footerLinks = {
 
   legal: [
   { label: "Privacy Policy", href: "/privacy-policy" },
-  { label: "Terms of Service", href: "#" }]
+  { label: "Terms & Conditions", href: "/terms" }]
 
 };
 
@@ -92,6 +93,10 @@ export function Footer() {
               <li className="flex items-center gap-3 text-sm text-white/60">
                 <Mail className="w-4 h-4 text-kuber-cyan" />
                 info@kuber.co.zw
+              </li>
+              <li className="flex items-center gap-3 text-sm text-white/60">
+                <Mail className="w-4 h-4 text-kuber-cyan" />
+                sales@kuber.co.zw
               </li>
               <li className="flex items-center gap-3 text-sm text-white/60">
                 <Phone className="w-4 h-4 text-kuber-cyan" />

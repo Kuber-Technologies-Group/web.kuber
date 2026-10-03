@@ -1,4 +1,6 @@
 import { useState } from "react";
+import { useSearchParams } from "react-router-dom";
+import { emailPlans } from "@/content/emailPlans";
 import { motion } from "framer-motion";
 import { Mail, Phone, MapPin, MessageCircle, Send, Clock } from "lucide-react";
 import { Layout } from "@/components/layout/Layout";
@@ -11,7 +13,7 @@ const contactInfo = [
   {
     icon: Mail,
     title: "Email Us",
-    description: "Drop us a line anytime",
+    description: "Sales, support and general enquiries",
     value: "info@kuber.co.zw",
     href: "mailto:info@kuber.co.zw",
   },
@@ -25,7 +27,7 @@ const contactInfo = [
   {
     icon: MessageCircle,
     title: "WhatsApp",
-    description: "Quick response guaranteed",
+    description: "Message us directly",
     value: "Chat with us",
     href: "https://wa.me/263779146262",
   },
@@ -38,32 +40,93 @@ const contactInfo = [
   },
 ];
 
+const INFO_EMAIL = "info@kuber.co.zw"; // delivers to both the support and sales mailboxes
+const WHATSAPP_NUMBER = "263779146262";
+
+const serviceLabels: Record<string, string> = {
+  software: "Software Development",
+  infrastructure: "IT Infrastructure",
+  consulting: "IT Consulting",
+  digital: "Digital Marketing",
+  hardware: "Hardware Supply",
+  hosting: "Email & Web Hosting",
+  other: "Other",
+};
+
 const Contact = () => {
   const { toast } = useToast();
-  const [isSubmitting, setIsSubmitting] = useState(false);
+  const [params] = useSearchParams();
+  const svcMap: Record<string, string> = {
+    email: "hosting", hosting: "hosting", software: "software", websites: "software",
+    domains: "infrastructure", consulting: "consulting", hardware: "hardware", digital: "digital",
+  };
+  const planParam = params.get("plan");
+  // "starter" exists for both websites and email, so only read it as an email plan when the CTA came from email
+  const plan = params.get("service") === "email" ? emailPlans.find((p) => p.id === planParam) : undefined;
+  const billing = params.get("billing") === "annual" ? "annually" : "monthly";
   const [formData, setFormData] = useState({
     name: "",
     email: "",
     phone: "",
     company: "",
-    service: "",
-    message: "",
+    service: svcMap[params.get("service") ?? ""] ?? "",
+    message: plan
+      ? `I would like the ${plan.name} email plan, billed ${billing}.\n\n`
+      : planParam
+        ? `I am interested in the ${planParam} website option.\n\n`
+        : "",
   });
 
   const handleChange = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement>) => {
     setFormData({ ...formData, [e.target.name]: e.target.value });
   };
 
-  const handleSubmit = async (e: React.FormEvent) => {
+  /** Subject and body carry the context the CTA passed (service, plan, billing) so the inbox is pre-sorted. */
+  const buildEnquiry = () => {
+    const serviceLabel = serviceLabels[formData.service];
+    const subject = plan
+      ? `Email plan enquiry: ${plan.name} (${billing})`
+      : planParam
+        ? `Website enquiry: ${planParam.charAt(0).toUpperCase() + planParam.slice(1)}`
+        : serviceLabel
+          ? `Enquiry: ${serviceLabel}`
+          : "Website enquiry";
+    const lines = [
+      `Name: ${formData.name}`,
+      `Email: ${formData.email}`,
+      formData.phone && `Phone: ${formData.phone}`,
+      formData.company && `Company: ${formData.company}`,
+      serviceLabel && `Service: ${serviceLabel}`,
+      "",
+      formData.message,
+      "",
+      "Sent from the kuber.co.zw contact form",
+    ].filter((l) => l !== false) as string[];
+    return { subject, body: lines.join("\n") };
+  };
+
+  const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
-    setIsSubmitting(true);
-    await new Promise((resolve) => setTimeout(resolve, 1000));
+    const { subject, body } = buildEnquiry();
+    window.location.href = `mailto:${INFO_EMAIL}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
     toast({
-      title: "Message Sent!",
-      description: "We'll get back to you within 24 hours.",
+      title: "Opening your email app",
+      description: `Check the message and press send. If nothing opens, email ${INFO_EMAIL} or use WhatsApp.`,
     });
-    setFormData({ name: "", email: "", phone: "", company: "", service: "", message: "" });
-    setIsSubmitting(false);
+  };
+
+  const handleWhatsApp = () => {
+    if (!formData.name.trim() || !formData.message.trim()) {
+      toast({
+        title: "Add your name and message first",
+        description: "Then we can open WhatsApp with your enquiry ready to send.",
+        variant: "destructive",
+      });
+      return;
+    }
+    const { subject, body } = buildEnquiry();
+    const text = `${subject}\n\n${body}`;
+    window.open(`https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(text)}`, "_blank", "noopener,noreferrer");
   };
 
   return (
@@ -187,14 +250,19 @@ const Contact = () => {
                     <Textarea name="message" value={formData.message} onChange={handleChange} placeholder="Tell us about your project or inquiry..." required rows={5} className="resize-none" />
                   </div>
 
-                  <Button type="submit" size="lg" className="w-full" disabled={isSubmitting}>
-                    {isSubmitting ? "Sending..." : (
-                      <>
-                        Send Message
-                        <Send className="w-5 h-5" />
-                      </>
-                    )}
-                  </Button>
+                  <div className="flex flex-col gap-3 sm:flex-row">
+                    <Button type="submit" size="lg" className="w-full sm:flex-1">
+                      Send by Email
+                      <Send className="w-5 h-5" />
+                    </Button>
+                    <Button type="button" size="lg" variant="outline" className="w-full sm:flex-1" onClick={handleWhatsApp}>
+                      <MessageCircle className="w-5 h-5" />
+                      Send via WhatsApp
+                    </Button>
+                  </div>
+                  <p className="text-xs text-muted-foreground">
+                    Email opens your email app with the message ready to send to {INFO_EMAIL}. Prefer chat? Use WhatsApp.
+                  </p>
                 </form>
               </div>
             </motion.div>
@@ -242,11 +310,18 @@ const Contact = () => {
               </div>
 
               <div className="bg-gradient-to-br from-primary/10 to-accent/10 rounded-2xl p-8 border border-primary/20">
-                <h3 className="font-semibold text-foreground mb-2">Quick Response Guarantee</h3>
-                <p className="text-sm text-muted-foreground">
-                  We typically respond to all inquiries within 24 hours during business days. 
-                  For urgent matters, please call or WhatsApp us directly.
-                </p>
+                <h3 className="font-semibold text-foreground mb-3">Which address should I use?</h3>
+                <ul className="space-y-3 text-sm text-muted-foreground">
+                  <li>
+                    <a href="mailto:sales@kuber.co.zw" className="font-medium text-primary hover:underline">sales@kuber.co.zw</a>
+                    <span className="block">New projects, quotes and plan enquiries.</span>
+                  </li>
+                  <li>
+                    <a href="mailto:info@kuber.co.zw" className="font-medium text-primary hover:underline">info@kuber.co.zw</a>
+                    <span className="block">General questions and support. Reaches both our support and sales teams.</span>
+                  </li>
+                </ul>
+                <p className="mt-4 text-sm text-muted-foreground">For urgent matters, please call or WhatsApp us directly.</p>
               </div>
             </motion.div>
           </div>
