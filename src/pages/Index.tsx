@@ -11,6 +11,7 @@ import { EmailFeature } from "@/components/home/EmailFeature";
 import { WebsiteSolutions } from "@/components/home/WebsiteSolutions";
 import { ProcessSection } from "@/components/home/ProcessSection";
 import { AboutBrief } from "@/components/home/AboutBrief";
+import { DomainSearch } from "@/components/domain/DomainSearch";
 
 const Index = () => {
   return (
@@ -18,6 +19,7 @@ const Index = () => {
       <HeroSection />
       <ValueStrip />
       <ServicesOverview />
+      <DomainSearch id="domains" />
       <WhyChooseUs />
       <IndustriesSection />
       <WebsiteSolutions />

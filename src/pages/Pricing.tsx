@@ -3,6 +3,7 @@ import { Link } from "react-router-dom";
 import { Check, ArrowRight, Mail, Globe, Zap } from "lucide-react";
 import { Layout } from "@/components/layout/Layout";
 import { Button } from "@/components/ui/button";
+import { DomainSearch } from "@/components/domain/DomainSearch";
 import { EmailPlansSection } from "@/components/pricing/EmailPlansSection";
 
 const domainPricing = [
@@ -57,6 +58,9 @@ const Pricing = () => {
 
       {/* Email Plans */}
       <EmailPlansSection />
+
+      {/* Domain search */}
+      <DomainSearch className="bg-background" />
 
       {/* Domain Pricing */}
       <section className="section-padding bg-secondary/30">

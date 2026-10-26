@@ -61,6 +61,8 @@ const Contact = () => {
     domains: "infrastructure", consulting: "consulting", hardware: "hardware", digital: "digital",
   };
   const planParam = params.get("plan");
+  const domainParam = (params.get("domain") ?? "").toLowerCase();
+  const requestedDomain = /^[a-z0-9-]{1,63}\.co\.zw$/.test(domainParam) ? domainParam : "";
   // "starter" exists for both websites and email, so only read it as an email plan when the CTA came from email
   const plan = params.get("service") === "email" ? emailPlans.find((p) => p.id === planParam) : undefined;
   const billing = params.get("billing") === "annual" ? "annually" : "monthly";
@@ -70,7 +72,9 @@ const Contact = () => {
     phone: "",
     company: "",
     service: svcMap[params.get("service") ?? ""] ?? "",
-    message: plan
+    message: requestedDomain
+      ? `I would like to register ${requestedDomain}.\n\n`
+      : plan
       ? `I would like the ${plan.name} email plan, billed ${billing}.\n\n`
       : planParam
         ? `I am interested in the ${planParam} website option.\n\n`
@@ -84,7 +88,9 @@ const Contact = () => {
   /** Subject and body carry the context the CTA passed (service, plan, billing) so the inbox is pre-sorted. */
   const buildEnquiry = () => {
     const serviceLabel = serviceLabels[formData.service];
-    const subject = plan
+    const subject = requestedDomain
+      ? `Domain registration: ${requestedDomain}`
+      : plan
       ? `Email plan enquiry: ${plan.name} (${billing})`
       : planParam
         ? `Website enquiry: ${planParam.charAt(0).toUpperCase() + planParam.slice(1)}`
