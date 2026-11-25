@@ -86,8 +86,8 @@ const About = () => {
               <div className="space-y-4 text-muted-foreground">
                 <p>
                   Kuber Technologies was founded with a vision to bridge the digital gap 
-                  for businesses across Africa. What started as an IT consultancy has grown 
-                  into a full-service technology company trusted by hundreds of organizations.
+                  for businesses in Zimbabwe. What started as an IT consultancy has grown
+                  into a technology company delivering websites, business email, hosting and software.
                 </p>
                 <p>
                   We understand the unique challenges faced by businesses in our region and 
@@ -114,18 +114,6 @@ const About = () => {
                   alt="Kuber Technologies team collaborating"
                   className="w-full h-auto object-cover"
                 />
-              </div>
-              <div className="absolute -bottom-6 -right-6 bg-card rounded-2xl p-6 shadow-lg border border-border">
-                <div className="grid grid-cols-2 gap-6">
-                  <div className="text-center">
-                    <div className="text-3xl font-bold text-primary">500+</div>
-                    <div className="text-xs text-muted-foreground">Happy Clients</div>
-                  </div>
-                  <div className="text-center">
-                    <div className="text-3xl font-bold text-primary">5+</div>
-                    <div className="text-xs text-muted-foreground">Years</div>
-                  </div>
-                </div>
               </div>
             </motion.div>
           </div>

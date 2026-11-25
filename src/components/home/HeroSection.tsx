@@ -93,9 +93,9 @@ export function HeroSection() {
                 className="mt-16 grid grid-cols-3 gap-8 max-w-md mx-auto lg:mx-0"
               >
                 {[
-                  { value: "500+", label: "Clients Served" },
-                  { value: "99.9%", label: "Uptime SLA" },
-                  { value: "24/7", label: "Support" },
+                  { value: "$3.99", label: "Business email / month" },
+                  { value: "$5", label: ".co.zw domain / year" },
+                  { value: "Local", label: "Bulawayo-based support" },
                 ].map((stat) => (
                   <div key={stat.label} className="text-center lg:text-left">
                     <div className="text-2xl md:text-3xl font-bold text-white">{stat.value}</div>

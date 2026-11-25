@@ -4,7 +4,6 @@ import { ServicesOverview } from "@/components/home/ServicesOverview";
 import { WhyChooseUs } from "@/components/home/WhyChooseUs";
 import { IndustriesSection } from "@/components/home/IndustriesSection";
 import { PortfolioSection } from "@/components/home/PortfolioSection";
-import { Testimonials } from "@/components/home/Testimonials";
 import { CTASection } from "@/components/home/CTASection";
 import { ValueStrip } from "@/components/home/ValueStrip";
 import { EmailFeature } from "@/components/home/EmailFeature";
@@ -23,7 +22,7 @@ const Index = () => {
       <WebsiteSolutions />
       <EmailFeature />
       <PortfolioSection />
-      <Testimonials />
+      {/* <Testimonials /> hidden until real client quotes are approved; edit content in Testimonials.tsx */}
       <ProcessSection />
       <AboutBrief />
       <CTASection />

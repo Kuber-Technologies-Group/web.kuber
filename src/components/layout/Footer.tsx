@@ -22,6 +22,12 @@ const footerLinks = {
 
 };
 
+const socialLinks = [
+  { label: "LinkedIn", icon: Linkedin, href: "" },
+  { label: "X (Twitter)", icon: Twitter, href: "" },
+  { label: "Facebook", icon: Facebook, href: "" },
+];
+
 export function Footer() {
   return (
     <footer className="dark-section text-white">
@@ -41,21 +47,23 @@ export function Footer() {
               A diversified technology company delivering innovative solutions across 
               software, infrastructure, digital media, and business consulting.
             </p>
-            {/* Social icons */}
+            {/* Social icons: only profiles with a real URL are shown. Fill in href to publish one. */}
+            {socialLinks.some((s) => s.href) &&
             <div className="flex items-center gap-3 pt-2">
-              {[{ icon: Linkedin, href: "#" },
-              { icon: Twitter, href: "#" },
-              { icon: Facebook, href: "#" }].
-              map((social, i) =>
+              {socialLinks.filter((s) => s.href).map((social) =>
               <a
-                key={i}
+                key={social.label}
                 href={social.href}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label={social.label}
                 className="w-10 h-10 rounded-xl bg-white/10 flex items-center justify-center hover:bg-primary/30 transition-colors">
-                
+
                   <social.icon className="w-4 h-4 text-white/70" />
                 </a>
               )}
             </div>
+            }
           </div>
 
           {/* Services */}

@@ -33,10 +33,10 @@ const contactInfo = [
   },
   {
     icon: MapPin,
-    title: "Visit Us",
-    description: "Come say hello",
+    title: "Location",
+    description: "Serving businesses across Zimbabwe",
     value: "Bulawayo, Zimbabwe",
-    href: "#",
+    href: "",
   },
 ];
 
@@ -164,7 +164,7 @@ const Contact = () => {
             {contactInfo.map((info, index) => (
               <motion.a
                 key={info.title}
-                href={info.href}
+                href={info.href || undefined}
                 target={info.href.startsWith("http") ? "_blank" : undefined}
                 rel={info.href.startsWith("http") ? "noopener noreferrer" : undefined}
                 initial={{ opacity: 0, y: 20 }}

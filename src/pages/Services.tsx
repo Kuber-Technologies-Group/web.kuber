@@ -30,7 +30,7 @@ const serviceCategories = [
     icon: Globe,
     gradient: "from-kuber-cyan to-emerald-500",
     title: "IT Infrastructure",
-    description: "Robust networking and hosting solutions that keep your business running 24/7 with enterprise reliability.",
+    description: "Robust networking and hosting solutions that keep your business connected and running reliably.",
     services: [
       { icon: Wifi, text: "Networking & LAN/WAN Setup" },
       { icon: Mail, text: "Email & Web Hosting" },
