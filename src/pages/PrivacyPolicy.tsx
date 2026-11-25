@@ -1,8 +1,14 @@
 import { Layout } from "@/components/layout/Layout";
 
+import { Seo } from "@/components/Seo";
 export default function PrivacyPolicy() {
   return (
     <Layout>
+      <Seo
+        title="Privacy Policy | Kuber Technologies"
+        description="How Kuber Intelligent Tech Systems (Pvt) Ltd, trading as Kuber Technologies, collects, uses and protects your personal information."
+        path="/privacy-policy"
+      />
       <div className="pt-24 pb-16">
         <div className="container-custom max-w-4xl">
           {/* Header */}

@@ -7,6 +7,7 @@ import teamCollaboration from "@/assets/team-collaboration.jpg";
 import kitsLogo from "@/assets/brand/kits-logo-color.webp";
 import kuberLogo from "@/assets/brand/kuber-logo-color.png";
 
+import { Seo } from "@/components/Seo";
 const values = [
   {
     icon: Star,
@@ -46,6 +47,11 @@ const itemVariants = {
 const About = () => {
   return (
     <Layout>
+      <Seo
+        title="About Kuber Technologies | Kuber Intelligent Tech Systems (Pvt) Ltd"
+        description="Kuber Technologies is the trading name of Kuber Intelligent Tech Systems (Pvt) Ltd, a Bulawayo-based technology company helping Zimbabwean businesses get online."
+        path="/about"
+      />
       {/* Hero */}
       <section className="dark-section relative overflow-hidden">
         <div className="absolute inset-0">

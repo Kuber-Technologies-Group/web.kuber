@@ -5,6 +5,8 @@ interface SeoProps {
   title: string;
   description: string;
   path?: string;
+  /** Keep this page out of search results (e.g. the 404 page). */
+  noindex?: boolean;
 }
 
 function setMeta(selector: string, attr: "name" | "property", key: string, value: string) {
@@ -18,8 +20,11 @@ function setMeta(selector: string, attr: "name" | "property", key: string, value
 }
 
 /** Per-route title, description, canonical and social tags for the single-page app. */
-export function Seo({ title, description, path = "/" }: SeoProps) {
+export function Seo({ title, description, path = "/", noindex = false }: SeoProps) {
   useEffect(() => {
+    const robots = document.head.querySelector('meta[name="robots"]');
+    if (noindex) setMeta('meta[name="robots"]', "name", "robots", "noindex, follow");
+    else robots?.remove();
     const url = `${company.url}${path === "/" ? "/" : path}`;
     document.title = title;
     setMeta('meta[name="description"]', "name", "description", description);
@@ -35,6 +40,6 @@ export function Seo({ title, description, path = "/" }: SeoProps) {
       document.head.appendChild(link);
     }
     link.href = url;
-  }, [title, description, path]);
+  }, [title, description, path, noindex]);
   return null;
 }

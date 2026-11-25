@@ -5,6 +5,7 @@ import { Layout } from "@/components/layout/Layout";
 import { Button } from "@/components/ui/button";
 import { EmailPlansSection } from "@/components/pricing/EmailPlansSection";
 
+import { Seo } from "@/components/Seo";
 const domainPricing = [
   { tld: ".com", price: "$25", period: "/year", popular: false },
   { tld: ".co.zw", price: "$5", period: "/year", popular: true },
@@ -29,6 +30,11 @@ const itemVariants = {
 const Pricing = () => {
   return (
     <Layout>
+      <Seo
+        title="Pricing: Business Email, .co.zw Domains & Hosting | Kuber Technologies"
+        description="Transparent USD pricing for business email plans from $3.99/month and domain registration, including .co.zw from $5 a year. Custom quotes for websites and software."
+        path="/pricing"
+      />
       {/* Hero */}
       <section className="dark-section relative overflow-hidden">
         <div className="absolute inset-0">

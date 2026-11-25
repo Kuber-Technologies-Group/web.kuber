@@ -9,6 +9,7 @@ import {
 import { Layout } from "@/components/layout/Layout";
 import { Button } from "@/components/ui/button";
 
+import { Seo } from "@/components/Seo";
 /** Ordered by what Kuber sells most. `aliases` keep old #anchors (footer, shared links) working. */
 const serviceCategories = [
   {
@@ -143,6 +144,11 @@ const itemVariants = {
 const Services = () => {
   return (
     <Layout>
+      <Seo
+        title="Website Design, Business Email, Hosting & IT Services | Kuber Technologies"
+        description="Website design, business email, web hosting, .co.zw domain registration, custom software and IT support for businesses in Bulawayo and across Zimbabwe."
+        path="/services"
+      />
       {/* Hero */}
       <section className="dark-section relative overflow-hidden">
         <div className="absolute inset-0">

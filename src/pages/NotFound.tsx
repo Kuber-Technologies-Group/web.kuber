@@ -3,6 +3,7 @@ import { useEffect } from "react";
 import { motion } from "framer-motion";
 import kuberLogo from "@/assets/brand/kuber-logo-white.png";
 
+import { Seo } from "@/components/Seo";
 /* ☁️ CLOUD (visible on dark bg) */
 const Cloud = ({ className }: { className: string }) => (
   <motion.div
@@ -55,6 +56,12 @@ const NotFound = () => {
 
   return (
     <div className="relative flex min-h-screen items-center justify-center overflow-hidden bg-gradient-to-br from-[#050B18] via-[#070F25] to-[#020617]">
+      <Seo
+        title="Page Not Found | Kuber Technologies"
+        description="The page you are looking for could not be found."
+        path="/404"
+        noindex
+      />
 
       {/* ☁️ CLOUD LAYER */}
       <div className="absolute inset-0 z-0">
