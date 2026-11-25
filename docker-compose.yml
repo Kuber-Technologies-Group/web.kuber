@@ -1,0 +1,41 @@
+# Kuber Technologies website (www.kuber.co.zw)
+#
+# No ports are published to the server or the internet. The container only exposes
+# port 80 inside the "kuber-proxy" Docker network, where Nginx Proxy Manager reaches it
+# by name (kuber-website:80) and serves it publicly on the domain with HTTPS.
+#
+#   cp .env.example .env
+#   docker compose up -d --build
+
+name: ${COMPOSE_PROJECT_NAME:-kuber-website}
+
+services:
+  website:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    image: kuber/website:${IMAGE_TAG:-latest}
+    container_name: ${CONTAINER_NAME:-kuber-website}
+    restart: unless-stopped
+    expose:
+      - "80"
+    networks:
+      - kuber-proxy
+    security_opt:
+      - no-new-privileges:true
+    read_only: true
+    tmpfs:
+      - /var/cache/nginx
+      - /var/run
+      - /tmp
+    logging:
+      driver: json-file
+      options:
+        max-size: "10m"
+        max-file: "3"
+
+networks:
+  # The existing network that Nginx Proxy Manager is attached to
+  kuber-proxy:
+    external: true
+    name: ${PROXY_NETWORK:-kuber-proxy}
