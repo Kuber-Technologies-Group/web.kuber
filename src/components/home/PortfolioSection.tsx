@@ -1,7 +1,8 @@
 import { motion } from "framer-motion";
 import { ArrowRight, ExternalLink } from "lucide-react";
 import atomChickensImg from "@/assets/portfolio-atomchickens.png";
-import brandingHubImg from "@/assets/portfolio-brandinghub-new.png";
+import brandingHubImg from "@/assets/portfolio-brandinghub.webp";
+import driftImg from "@/assets/portfolio-drift.webp";
 import { DriftPreview } from "./DriftPreview";
 
 const projects: {
@@ -16,8 +17,8 @@ const projects: {
     title: "Drift Solutions",
     category: "Website Design & Development",
     description: "A corporate website for DRIFT People & Management Solutions, a people and management advisory firm, built around its navy and gold identity.",
-    url: "/contact?service=websites",
-    preview: true,
+    image: driftImg,
+    url: "https://driftsolutions.co.zw",
   },
   {
     title: "Atomc Chickens",
@@ -29,7 +30,7 @@ const projects: {
   {
     title: "BrandingHub",
     category: "Website Development",
-    description: "Built a sleek, creative agency website for a branding and design company, featuring portfolio showcases and service listings.",
+    description: "A bold website for a Zimbabwean branding and printing company, showcasing its print, signage and apparel work and turning visitors into quote requests.",
     image: brandingHubImg,
     url: "https://brandinghub.co.zw",
   },

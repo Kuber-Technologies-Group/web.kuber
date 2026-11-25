@@ -41,11 +41,11 @@ export function Footer() {
 </span>
             </div>
             <p className="text-xs text-kuber-cyan">
-              Innovating Technology. Powering Businesses.
+              Empowering Smart Business Growth
             </p>
             <p className="text-white/60 text-sm leading-relaxed">
-              A diversified technology company delivering innovative solutions across 
-              software, infrastructure, digital media, and business consulting.
+              Websites, business email, hosting and IT support for businesses in Zimbabwe,
+              from a local team in Bulawayo.
             </p>
             {/* Social icons: only profiles with a real URL are shown. Fill in href to publish one. */}
             {socialLinks.some((s) => s.href) &&
@@ -98,17 +98,23 @@ export function Footer() {
           <div>
             <h4 className="font-semibold mb-4 text-white">Contact Us</h4>
             <ul className="space-y-3">
-              <li className="flex items-center gap-3 text-sm text-white/60">
-                <Mail className="w-4 h-4 text-kuber-cyan" />
-                info@kuber.co.zw
+              <li className="flex items-start gap-3 text-sm text-white/60">
+                <Mail className="w-4 h-4 text-kuber-cyan mt-0.5" />
+                <span>
+                  <a href="mailto:info@kuber.co.zw" className="hover:text-white transition-colors">info@kuber.co.zw</a>
+                  <span className="block text-xs text-white/40">General enquiries &amp; support</span>
+                </span>
               </li>
-              <li className="flex items-center gap-3 text-sm text-white/60">
-                <Mail className="w-4 h-4 text-kuber-cyan" />
-                sales@kuber.co.zw
+              <li className="flex items-start gap-3 text-sm text-white/60">
+                <Mail className="w-4 h-4 text-kuber-cyan mt-0.5" />
+                <span>
+                  <a href="mailto:sales@kuber.co.zw" className="hover:text-white transition-colors">sales@kuber.co.zw</a>
+                  <span className="block text-xs text-white/40">Quotes &amp; orders</span>
+                </span>
               </li>
               <li className="flex items-center gap-3 text-sm text-white/60">
                 <Phone className="w-4 h-4 text-kuber-cyan" />
-                +263 77 914 6262
+                <a href="tel:+263779146262" className="hover:text-white transition-colors">+263 77 914 6262</a>
               </li>
               <li className="flex items-start gap-3 text-sm text-white/60">
                 <MapPin className="w-4 h-4 text-kuber-cyan mt-0.5" />

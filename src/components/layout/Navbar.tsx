@@ -28,7 +28,7 @@ export function Navbar() {
             <div className="hidden sm:block">
               <span className="text-sm font-bold text-foreground leading-none"></span>
               <span className="block text-[10px] text-muted-foreground">
-                Innovating Technology. Powering Businesses.
+                Empowering Smart Business Growth
               </span>
             </div>
           </Link>

@@ -13,7 +13,7 @@ const contactInfo = [
   {
     icon: Mail,
     title: "Email Us",
-    description: "Sales, support and general enquiries",
+    description: "General enquiries & support",
     value: "info@kuber.co.zw",
     href: "mailto:info@kuber.co.zw",
   },
@@ -21,7 +21,7 @@ const contactInfo = [
     icon: Phone,
     title: "Call Us",
     description: "Mon-Fri, 8am-6pm CAT",
-    value: "+263 779 146 262",
+    value: "+263 77 914 6262",
     href: "tel:+263779146262",
   },
   {
@@ -311,12 +311,12 @@ const Contact = () => {
                 <h3 className="font-semibold text-foreground mb-3">Which address should I use?</h3>
                 <ul className="space-y-3 text-sm text-muted-foreground">
                   <li>
-                    <a href="mailto:sales@kuber.co.zw" className="font-medium text-primary hover:underline">sales@kuber.co.zw</a>
-                    <span className="block">New projects, quotes and plan enquiries.</span>
+                    <a href="mailto:info@kuber.co.zw" className="font-medium text-primary hover:underline">info@kuber.co.zw</a>
+                    <span className="block">General enquiries and support. Reaches both our support and sales teams.</span>
                   </li>
                   <li>
-                    <a href="mailto:info@kuber.co.zw" className="font-medium text-primary hover:underline">info@kuber.co.zw</a>
-                    <span className="block">General questions and support. Reaches both our support and sales teams.</span>
+                    <a href="mailto:sales@kuber.co.zw" className="font-medium text-primary hover:underline">sales@kuber.co.zw</a>
+                    <span className="block">Quotes, orders and new projects.</span>
                   </li>
                 </ul>
                 <p className="mt-4 text-sm text-muted-foreground">For urgent matters, please call or WhatsApp us directly.</p>

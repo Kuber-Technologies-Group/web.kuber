@@ -5,7 +5,7 @@ import { Wheat, Briefcase, Palette, Store } from "lucide-react";
 const industries = [
   { icon: Wheat, title: "Agriculture", description: "Websites for farming and food producers", client: "Atomc Chickens" },
   { icon: Briefcase, title: "Professional Services", description: "Corporate websites for advisory and consulting firms", client: "Drift Solutions" },
-  { icon: Palette, title: "Creative & Design", description: "Portfolio websites for agencies and studios", client: "BrandingHub" },
+  { icon: Palette, title: "Branding & Printing", description: "Websites that showcase work and bring in quote requests", client: "BrandingHub" },
   { icon: Store, title: "Small Businesses", description: "Websites, email and domains for businesses getting online", client: null as string | null },
 ];
 
