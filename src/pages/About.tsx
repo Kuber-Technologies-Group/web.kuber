@@ -8,23 +8,23 @@ import teamCollaboration from "@/assets/team-collaboration.jpg";
 const values = [
   {
     icon: Star,
-    title: "Innovation",
-    description: "We continuously explore new technologies and methods to deliver cutting-edge solutions.",
+    title: "Practical",
+    description: "We recommend what your business actually needs, not the most expensive option.",
   },
   {
     icon: Heart,
     title: "Integrity",
-    description: "Honesty and transparency guide every interaction with our clients and partners.",
+    description: "Clear quotes, published prices and straight answers. No hidden fees.",
   },
   {
     icon: Target,
     title: "Reliability",
-    description: "We deliver on our promises with consistent, dependable service you can count on.",
+    description: "We do what we agreed, when we agreed, and stay reachable after launch.",
   },
   {
     icon: Eye,
-    title: "Excellence",
-    description: "We strive for the highest standards in everything we do, never settling for mediocrity.",
+    title: "Local",
+    description: "A Bulawayo-based team that understands how Zimbabwean businesses work.",
   },
 ];
 
@@ -60,11 +60,11 @@ const About = () => {
               About Kuber Technologies
             </span>
             <h1 className="text-4xl md:text-5xl font-bold text-white mt-3 mb-6">
-              Empowering Businesses Through Technology
+              Technology With Purpose
             </h1>
             <p className="text-lg text-white/60">
-              A diversified technology company delivering innovative, reliable, and 
-              scalable solutions across multiple industries.
+              A Zimbabwean technology company helping businesses get online, communicate
+              professionally and run on technology that works.
             </p>
           </motion.div>
         </div>
@@ -85,19 +85,19 @@ const About = () => {
               </h2>
               <div className="space-y-4 text-muted-foreground">
                 <p>
-                  Kuber Technologies was founded with a vision to bridge the digital gap 
-                  for businesses in Zimbabwe. What started as an IT consultancy has grown
-                  into a technology company delivering websites, business email, hosting and software.
+                  Kuber Technologies is the trading name of Kuber Intelligent Tech Systems (Pvt) Ltd,
+                  a technology company based in Bulawayo, Zimbabwe. What started as an IT consultancy
+                  now delivers websites, business email, hosting and software for businesses and organisations.
                 </p>
                 <p>
-                  We understand the unique challenges faced by businesses in our region and 
-                  have built a comprehensive suite of services — from custom software development 
-                  and IT infrastructure to digital marketing and hardware supply.
+                  Many businesses still run on a free email address and no website, or on systems
+                  that don't fit the way they work. We fix that, starting with whatever matters most
+                  to you, whether that is a professional email address, a website that brings in
+                  enquiries or a custom system.
                 </p>
                 <p>
-                  Today, we're proud to be expanding across industries including agriculture, 
-                  real estate, logistics, and e-commerce, bringing the same commitment to 
-                  innovation and reliability to every sector we serve.
+                  Our goal is simple: make technology practical, accessible and useful, and stay
+                  around to support it after launch.
                 </p>
               </div>
             </motion.div>
@@ -136,8 +136,8 @@ const About = () => {
               </div>
               <h3 className="text-2xl font-bold text-foreground mb-4">Our Mission</h3>
               <p className="text-muted-foreground">
-                To deliver innovative, reliable technology solutions that empower businesses 
-                to achieve their growth objectives and thrive in an increasingly connected world.
+                To make technology practical, accessible and useful for businesses, from a
+                professional email address to a complete website or custom system.
               </p>
             </motion.div>
             <motion.div
@@ -152,8 +152,8 @@ const About = () => {
               </div>
               <h3 className="text-2xl font-bold text-foreground mb-4">Our Vision</h3>
               <p className="text-muted-foreground">
-                To become Africa's most trusted technology company, setting the standard 
-                for excellence across software, infrastructure, and digital solutions.
+                To be the technology partner Zimbabwean businesses trust to get online,
+                stay online and grow.
               </p>
             </motion.div>
           </div>

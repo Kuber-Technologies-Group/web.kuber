@@ -1,7 +1,8 @@
 import { motion } from "framer-motion";
 import { Link } from "react-router-dom";
-import { ArrowRight, ChevronRight } from "lucide-react";
+import { ArrowRight, ChevronRight, Globe, Mail } from "lucide-react";
 import { Button } from "@/components/ui/button";
+import atomcChickensImg from "@/assets/portfolio-atomchickens.png";
 
 export function HeroSection() {
   return (
@@ -32,7 +33,7 @@ export function HeroSection() {
               >
                 <span className="w-2 h-2 rounded-full bg-kuber-cyan animate-pulse" />
                 <span className="text-sm font-medium text-white/80">
-                  Full-Service Technology Company
+                  Innovating Technology. Powering Businesses.
                 </span>
               </motion.div>
 
@@ -43,8 +44,8 @@ export function HeroSection() {
                 transition={{ duration: 0.5, delay: 0.1 }}
                 className="text-4xl md:text-5xl lg:text-6xl xl:text-7xl font-extrabold text-white leading-[1.1] mb-6"
               >
-                Innovating Technology.{" "}
-                <span className="text-gradient">Powering Businesses.</span>
+                Get your business online,{" "}
+                <span className="text-gradient">professionally.</span>
               </motion.h1>
 
               {/* Subheadline */}
@@ -54,9 +55,9 @@ export function HeroSection() {
                 transition={{ duration: 0.5, delay: 0.2 }}
                 className="text-lg md:text-xl text-white/60 mb-10 max-w-xl mx-auto lg:mx-0"
               >
-                From custom software development to IT infrastructure, digital marketing 
-                to business consulting — Kuber Technologies delivers end-to-end solutions 
-                that drive growth.
+                Websites, business email on your own domain, hosting and IT support for
+                Zimbabwean businesses. Professional email from $3.99 a month, set up and
+                supported by a local team.
               </motion.p>
 
               {/* CTAs */}
@@ -68,7 +69,7 @@ export function HeroSection() {
               >
                 <Button size="xl" asChild className="shadow-glow">
                   <Link to="/contact">
-                    Get Started
+                    Get a Quote
                     <ArrowRight className="w-5 h-5" />
                   </Link>
                 </Button>
@@ -78,8 +79,8 @@ export function HeroSection() {
                   className="text-white/80 hover:text-white hover:bg-white/10 border border-white/20"
                   asChild
                 >
-                  <Link to="/services">
-                    Our Services
+                  <Link to="/services/business-email">
+                    See Email Plans
                     <ChevronRight className="w-5 h-5" />
                   </Link>
                 </Button>
@@ -105,53 +106,67 @@ export function HeroSection() {
               </motion.div>
             </div>
 
-            {/* Right side - Abstract tech visual */}
+            {/* Right side - a real client website, with the services around it */}
             <motion.div
-              initial={{ opacity: 0, scale: 0.9 }}
+              initial={{ opacity: 0, scale: 0.95 }}
               animate={{ opacity: 1, scale: 1 }}
               transition={{ duration: 0.8, delay: 0.3 }}
-              className="relative hidden lg:flex items-center justify-center"
+              className="relative hidden lg:block"
             >
-              {/* Central glowing orb */}
-              <div className="relative w-[450px] h-[450px]">
-                <div className="absolute inset-0 rounded-full bg-gradient-to-br from-primary/20 to-kuber-cyan/20 blur-3xl" />
-                <div className="absolute inset-8 rounded-full bg-gradient-to-br from-primary/10 to-kuber-cyan/10 backdrop-blur-sm border border-white/10" />
-                <div className="absolute inset-16 rounded-full bg-gradient-to-br from-primary/20 to-kuber-cyan/15 backdrop-blur-sm border border-white/15" />
-                <div className="absolute inset-24 rounded-full bg-gradient-to-br from-primary/30 to-kuber-cyan/20 backdrop-blur-sm border border-white/20 flex items-center justify-center">
-                  <div className="text-center">
-                    <div className="text-4xl font-extrabold text-white mb-1">KT</div>
-                    <div className="text-xs text-white/60">Technologies</div>
-                  </div>
+              <div className="absolute -inset-8 rounded-[2.5rem] bg-gradient-to-br from-primary/20 to-kuber-cyan/20 blur-3xl" aria-hidden="true" />
+
+              {/* Browser frame */}
+              <a
+                href="https://atomcchickens.co.zw"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="relative block rounded-2xl overflow-hidden border border-white/15 bg-white/5 shadow-2xl"
+              >
+                <div className="flex items-center gap-2 px-4 py-3 bg-white/10 border-b border-white/10">
+                  <span className="w-2.5 h-2.5 rounded-full bg-white/25" />
+                  <span className="w-2.5 h-2.5 rounded-full bg-white/25" />
+                  <span className="w-2.5 h-2.5 rounded-full bg-white/25" />
+                  <span className="ml-3 flex-1 rounded-md bg-white/10 px-3 py-1 text-[11px] text-white/60">
+                    atomcchickens.co.zw
+                  </span>
                 </div>
-                
-                {/* Floating cards */}
-                <motion.div
-                  animate={{ y: [-5, 5, -5] }}
-                  transition={{ duration: 4, repeat: Infinity, ease: "easeInOut" }}
-                  className="absolute -top-4 right-8 glass rounded-2xl p-4 shadow-lg"
-                >
-                  <p className="text-xs font-semibold text-white">Software Dev</p>
-                  <p className="text-[10px] text-white/60">Custom solutions</p>
-                </motion.div>
+                <img
+                  src={atomcChickensImg}
+                  alt="Atomc Chickens website, designed and built by Kuber Technologies"
+                  width={1920}
+                  height={1095}
+                  className="w-full h-auto"
+                />
+              </a>
 
-                <motion.div
-                  animate={{ y: [5, -5, 5] }}
-                  transition={{ duration: 5, repeat: Infinity, ease: "easeInOut" }}
-                  className="absolute bottom-8 -left-8 glass rounded-2xl p-4 shadow-lg"
-                >
-                  <p className="text-xs font-semibold text-white">Cloud & Hosting</p>
-                  <p className="text-[10px] text-white/60">Enterprise grade</p>
-                </motion.div>
+              {/* Floating cards */}
+              <motion.div
+                animate={{ y: [-5, 5, -5] }}
+                transition={{ duration: 4, repeat: Infinity, ease: "easeInOut" }}
+                className="absolute -bottom-8 -left-8 glass rounded-2xl p-4 shadow-lg flex items-center gap-3"
+              >
+                <span className="w-9 h-9 rounded-xl bg-primary/30 flex items-center justify-center">
+                  <Mail className="w-4 h-4 text-white" aria-hidden="true" />
+                </span>
+                <div>
+                  <p className="text-xs font-semibold text-white">you@yourbusiness.co.zw</p>
+                  <p className="text-[10px] text-white/60">Business email from $3.99/month</p>
+                </div>
+              </motion.div>
 
-                <motion.div
-                  animate={{ y: [-3, 7, -3] }}
-                  transition={{ duration: 4.5, repeat: Infinity, ease: "easeInOut" }}
-                  className="absolute top-1/2 -right-12 glass rounded-2xl p-4 shadow-lg"
-                >
-                  <p className="text-xs font-semibold text-white">IT Consulting</p>
-                  <p className="text-[10px] text-white/60">Expert guidance</p>
-                </motion.div>
-              </div>
+              <motion.div
+                animate={{ y: [5, -5, 5] }}
+                transition={{ duration: 5, repeat: Infinity, ease: "easeInOut" }}
+                className="absolute -top-6 -right-6 glass rounded-2xl p-4 shadow-lg flex items-center gap-3"
+              >
+                <span className="w-9 h-9 rounded-xl bg-kuber-cyan/30 flex items-center justify-center">
+                  <Globe className="w-4 h-4 text-white" aria-hidden="true" />
+                </span>
+                <div>
+                  <p className="text-xs font-semibold text-white">Website live</p>
+                  <p className="text-[10px] text-white/60">Designed &amp; built by Kuber</p>
+                </div>
+              </motion.div>
             </motion.div>
           </div>
         </div>

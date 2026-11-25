@@ -44,12 +44,13 @@ const INFO_EMAIL = "info@kuber.co.zw"; // delivers to both the support and sales
 const WHATSAPP_NUMBER = "263779146262";
 
 const serviceLabels: Record<string, string> = {
+  websites: "Website",
+  email: "Business Email",
+  hosting: "Hosting & Domains",
   software: "Software Development",
-  infrastructure: "IT Infrastructure",
-  consulting: "IT Consulting",
-  digital: "Digital Marketing",
+  infrastructure: "IT Support & Infrastructure",
   hardware: "Hardware Supply",
-  hosting: "Email & Web Hosting",
+  digital: "Branding, Marketing & Media",
   other: "Other",
 };
 
@@ -57,8 +58,9 @@ const Contact = () => {
   const { toast } = useToast();
   const [params] = useSearchParams();
   const svcMap: Record<string, string> = {
-    email: "hosting", hosting: "hosting", software: "software", websites: "software",
-    domains: "infrastructure", consulting: "consulting", hardware: "hardware", digital: "digital",
+    websites: "websites", email: "email", hosting: "hosting", domains: "hosting",
+    software: "software", infrastructure: "infrastructure", consulting: "infrastructure",
+    hardware: "hardware", digital: "digital",
   };
   const planParam = params.get("plan");
   // "starter" exists for both websites and email, so only read it as an email plan when the CTA came from email
@@ -235,13 +237,9 @@ const Contact = () => {
                       className="w-full h-12 px-4 rounded-xl border border-input bg-background text-foreground focus:outline-none focus:ring-2 focus:ring-ring"
                     >
                       <option value="">Select a service</option>
-                      <option value="software">Software Development</option>
-                      <option value="infrastructure">IT Infrastructure</option>
-                      <option value="consulting">IT Consulting</option>
-                      <option value="digital">Digital Marketing</option>
-                      <option value="hardware">Hardware Supply</option>
-                      <option value="hosting">Email & Web Hosting</option>
-                      <option value="other">Other</option>
+                      {Object.entries(serviceLabels).map(([value, label]) => (
+                        <option key={value} value={value}>{label}</option>
+                      ))}
                     </select>
                   </div>
 

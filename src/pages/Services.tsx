@@ -1,81 +1,114 @@
 import { motion } from "framer-motion";
 import { Link } from "react-router-dom";
-import { 
+import {
   Code, Globe, Headphones, Megaphone, Monitor, ArrowRight,
-  Server, Shield, Zap, Database, Settings, Users,
-  Wifi, Cloud, HardDrive, TrendingUp, Target, Lightbulb,
-  Palette, Volume2, Mail, Smartphone
+  Server, Shield, Database, Settings, Users,
+  Wifi, Cloud, HardDrive, Lightbulb, Palette, Volume2, Mail, Smartphone,
+  LayoutTemplate, ShoppingCart, Search, MessageCircle, Lock, Inbox, Filter, AtSign, Video,
 } from "lucide-react";
 import { Layout } from "@/components/layout/Layout";
 import { Button } from "@/components/ui/button";
 
+/** Ordered by what Kuber sells most. `aliases` keep old #anchors (footer, shared links) working. */
 const serviceCategories = [
   {
-    id: "technology",
-    icon: Code,
+    id: "websites",
+    aliases: [] as string[],
+    icon: LayoutTemplate,
     gradient: "from-primary to-kuber-cyan",
-    title: "Technology Services",
-    description: "Custom software solutions built to drive your business forward with modern, scalable architectures.",
+    title: "Websites",
+    description:
+      "Your website is often the first thing a customer sees. We design and build professional, mobile-friendly websites that explain what you do and bring in enquiries. Choose Starter, Foundation or a fully custom build.",
+    cta: { label: "Request a Website Quote", href: "/contact?service=websites" },
     services: [
-      { icon: Code, text: "Custom Software Development" },
-      { icon: Smartphone, text: "Web & Mobile Applications" },
-      { icon: Database, text: "System Integration" },
-      { icon: Settings, text: "API Development & Management" },
-      { icon: Cloud, text: "SaaS Product Development" },
-      { icon: Shield, text: "Quality Assurance & Testing" },
+      { icon: LayoutTemplate, text: "Business & Company Websites" },
+      { icon: Smartphone, text: "Mobile-Friendly Design" },
+      { icon: MessageCircle, text: "Contact Forms & WhatsApp Links" },
+      { icon: Search, text: "Search Engine Setup" },
+      { icon: ShoppingCart, text: "Online Stores" },
+      { icon: Settings, text: "Updates & Maintenance" },
     ],
   },
   {
-    id: "infrastructure",
+    id: "email",
+    aliases: [],
+    icon: Mail,
+    gradient: "from-primary to-violet-500",
+    title: "Business Email",
+    description:
+      "Professional email on your own domain, like you@yourbusiness.co.zw. Secure hosting, webmail and support, with plans from $3.99 a month, billed monthly or annually.",
+    cta: { label: "View Email Plans", href: "/services/business-email" },
+    services: [
+      { icon: AtSign, text: "Email on Your Own Domain" },
+      { icon: Lock, text: "Secure Mail Hosting" },
+      { icon: Inbox, text: "Webmail, Mobile & Desktop" },
+      { icon: Filter, text: "Spam Protection" },
+      { icon: Globe, text: "DNS Configuration" },
+      { icon: Headphones, text: "Mailbox Setup & Support" },
+    ],
+  },
+  {
+    id: "hosting",
+    aliases: [],
     icon: Globe,
     gradient: "from-kuber-cyan to-emerald-500",
-    title: "IT Infrastructure",
-    description: "Robust networking and hosting solutions that keep your business connected and running reliably.",
+    title: "Hosting & Domains",
+    description:
+      "Register your .co.zw or .com domain, host your website and have your DNS set up correctly, so your site and email just work. .co.zw domains from $5 a year.",
+    cta: { label: "See Domain Pricing", href: "/pricing" },
+    services: [
+      { icon: Globe, text: "Domain Registration (.co.zw, .com, .org)" },
+      { icon: Server, text: "Website Hosting" },
+      { icon: Settings, text: "DNS Management" },
+      { icon: Lock, text: "SSL Certificates" },
+      { icon: Cloud, text: "Cloud Services & Migration" },
+      { icon: Database, text: "Backups" },
+    ],
+  },
+  {
+    id: "software",
+    aliases: ["technology"],
+    icon: Code,
+    gradient: "from-violet-500 to-primary",
+    title: "Software Development",
+    description:
+      "When an off-the-shelf tool doesn't fit, we build custom systems and web applications around the way your business works.",
+    cta: { label: "Discuss Your Project", href: "/contact?service=software" },
+    services: [
+      { icon: Code, text: "Custom Business Systems" },
+      { icon: Smartphone, text: "Web & Mobile Applications" },
+      { icon: Database, text: "System Integration" },
+      { icon: Settings, text: "APIs & Automation" },
+      { icon: Shield, text: "Testing & Quality Assurance" },
+      { icon: Headphones, text: "Ongoing Maintenance" },
+    ],
+  },
+  {
+    id: "it-support",
+    aliases: ["infrastructure", "consulting"],
+    icon: Headphones,
+    gradient: "from-orange-500 to-rose-500",
+    title: "IT Support & Infrastructure",
+    description:
+      "Office networks, servers, security and day-to-day IT support, plus practical advice on what technology to invest in.",
+    cta: { label: "Request IT Support", href: "/contact?service=infrastructure" },
     services: [
       { icon: Wifi, text: "Networking & LAN/WAN Setup" },
-      { icon: Mail, text: "Email & Web Hosting" },
-      { icon: Cloud, text: "Cloud Services & Migration" },
       { icon: Server, text: "Server Setup & Management" },
-      { icon: Globe, text: "Domain Registration & DNS" },
-      { icon: Shield, text: "Cybersecurity Solutions" },
-    ],
-  },
-  {
-    id: "consulting",
-    icon: Headphones,
-    gradient: "from-violet-500 to-primary",
-    title: "Support & Consulting",
-    description: "Expert guidance and ongoing support to ensure your technology investments deliver maximum value.",
-    services: [
+      { icon: Shield, text: "Cybersecurity" },
       { icon: Headphones, text: "IT Support & Maintenance" },
-      { icon: Target, text: "Business Consulting" },
-      { icon: Users, text: "Professional Training" },
-      { icon: TrendingUp, text: "Digital Transformation" },
-      { icon: Lightbulb, text: "Technology Strategy" },
-      { icon: Settings, text: "Process Optimization" },
-    ],
-  },
-  {
-    id: "digital",
-    icon: Megaphone,
-    gradient: "from-orange-500 to-rose-500",
-    title: "Digital & Media",
-    description: "Comprehensive digital marketing and media production to amplify your brand's presence and reach.",
-    services: [
-      { icon: Megaphone, text: "Digital Marketing Campaigns" },
-      { icon: Palette, text: "Branding & Identity Design" },
-      { icon: Volume2, text: "Audio, Sound & Lighting" },
-      { icon: TrendingUp, text: "SEO & Content Strategy" },
-      { icon: Globe, text: "Social Media Management" },
-      { icon: Zap, text: "Video & Media Production" },
+      { icon: Lightbulb, text: "Technology Consulting" },
+      { icon: Users, text: "Staff Training" },
     ],
   },
   {
     id: "hardware",
+    aliases: [],
     icon: Monitor,
     gradient: "from-emerald-500 to-teal-500",
     title: "Hardware Supply",
     description: "Quality computer hardware and accessories sourced from trusted manufacturers at competitive prices.",
+    cta: { label: "Request a Hardware Quote", href: "/contact?service=hardware" },
     services: [
       { icon: Monitor, text: "Desktop & Laptop Computers" },
       { icon: HardDrive, text: "Storage & Backup Solutions" },
@@ -85,6 +118,13 @@ const serviceCategories = [
       { icon: Shield, text: "Warranty & Support Plans" },
     ],
   },
+];
+
+const alsoAvailable = [
+  { icon: Palette, text: "Branding & identity design" },
+  { icon: Megaphone, text: "Digital marketing & social media" },
+  { icon: Volume2, text: "Audio, sound & lighting" },
+  { icon: Video, text: "Video & media production" },
 ];
 
 const containerVariants = {
@@ -119,11 +159,11 @@ const Services = () => {
               Our Services
             </span>
             <h1 className="text-4xl md:text-5xl font-bold text-white mt-3 mb-6">
-              Comprehensive Technology Solutions
+              Websites, Email &amp; IT for Your Business
             </h1>
             <p className="text-lg text-white/60">
-              From software development to IT infrastructure, digital marketing to hardware 
-              supply — we deliver full-spectrum technology services.
+              Get online with a professional website and email on your own domain, then let us
+              look after the hosting, software and IT behind it.
             </p>
           </motion.div>
         </div>
@@ -134,8 +174,11 @@ const Services = () => {
         <section
           key={category.id}
           id={category.id}
-          className={`section-padding ${index % 2 === 0 ? "bg-background" : "bg-secondary/30"}`}
+          className={`section-padding scroll-mt-20 ${index % 2 === 0 ? "bg-background" : "bg-secondary/30"}`}
         >
+          {category.aliases.map((alias) => (
+            <span key={alias} id={alias} className="block scroll-mt-20" aria-hidden="true" />
+          ))}
           <div className="container-custom">
             <motion.div
               variants={containerVariants}
@@ -156,8 +199,8 @@ const Services = () => {
                   {category.description}
                 </p>
                 <Button size="lg" asChild>
-                  <Link to="/contact">
-                    Request Consultation
+                  <Link to={category.cta.href}>
+                    {category.cta.label}
                     <ArrowRight className="w-5 h-5" />
                   </Link>
                 </Button>
@@ -186,26 +229,33 @@ const Services = () => {
         </section>
       ))}
 
-      {/* Business Email plans callout */}
-      <section className="section-padding bg-secondary/30">
+      {/* Smaller services, kept visible without competing with the core offer */}
+      <section id="digital" className="section-padding scroll-mt-20 bg-secondary/30">
         <div className="container-custom">
           <motion.div
             initial={{ opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
             transition={{ duration: 0.5 }}
-            className="grid items-center gap-8 rounded-3xl border border-primary/20 bg-gradient-to-br from-primary/10 to-accent/10 p-8 md:grid-cols-[1fr_auto] md:p-12"
+            className="grid items-center gap-8 rounded-3xl border border-border bg-card p-8 md:grid-cols-[1fr_auto] md:p-12"
           >
             <div>
-              <h2 className="mb-3 text-2xl font-bold text-foreground md:text-3xl">Business Email on Your Own Domain</h2>
-              <p className="max-w-2xl text-muted-foreground">
-                Secure mail hosting, webmail access and technical support, with plans from $3.99 a month. Compare
-                mailboxes, aliases and storage, billed monthly or annually.
+              <h2 className="mb-3 text-2xl font-bold text-foreground md:text-3xl">Also Available</h2>
+              <p className="mb-6 max-w-2xl text-muted-foreground">
+                Through our digital and media team, we also help with:
               </p>
+              <ul className="grid grid-cols-1 gap-3 sm:grid-cols-2">
+                {alsoAvailable.map((item) => (
+                  <li key={item.text} className="flex items-center gap-3 text-sm font-medium text-foreground">
+                    <item.icon className="h-4 w-4 text-primary" aria-hidden="true" />
+                    {item.text}
+                  </li>
+                ))}
+              </ul>
             </div>
-            <Button size="xl" asChild>
-              <Link to="/services/business-email">
-                View Email Plans
+            <Button size="lg" variant="outline" asChild>
+              <Link to="/contact?service=digital">
+                Ask About These
                 <ArrowRight className="w-5 h-5" />
               </Link>
             </Button>

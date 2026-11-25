@@ -4,11 +4,11 @@ import kuberLogo from "@/assets/kuber-logo.svg";
 
 const footerLinks = {
   services: [
-  { label: "Software Development", href: "/services#technology" },
+  { label: "Websites", href: "/services#websites" },
   { label: "Business Email", href: "/services/business-email" },
-  { label: "IT Infrastructure", href: "/services#infrastructure" },
-  { label: "IT Consulting", href: "/services#consulting" },
-  { label: "Digital Marketing", href: "/services#digital" },
+  { label: "Hosting & Domains", href: "/services#hosting" },
+  { label: "Software Development", href: "/services#software" },
+  { label: "IT Support & Infrastructure", href: "/services#it-support" },
   { label: "Hardware Supply", href: "/services#hardware" }],
 
   company: [

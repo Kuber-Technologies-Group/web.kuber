@@ -1,15 +1,15 @@
 import { motion } from "framer-motion";
 import { Link } from "react-router-dom";
-import { 
-  Code, Globe, Headphones, Megaphone, Monitor, Mail, ArrowRight 
+import {
+  Code, Globe, Headphones, LayoutTemplate, Monitor, Mail, ArrowRight
 } from "lucide-react";
 
 const serviceCategories = [
   {
-    icon: Code,
-    title: "Technology Services",
-    description: "Custom software, web & mobile apps, and system integration.",
-    href: "/services#technology",
+    icon: LayoutTemplate,
+    title: "Websites",
+    description: "Professional, mobile-friendly websites that explain what you do and bring in enquiries.",
+    href: "/services#websites",
     gradient: "from-primary to-kuber-cyan",
   },
   {
@@ -21,23 +21,23 @@ const serviceCategories = [
   },
   {
     icon: Globe,
-    title: "IT Infrastructure",
-    description: "Networking, hosting solutions, and cloud services.",
-    href: "/services#infrastructure",
+    title: "Hosting & Domains",
+    description: "Web hosting, .co.zw and .com domains from $5 a year, and DNS set up for you.",
+    href: "/services#hosting",
     gradient: "from-kuber-cyan to-emerald-500",
   },
   {
-    icon: Headphones,
-    title: "Support & Consulting",
-    description: "IT support, business consulting, and professional training.",
-    href: "/services#consulting",
+    icon: Code,
+    title: "Software Development",
+    description: "Custom systems and web applications for the way your business works.",
+    href: "/services#software",
     gradient: "from-violet-500 to-primary",
   },
   {
-    icon: Megaphone,
-    title: "Digital & Media",
-    description: "Digital marketing, branding, and media production.",
-    href: "/services#digital",
+    icon: Headphones,
+    title: "IT Support & Infrastructure",
+    description: "Networking, servers, security and day-to-day IT support.",
+    href: "/services#it-support",
     gradient: "from-orange-500 to-rose-500",
   },
   {
@@ -78,11 +78,11 @@ export function ServicesOverview() {
             Our Services
           </span>
           <h2 className="text-3xl md:text-4xl font-bold text-foreground mt-3 mb-4">
-            Comprehensive Technology Solutions
+            What We Do
           </h2>
           <p className="text-muted-foreground">
-            End-to-end technology and business services designed to help 
-            organizations innovate, scale, and succeed.
+            Everything a business needs to look professional online and keep its
+            technology running, from one local team.
           </p>
         </motion.div>
 
