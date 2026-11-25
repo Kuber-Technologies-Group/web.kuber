@@ -4,6 +4,8 @@ import { Target, Eye, Heart, Star, ArrowRight } from "lucide-react";
 import { Layout } from "@/components/layout/Layout";
 import { Button } from "@/components/ui/button";
 import teamCollaboration from "@/assets/team-collaboration.jpg";
+import kitsLogo from "@/assets/brand/kits-logo-color.webp";
+import kuberLogo from "@/assets/brand/kuber-logo-color.png";
 
 const values = [
   {
@@ -116,6 +118,70 @@ const About = () => {
                 />
               </div>
             </motion.div>
+          </div>
+        </div>
+      </section>
+
+      {/* Company behind the brand */}
+      <section id="company" className="section-padding scroll-mt-20 bg-background">
+        <div className="container-custom">
+          <motion.div
+            initial={{ opacity: 0, y: 20 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            transition={{ duration: 0.5 }}
+            className="max-w-3xl mx-auto text-center mb-12"
+          >
+            <span className="text-sm font-semibold text-primary uppercase tracking-wider">
+              The Company Behind the Brand
+            </span>
+            <h2 className="text-3xl md:text-4xl font-bold text-foreground mt-3 mb-4">
+              Kuber Intelligent Tech Systems (Pvt) Ltd
+            </h2>
+            <p className="text-muted-foreground">
+              Kuber Technologies is the trading name of Kuber Intelligent Tech Systems (Pvt) Ltd, a registered
+              Zimbabwean company. You work with the Kuber Technologies team day to day, and your quotations,
+              agreements and invoices are issued by the registered company.
+            </p>
+          </motion.div>
+
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-6 max-w-4xl mx-auto">
+            {[
+              {
+                logo: kuberLogo,
+                alt: "Kuber Technologies",
+                w: 751,
+                h: 247,
+                label: "Our brand",
+                name: "Kuber Technologies",
+                body: "The name you see on our websites, email, support and marketing.",
+              },
+              {
+                logo: kitsLogo,
+                alt: "Kuber Intelligent Tech Systems (Pvt) Ltd",
+                w: 900,
+                h: 282,
+                label: "Registered company",
+                name: "Kuber Intelligent Tech Systems (Pvt) Ltd",
+                body: "The legal entity behind every quotation, agreement and invoice.",
+              },
+            ].map((item, i) => (
+              <motion.div
+                key={item.label}
+                initial={{ opacity: 0, y: 20 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true }}
+                transition={{ duration: 0.5, delay: i * 0.1 }}
+                className="bg-card rounded-2xl p-8 border border-border flex flex-col"
+              >
+                <div className="h-24 flex items-center mb-6">
+                  <img src={item.logo} alt={item.alt} width={item.w} height={item.h} loading="lazy" className="max-h-full w-auto max-w-full" />
+                </div>
+                <p className="text-xs font-semibold uppercase tracking-wider text-primary">{item.label}</p>
+                <h3 className="mt-1 text-lg font-bold text-foreground">{item.name}</h3>
+                <p className="mt-2 text-sm text-muted-foreground">{item.body}</p>
+              </motion.div>
+            ))}
           </div>
         </div>
       </section>

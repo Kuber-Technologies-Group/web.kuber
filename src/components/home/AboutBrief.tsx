@@ -2,6 +2,7 @@ import { motion } from "framer-motion";
 import { Link } from "react-router-dom";
 import { ArrowRight } from "lucide-react";
 import { Button } from "@/components/ui/button";
+import kitsLogo from "@/assets/brand/kits-logo-color.webp";
 
 export function AboutBrief() {
   return (
@@ -44,7 +45,15 @@ export function AboutBrief() {
           transition={{ duration: 0.5, delay: 0.15 }}
           className="self-start rounded-2xl border border-border bg-card p-8 shadow-lg"
         >
-          <div>
+          <img
+            src={kitsLogo}
+            alt="Kuber Intelligent Tech Systems (Pvt) Ltd"
+            width={900}
+            height={282}
+            loading="lazy"
+            className="mb-6 h-auto w-full max-w-xs"
+          />
+          <div className="border-t border-border pt-5">
             <dt className="text-sm text-muted-foreground">Brand</dt>
             <dd className="mt-1 text-lg font-semibold text-foreground">Kuber Technologies</dd>
           </div>
@@ -54,7 +63,7 @@ export function AboutBrief() {
           </div>
           <div className="mt-5 border-t border-border pt-5">
             <dt className="text-sm text-muted-foreground">Based in</dt>
-            <dd className="mt-1 text-lg font-semibold text-foreground">Zimbabwe</dd>
+            <dd className="mt-1 text-lg font-semibold text-foreground">Bulawayo, Zimbabwe</dd>
           </div>
         </motion.dl>
       </div>

@@ -1,7 +1,7 @@
 import { useLocation, Link } from "react-router-dom";
 import { useEffect } from "react";
 import { motion } from "framer-motion";
-import kuberLogo from "@/assets/kuber-logo.svg";
+import kuberLogo from "@/assets/brand/kuber-logo-white.png";
 
 /* ☁️ CLOUD (visible on dark bg) */
 const Cloud = ({ className }: { className: string }) => (
@@ -86,8 +86,8 @@ const NotFound = () => {
         >
           <img
             src={kuberLogo}
-            alt="Kuber Logo"
-            className="h-28 sm:h-32 md:h-36 w-auto"
+            alt="Kuber Technologies"
+            className="h-20 sm:h-24 w-auto"
           />
           <span className="text-sm tracking-wide text-slate-300">
             Empowering Smart Business Growth

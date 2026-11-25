@@ -1,6 +1,7 @@
 import { Link } from "react-router-dom";
 import { Mail, Phone, MapPin, Linkedin, Twitter, Facebook } from "lucide-react";
-import kuberLogo from "@/assets/kuber-logo.svg";
+import kuberLogo from "@/assets/brand/kuber-logo-white.png";
+import kitsLogo from "@/assets/brand/kits-logo-white.webp";
 
 const footerLinks = {
   services: [
@@ -36,7 +37,7 @@ export function Footer() {
           {/* Brand */}
           <div className="space-y-4">
             <div className="flex items-center gap-3">
-              <img alt="Kuber Technologies Logo" className="h-10 w-auto" src="/lovable-uploads/9aff0af0-0ae6-474f-bc44-23c97476a221.png" />
+              <img alt="Kuber Technologies" className="h-14 md:h-16 w-auto" src={kuberLogo} width={751} height={247} />
               <span className="font-bold text-white">
 </span>
             </div>
@@ -126,9 +127,15 @@ export function Footer() {
 
         {/* Bottom */}
         <div className="mt-16 pt-8 border-t border-white/10 flex flex-col md:flex-row items-center justify-between gap-4">
-          <p className="text-sm text-white/40">
-            © {new Date().getFullYear()} Kuber Technologies. All rights reserved.
-          </p>
+          <div className="flex flex-col sm:flex-row items-center gap-4 text-center sm:text-left">
+            <Link to="/about#company" aria-label="About Kuber Intelligent Tech Systems (Pvt) Ltd" className="shrink-0 opacity-70 hover:opacity-100 transition-opacity">
+              <img src={kitsLogo} alt="Kuber Intelligent Tech Systems (Pvt) Ltd" width={900} height={282} loading="lazy" className="h-9 w-auto" />
+            </Link>
+            <p className="text-sm text-white/40">
+              © {new Date().getFullYear()} Kuber Technologies, a trading name of Kuber Intelligent Tech Systems (Pvt) Ltd.
+              <span className="block">All rights reserved.</span>
+            </p>
+          </div>
           <div className="flex items-center gap-6">
             {footerLinks.legal.map((link) =>
             <Link key={link.href} to={link.href} className="text-sm text-white/40 hover:text-white transition-colors">
