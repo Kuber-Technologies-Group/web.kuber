@@ -1,128 +1,273 @@
 import { useLocation, Link } from "react-router-dom";
-import { useEffect } from "react";
-import { motion } from "framer-motion";
+import { useEffect, useMemo, useState } from "react";
+import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
+import { Cloud, Globe, Laptop, Server, type LucideIcon } from "lucide-react";
 import kuberLogo from "@/assets/brand/kuber-logo-white.png";
 
 import { Seo } from "@/components/Seo";
-/* ☁️ CLOUD (visible on dark bg) */
-const Cloud = ({ className }: { className: string }) => (
+import { seo } from "@/content/seo";
+
+/* The little packet's journey: every hop shrugs it off, then it gives up. */
+type Hop = {
+  name: string;
+  icon: LucideIcon;
+  x: number; // % of stage width
+  y: number; // % of stage height
+  reply: string;
+  ms: number;
+  log: string;
+};
+
+const ORIGIN = { x: 7, y: 72 };
+const GIVE_UP = { x: 50, y: 46 };
+
+const HOPS: Hop[] = [
+  { name: "edge-01", icon: Server, x: 26, y: 26, reply: "Not on my rack. Try DNS?", ms: 12, log: "not here" },
+  { name: "dns", icon: Globe, x: 47, y: 76, reply: "Never heard of it.", ms: 48, log: "never heard of it" },
+  { name: "cloud-eu", icon: Cloud, x: 70, y: 24, reply: "Checked the cache. Twice.", ms: 133, log: "cache miss (x2)" },
+  { name: "cloud-af", icon: Cloud, x: 91, y: 70, reply: "Have you tried turning it off and on?", ms: 404, log: "* * *" },
+];
+
+const HOP_MS = 2300;
+const ORIGIN_MS = 1200;
+const GIVE_UP_MS = 4200;
+const TRAVEL_S = 0.9;
+
+/* step: -1 = at origin, 0..HOPS-1 = visiting hop, HOPS.length = giving up */
+const GIVE_UP_STEP = HOPS.length;
+
+const bubbleSide = (x: number) =>
+  x < 30 ? "left-0" : x > 70 ? "right-0" : "left-1/2 -translate-x-1/2";
+
+const Bubble = ({ text, x, below }: { text: string; x: number; below: boolean }) => (
   <motion.div
-    className={`absolute rounded-full ${className}`}
-    style={{
-      background:
-        "radial-gradient(circle at center, rgba(120,180,255,0.35), transparent 70%)",
-      filter: "blur(60px)",
-    }}
-    animate={{
-      x: ["-5%", "5%", "-5%"],
-      y: ["0%", "-6%", "0%"],
-    }}
-    transition={{
-      duration: 30,
-      repeat: Infinity,
-      ease: "easeInOut",
-    }}
-  />
+    key={text}
+    initial={{ opacity: 0, y: below ? -6 : 6, scale: 0.9 }}
+    animate={{ opacity: 1, y: 0, scale: 1 }}
+    exit={{ opacity: 0, scale: 0.9 }}
+    transition={{ delay: TRAVEL_S, duration: 0.25 }}
+    className={`absolute ${below ? "top-full mt-3" : "bottom-full mb-3"} ${bubbleSide(x)} z-20 w-max max-w-[11rem] rounded-lg border border-white/10 bg-slate-800/95 px-2.5 py-1.5 text-left text-xs leading-snug text-slate-200 shadow-lg`}
+  >
+    {text}
+  </motion.div>
 );
 
-/* ⚡ CIRCUIT SVG */
-const Circuit = ({ className }: { className?: string }) => (
-  <motion.svg
-    viewBox="0 0 200 800"
-    className={`absolute ${className}`}
-    fill="none"
-    stroke="rgba(80,160,255,0.45)"
-    strokeWidth="1.2"
-    animate={{ y: ["-100%", "100%"] }}
-    transition={{
-      duration: 18,
-      repeat: Infinity,
-      ease: "linear",
-    }}
-  >
-    <path d="M100 0 V200 H40 V350 H160 V500 H80 V700" />
-    <circle cx="40" cy="350" r="3" fill="rgba(120,180,255,0.8)" />
-    <circle cx="160" cy="500" r="3" fill="rgba(120,180,255,0.8)" />
-    <circle cx="80" cy="700" r="3" fill="rgba(120,180,255,0.8)" />
-  </motion.svg>
-);
+const Packet = ({ step, reduce }: { step: number; reduce: boolean }) => {
+  const target = step < 0 ? ORIGIN : step >= GIVE_UP_STEP ? GIVE_UP : HOPS[step];
+  const prev = step <= 0 ? ORIGIN : step >= GIVE_UP_STEP ? HOPS[HOPS.length - 1] : HOPS[step - 1];
+  const look = step >= GIVE_UP_STEP ? 0 : Math.sign(target.x - prev.x) * 2;
+  const givingUp = step >= GIVE_UP_STEP;
+
+  return (
+    <motion.div
+      className="absolute z-30 -translate-x-1/2 -translate-y-1/2"
+      initial={false}
+      animate={{ left: `${target.x}%`, top: `${target.y}%` }}
+      transition={reduce ? { duration: 0 } : { duration: TRAVEL_S, ease: "easeInOut" }}
+    >
+      <motion.div
+        animate={
+          reduce
+            ? { rotate: givingUp ? -8 : 0 }
+            : givingUp
+              ? { rotate: [0, -10, 10, -8], y: 0 }
+              : { y: [0, -4, 0] }
+        }
+        transition={
+          givingUp
+            ? { delay: TRAVEL_S, duration: 0.6 }
+            : { duration: 0.45, repeat: Infinity, ease: "easeInOut" }
+        }
+        className="relative flex h-9 w-12 flex-col items-center justify-center rounded-md border border-blue-300/60 bg-blue-500 shadow-[0_0_24px_rgba(59,130,246,0.6)]"
+      >
+        {/* eyes */}
+        <motion.div
+          className="flex gap-2"
+          animate={{ x: look }}
+          transition={{ duration: 0.2 }}
+        >
+          {[0, 1].map((i) => (
+            <motion.span
+              key={i}
+              className="block h-2 w-2 rounded-full bg-white"
+              animate={reduce ? undefined : { scaleY: [1, 1, 0.1, 1] }}
+              transition={{ duration: 0.25, times: [0, 0.4, 0.6, 1], repeat: Infinity, repeatDelay: 2.8 }}
+            />
+          ))}
+        </motion.div>
+        <span className="mt-0.5 font-mono text-[8px] font-bold leading-none text-blue-100">GET</span>
+      </motion.div>
+
+      <AnimatePresence>
+        {givingUp && (
+          <Bubble text="TTL expired. I'm going home. ¯\_(ツ)_/¯" x={50} below={false} />
+        )}
+      </AnimatePresence>
+    </motion.div>
+  );
+};
 
 const NotFound = () => {
   const location = useLocation();
+  const reduce = useReducedMotion() ?? false;
+  const [step, setStep] = useState(reduce ? GIVE_UP_STEP : -1);
 
-  useEffect(() => {
-    console.error("404 Error:", location.pathname);
+  const path = useMemo(() => {
+    const p = location.pathname || "/";
+    return p.length > 32 ? `${p.slice(0, 31)}…` : p;
   }, [location.pathname]);
 
+  useEffect(() => {
+    if (import.meta.env.DEV) console.warn("404:", location.pathname);
+  }, [location.pathname]);
+
+  useEffect(() => {
+    if (reduce) {
+      setStep(GIVE_UP_STEP);
+      return;
+    }
+    const wait = step < 0 ? ORIGIN_MS : step >= GIVE_UP_STEP ? GIVE_UP_MS : HOP_MS;
+    const t = setTimeout(() => setStep((s) => (s >= GIVE_UP_STEP ? -1 : s + 1)), wait);
+    return () => clearTimeout(t);
+  }, [step, reduce]);
+
+  const visited = reduce ? HOPS.length : Math.min(step + 1, HOPS.length);
+
   return (
-    <div className="relative flex min-h-screen items-center justify-center overflow-hidden bg-gradient-to-br from-[#050B18] via-[#070F25] to-[#020617]">
-      <Seo
-        title="Page Not Found | Kuber Technologies"
-        description="The page you are looking for could not be found."
-        path="/404"
-        noindex
-      />
+    <div className="relative flex min-h-screen items-center justify-center overflow-hidden bg-gradient-to-br from-[#050B18] via-[#070F25] to-[#020617] px-4 py-12">
+      <Seo {...seo.notFound} />
 
-      {/* ☁️ CLOUD LAYER */}
-      <div className="absolute inset-0 z-0">
-        <Cloud className="w-[500px] h-[500px] top-20 left-20" />
-        <Cloud className="w-[600px] h-[600px] bottom-20 right-20" />
-        <Cloud className="w-[400px] h-[400px] top-1/3 right-1/4" />
+      {/* soft cloud glow */}
+      <div aria-hidden className="pointer-events-none absolute inset-0 z-0">
+        <div className="absolute left-10 top-16 h-[420px] w-[420px] rounded-full bg-[radial-gradient(circle,rgba(120,180,255,0.22),transparent_70%)]" />
+        <div className="absolute bottom-10 right-10 h-[520px] w-[520px] rounded-full bg-[radial-gradient(circle,rgba(120,180,255,0.18),transparent_70%)]" />
       </div>
 
-      {/* ⚡ CIRCUIT LAYER */}
-      <div className="absolute inset-0 z-0 opacity-80">
-        <Circuit className="left-[20%] top-0 h-[900px]" />
-        <Circuit className="left-[50%] top-0 h-[900px]" />
-        <Circuit className="left-[75%] top-0 h-[900px]" />
-      </div>
-
-      {/* MAIN CONTENT */}
       <motion.div
-        initial={{ opacity: 0, y: 40 }}
+        initial={reduce ? false : { opacity: 0, y: 30 }}
         animate={{ opacity: 1, y: 0 }}
-        transition={{ duration: 0.8 }}
-        className="relative z-10 text-center text-white"
+        transition={{ duration: 0.7 }}
+        className="relative z-10 w-full max-w-2xl text-center text-white"
       >
-        {/* LOGO */}
-        <motion.div
-          initial={{ scale: 0.85 }}
-          animate={{ scale: 1 }}
-          transition={{ type: "spring", stiffness: 90 }}
-          className="mb-6 flex flex-col items-center gap-3"
-        >
-          <img
-            src={kuberLogo}
-            alt="Kuber Technologies"
-            className="h-20 sm:h-24 w-auto"
-          />
-          <span className="text-sm tracking-wide text-slate-300">
-            Empowering Smart Business Growth
-          </span>
-        </motion.div>
+        <img src={kuberLogo} alt="Kuber Technologies" className="mx-auto mb-6 h-14 w-auto sm:h-16" />
 
-        {/* 404 */}
-        <motion.h1
-          className="mb-4 text-6xl font-extrabold tracking-tight"
-          initial={{ scale: 0.7 }}
-          animate={{ scale: 1 }}
-          transition={{ type: "spring", damping: 12 }}
-        >
-          404
-        </motion.h1>
-
-        <p className="mb-6 text-lg text-slate-300">
-          This page drifted into the cloud infrastructure ☁️
+        <h1 className="text-6xl font-extrabold tracking-tight sm:text-7xl">404</h1>
+        <p className="mt-3 text-lg text-slate-300">
+          We sent a packet to find this page. It got lost in the cloud.
         </p>
 
-        <motion.div whileHover={{ scale: 1.08 }} whileTap={{ scale: 0.95 }}>
+        {/* EXITS */}
+        <div className="mt-6 flex flex-wrap items-center justify-center gap-3">
           <Link
             to="/"
-            className="inline-block rounded-lg bg-blue-600 px-6 py-3 text-sm font-medium text-white shadow-lg hover:bg-blue-500 transition"
+            className="inline-block rounded-lg bg-blue-600 px-6 py-3 text-sm font-medium text-white shadow-lg transition hover:bg-blue-500"
           >
-            Return to Home
+            Take me home
           </Link>
-        </motion.div>
+          <Link
+            to="/services/domains"
+            className="inline-block rounded-lg border border-white/15 px-6 py-3 text-sm font-medium text-slate-200 transition hover:bg-white/5"
+          >
+            Search domains
+          </Link>
+          <Link
+            to="/contact"
+            className="inline-block rounded-lg border border-white/15 px-6 py-3 text-sm font-medium text-slate-200 transition hover:bg-white/5"
+          >
+            Contact us
+          </Link>
+        </div>
+
+        {/* NETWORK STAGE */}
+        <div
+          aria-hidden
+          className="relative mx-auto mt-10 h-[220px] w-full max-w-xl sm:h-[250px]"
+        >
+          {/* links */}
+          <svg className="absolute inset-0 h-full w-full" viewBox="0 0 100 100" preserveAspectRatio="none">
+            <polyline
+              points={[ORIGIN, ...HOPS].map((n) => `${n.x},${n.y}`).join(" ")}
+              fill="none"
+              stroke="rgba(120,180,255,0.35)"
+              strokeWidth="1.5"
+              strokeDasharray="4 5"
+              vectorEffect="non-scaling-stroke"
+            />
+          </svg>
+
+          {/* origin */}
+          <div className="absolute -translate-x-1/2 -translate-y-1/2" style={{ left: `${ORIGIN.x}%`, top: `${ORIGIN.y}%` }}>
+            <div className="flex flex-col items-center gap-1 opacity-70">
+              <Laptop className="h-6 w-6 text-slate-300" />
+              <span className="font-mono text-[10px] text-slate-400">you</span>
+            </div>
+          </div>
+
+          {/* hops */}
+          {HOPS.map((hop, i) => {
+            const Icon = hop.icon;
+            const active = step === i;
+            const done = i < visited;
+            return (
+              <div
+                key={hop.name}
+                className="absolute -translate-x-1/2 -translate-y-1/2"
+                style={{ left: `${hop.x}%`, top: `${hop.y}%` }}
+              >
+                <div className="relative flex flex-col items-center gap-1">
+                  <div
+                    className={`flex h-11 w-11 items-center justify-center rounded-xl border transition-colors duration-500 ${
+                      active
+                        ? "border-blue-400 bg-blue-500/20"
+                        : done
+                          ? "border-red-400/40 bg-red-500/10"
+                          : "border-white/10 bg-white/5"
+                    }`}
+                  >
+                    <Icon className={`h-5 w-5 ${done && !active ? "text-red-300/80" : "text-blue-200"}`} />
+                  </div>
+                  <span className="font-mono text-[10px] text-slate-400">{hop.name}</span>
+                  <AnimatePresence>
+                    {active && !reduce && <Bubble text={hop.reply} x={hop.x} below={hop.y < 50} />}
+                  </AnimatePresence>
+                </div>
+              </div>
+            );
+          })}
+
+          <Packet step={step} reduce={reduce} />
+        </div>
+
+        {/* TRACEROUTE LOG */}
+        <div className="mx-auto mt-8 w-full max-w-xl rounded-xl border border-white/10 bg-black/40 p-4 text-left font-mono text-xs leading-relaxed text-slate-300 sm:text-[13px]">
+          <div className="truncate text-slate-400">
+            <span className="text-emerald-400">$</span> traceroute kuber.co.zw{path}
+          </div>
+          {HOPS.slice(0, visited).map((hop, i) => (
+            <motion.div
+              key={hop.name}
+              initial={reduce ? false : { opacity: 0 }}
+              animate={{ opacity: 1 }}
+              transition={{ delay: reduce ? 0 : TRAVEL_S }}
+              className="flex gap-3 whitespace-pre"
+            >
+              <span className="w-3 text-slate-500">{i + 1}</span>
+              <span className="w-20 sm:w-24">{hop.name}</span>
+              <span className={`w-14 text-right ${hop.ms === 404 ? "text-red-400" : "text-slate-400"}`}>{hop.ms} ms</span>
+              <span className="text-slate-400">{hop.log}</span>
+            </motion.div>
+          ))}
+          {step >= GIVE_UP_STEP && (
+            <motion.div
+              initial={reduce ? false : { opacity: 0 }}
+              animate={{ opacity: 1 }}
+              transition={{ delay: reduce ? 0 : TRAVEL_S }}
+              className="text-red-400"
+            >
+              ✕ TTL expired — page not found
+            </motion.div>
+          )}
+        </div>
       </motion.div>
     </div>
   );

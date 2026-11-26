@@ -7,7 +7,8 @@ const footerLinks = {
   services: [
   { label: "Websites", href: "/services#websites" },
   { label: "Business Email", href: "/services/business-email" },
-  { label: "Hosting & Domains", href: "/services#hosting" },
+  { label: "Domain Names", href: "/services/domains" },
+  { label: "Web Hosting", href: "/services#hosting" },
   { label: "Software Development", href: "/services#software" },
   { label: "IT Support & Infrastructure", href: "/services#it-support" },
   { label: "Hardware Supply", href: "/services#hardware" }],

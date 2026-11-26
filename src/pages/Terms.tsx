@@ -1,9 +1,10 @@
 import { Layout } from "@/components/layout/Layout";
 import { Seo } from "@/components/Seo";
+import { seo } from "@/content/seo";
 
 const Terms = () => (
   <Layout>
-    <Seo title="Terms & Conditions | Kuber Technologies" description="How Kuber Technologies services are quoted and agreed." path="/terms" />
+    <Seo {...seo.terms} />
     <section className="section-padding bg-background">
       <div className="container-custom max-w-3xl">
         <h1 className="mb-8 text-3xl font-bold text-foreground md:text-4xl">Terms &amp; Conditions</h1>

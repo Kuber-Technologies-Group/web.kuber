@@ -6,8 +6,10 @@ import { Layout } from "@/components/layout/Layout";
 import { PageHero } from "@/components/layout/PageHero";
 import emailHero from "@/assets/hero/email.webp";
 import { Seo } from "@/components/Seo";
+import { seo } from "@/content/seo";
 import { Button } from "@/components/ui/button";
 import { WebmailMock } from "@/components/home/WebmailMock";
+import { DomainCallout } from "@/components/domain/DomainCallout";
 import { BillingToggle, type Billing } from "@/components/pricing/BillingToggle";
 import { EmailPlansSection } from "@/components/pricing/EmailPlansSection";
 import { ComparisonTable } from "@/components/pricing/ComparisonTable";
@@ -19,11 +21,7 @@ const BusinessEmail = () => {
 
   return (
     <Layout>
-      <Seo
-        title="Business Email Hosting Plans & Pricing | Kuber Technologies"
-        description="Professional business email on your own domain from $3.99 a month. Compare Kuber email hosting plans, mailboxes, aliases and shared storage, billed monthly or annually."
-        path="/services/business-email"
-      />
+      <Seo {...seo.businessEmail} />
 
       {/* Hero */}
       <PageHero
@@ -50,6 +48,13 @@ const BusinessEmail = () => {
               </Button>
             </div>
       </PageHero>
+
+      {/* No domain yet? Business email needs one, so point here before the plans. */}
+      <DomainCallout
+        className="bg-background pb-0 md:pb-0"
+        title="No Domain Yet? Start Here"
+        description="Business email runs on your own domain. See if your .co.zw name is free, and we will set up the domain and your mailboxes together."
+      />
 
       {/* Pricing cards (first three plans) */}
       <EmailPlansSection id="pricing" showCompareLink={false} billing={billing} onBillingChange={setBilling} />

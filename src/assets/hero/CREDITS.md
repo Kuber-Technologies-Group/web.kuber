@@ -9,4 +9,5 @@ They are scene-setting stock imagery. Do not caption or present them as the Kube
 | about.webp | About | https://unsplash.com/photos/photography-of-people-inside-room-during-daytime-rg1y72eKw6o | @wocintechchat |
 | services.webp | Services | Kuber's own photo (supplied by the company, not stock) | Kuber Technologies |
 | email.webp | Business Email | https://unsplash.com/photos/woman-using-laptop-in-workspace-HA-0i0E7sq4 | @spintracer |
+| domains.webp | Domain Names | https://unsplash.com/photos/a-man-sitting-at-a-table-using-a-laptop-computer-D-chdKoXNmU | @silverkblack |
 | contact.webp | Contact | https://unsplash.com/photos/young-woman-talking-on-phone-at-desk-with-laptop-n1yI8oExVns | @silverkblack |
