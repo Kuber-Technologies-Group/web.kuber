@@ -4,6 +4,8 @@ import { emailPlans } from "@/content/emailPlans";
 import { motion } from "framer-motion";
 import { Mail, Phone, MapPin, MessageCircle, Send, Clock } from "lucide-react";
 import { Layout } from "@/components/layout/Layout";
+import { PageHero } from "@/components/layout/PageHero";
+import contactHero from "@/assets/hero/contact.webp";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
@@ -140,30 +142,12 @@ const Contact = () => {
         path="/contact"
       />
       {/* Hero */}
-      <section className="dark-section relative overflow-hidden">
-        <div className="absolute inset-0">
-          <div className="absolute -top-1/3 right-1/4 w-[600px] h-[600px] rounded-full bg-primary/10 blur-[100px]" />
-        </div>
-        <div className="container-custom relative z-10 section-padding">
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.5 }}
-            className="max-w-3xl mx-auto text-center"
-          >
-            <span className="text-sm font-semibold text-kuber-cyan uppercase tracking-wider">
-              Contact Us
-            </span>
-            <h1 className="text-4xl md:text-5xl font-bold text-white mt-3 mb-6">
-              Let's Build Something Great Together
-            </h1>
-            <p className="text-lg text-white/60">
-              Have a question or ready to get started? Our team is here to help
-              you find the perfect technology solution.
-            </p>
-          </motion.div>
-        </div>
-      </section>
+      <PageHero
+        eyebrow="Contact Us"
+        title="Let's Build Something Great Together"
+        description="Have a question or ready to get started? Our team is here to help you find the perfect technology solution."
+        image={contactHero}
+      />
 
       {/* Contact Info Cards */}
       <section className="py-12 bg-background">

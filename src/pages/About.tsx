@@ -2,6 +2,8 @@ import { motion } from "framer-motion";
 import { Link } from "react-router-dom";
 import { Target, Eye, Heart, Star, ArrowRight } from "lucide-react";
 import { Layout } from "@/components/layout/Layout";
+import { PageHero } from "@/components/layout/PageHero";
+import aboutHero from "@/assets/hero/about.webp";
 import { Button } from "@/components/ui/button";
 import teamCollaboration from "@/assets/team-collaboration.jpg";
 import kitsLogo from "@/assets/brand/kits-logo-color.webp";
@@ -53,30 +55,12 @@ const About = () => {
         path="/about"
       />
       {/* Hero */}
-      <section className="dark-section relative overflow-hidden">
-        <div className="absolute inset-0">
-          <div className="absolute -top-1/3 left-1/4 w-[600px] h-[600px] rounded-full bg-primary/10 blur-[100px]" />
-        </div>
-        <div className="container-custom relative z-10 section-padding">
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.5 }}
-            className="max-w-3xl mx-auto text-center"
-          >
-            <span className="text-sm font-semibold text-kuber-cyan uppercase tracking-wider">
-              About Kuber Technologies
-            </span>
-            <h1 className="text-4xl md:text-5xl font-bold text-white mt-3 mb-6">
-              Technology With Purpose
-            </h1>
-            <p className="text-lg text-white/60">
-              A Zimbabwean technology company helping businesses get online, communicate
-              professionally and run on technology that works.
-            </p>
-          </motion.div>
-        </div>
-      </section>
+      <PageHero
+        eyebrow="About Kuber Technologies"
+        title="Technology With Purpose"
+        description="A Zimbabwean technology company helping businesses get online, communicate professionally and run on technology that works."
+        image={aboutHero}
+      />
 
       {/* Story */}
       <section className="section-padding bg-background">

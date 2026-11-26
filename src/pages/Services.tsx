@@ -7,6 +7,8 @@ import {
   LayoutTemplate, ShoppingCart, Search, MessageCircle, Lock, Inbox, Filter, AtSign, Video,
 } from "lucide-react";
 import { Layout } from "@/components/layout/Layout";
+import { PageHero } from "@/components/layout/PageHero";
+import servicesHero from "@/assets/hero/services.webp";
 import { Button } from "@/components/ui/button";
 
 import { Seo } from "@/components/Seo";
@@ -150,30 +152,13 @@ const Services = () => {
         path="/services"
       />
       {/* Hero */}
-      <section className="dark-section relative overflow-hidden">
-        <div className="absolute inset-0">
-          <div className="absolute -top-1/3 -right-1/4 w-[600px] h-[600px] rounded-full bg-primary/10 blur-[100px]" />
-        </div>
-        <div className="container-custom relative z-10 section-padding">
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.5 }}
-            className="max-w-3xl mx-auto text-center"
-          >
-            <span className="text-sm font-semibold text-kuber-cyan uppercase tracking-wider">
-              Our Services
-            </span>
-            <h1 className="text-4xl md:text-5xl font-bold text-white mt-3 mb-6">
-              Websites, Email &amp; IT for Your Business
-            </h1>
-            <p className="text-lg text-white/60">
-              Get online with a professional website and email on your own domain, then let us
-              look after the hosting, software and IT behind it.
-            </p>
-          </motion.div>
-        </div>
-      </section>
+      <PageHero
+        eyebrow="Our Services"
+        title="Websites, Email & IT for Your Business"
+        description="Get online with a professional website and email on your own domain, then let us look after the hosting, software and IT behind it."
+        image={servicesHero}
+        imagePosition="center 35%"
+      />
 
       {/* Services */}
       {serviceCategories.map((category, index) => (

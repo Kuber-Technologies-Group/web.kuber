@@ -4,6 +4,7 @@ import { Link } from "react-router-dom";
 import { ArrowRight, ChevronRight, Globe, Link2, Mail, Server, Wrench, type LucideIcon } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { projects } from "@/data/projects";
+import heroBackdrop from "@/assets/hero/home.webp";
 
 type Slide =
   | { kind: "client"; title: string; domain: string; url: string; image?: string }
@@ -199,10 +200,24 @@ function HeroShowcase() {
 }
 
 export function HeroSection() {
+  const reduceMotion = useReducedMotion();
   return (
     <section className="relative overflow-hidden min-h-[90vh] flex items-center dark-section">
-      {/* Animated background elements */}
+      {/* Background: Zimbabwe city photo under a navy wash, then the glow + grid */}
       <div className="absolute inset-0 overflow-hidden">
+        <div className="absolute inset-0" aria-hidden="true">
+          <motion.img
+            src={heroBackdrop}
+            alt=""
+            {...{ fetchpriority: "high" }}
+            initial={{ scale: 1 }}
+            animate={reduceMotion ? undefined : { scale: 1.05 }}
+            transition={{ duration: 20, ease: "linear" }}
+            className="h-full w-full object-cover grayscale"
+          />
+          <div className="absolute inset-0 bg-primary/40 mix-blend-multiply" />
+          <div className="absolute inset-0 bg-[#0b1530]/90 lg:bg-transparent lg:bg-gradient-to-r lg:from-[#0b1530]/95 lg:via-[#0b1530]/80 lg:to-[#0b1530]/60" />
+        </div>
         <div className="absolute -top-1/3 -right-1/4 w-[800px] h-[800px] rounded-full bg-primary/10 blur-[120px] animate-pulse-glow" />
         <div className="absolute -bottom-1/3 -left-1/4 w-[600px] h-[600px] rounded-full bg-kuber-cyan/10 blur-[100px] animate-pulse-glow" />
         <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[500px] h-[500px] rounded-full bg-primary/5 blur-[80px]" />

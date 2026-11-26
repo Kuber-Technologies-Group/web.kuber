@@ -2,6 +2,7 @@ import { motion } from "framer-motion";
 import { Link } from "react-router-dom";
 import { Check, ArrowRight, Mail, Globe, Zap } from "lucide-react";
 import { Layout } from "@/components/layout/Layout";
+import { PageHero } from "@/components/layout/PageHero";
 import { Button } from "@/components/ui/button";
 import { EmailPlansSection } from "@/components/pricing/EmailPlansSection";
 
@@ -36,30 +37,11 @@ const Pricing = () => {
         path="/pricing"
       />
       {/* Hero */}
-      <section className="dark-section relative overflow-hidden">
-        <div className="absolute inset-0">
-          <div className="absolute -top-1/3 left-1/3 w-[600px] h-[600px] rounded-full bg-primary/10 blur-[100px]" />
-        </div>
-        <div className="container-custom relative z-10 section-padding">
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.5 }}
-            className="max-w-3xl mx-auto text-center"
-          >
-            <span className="text-sm font-semibold text-kuber-cyan uppercase tracking-wider">
-              Pricing
-            </span>
-            <h1 className="text-4xl md:text-5xl font-bold text-white mt-3 mb-6">
-              Simple, Transparent Pricing
-            </h1>
-            <p className="text-lg text-white/60">
-              Choose the plan that's right for your business. No hidden fees,
-              no surprises. Scale up or down as you grow.
-            </p>
-          </motion.div>
-        </div>
-      </section>
+      <PageHero
+        eyebrow="Pricing"
+        title="Simple, Transparent Pricing"
+        description="Choose the plan that's right for your business. No hidden fees, no surprises. Scale up or down as you grow."
+      />
 
       {/* Email Plans */}
       <EmailPlansSection />
@@ -81,6 +63,11 @@ const Pricing = () => {
             <h2 className="text-3xl md:text-4xl font-bold text-foreground mb-4">
               Domain Registration Pricing
             </h2>
+            <p className="text-muted-foreground max-w-2xl mx-auto">
+              Your domain is your online identity. It's how customers find you, recognise you
+              and trust that they're dealing with a real business, from your website address to
+              the email you send. All prices are in USD and billed yearly.
+            </p>
           </motion.div>
 
           <motion.div
@@ -88,13 +75,13 @@ const Pricing = () => {
             initial="hidden"
             whileInView="visible"
             viewport={{ once: true }}
-            className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-4"
+            className="flex flex-wrap justify-center gap-4"
           >
             {domainPricing.map((domain) => (
               <motion.div
                 key={domain.tld}
                 variants={itemVariants}
-                className={`relative bg-card rounded-2xl p-6 border text-center hover:shadow-lg transition-all duration-300 ${
+                className={`relative w-[calc(50%-0.5rem)] md:w-44 bg-card rounded-2xl p-6 border text-center hover:shadow-lg transition-all duration-300 ${
                   domain.popular ? "border-primary" : "border-border"
                 }`}
               >
