@@ -12,6 +12,7 @@ import { Textarea } from "@/components/ui/textarea";
 import { useToast } from "@/hooks/use-toast";
 
 import { Seo } from "@/components/Seo";
+import { seo } from "@/content/seo";
 const contactInfo = [
   {
     icon: Mail,
@@ -142,11 +143,7 @@ const Contact = () => {
 
   return (
     <Layout>
-      <Seo
-        title="Contact Kuber Technologies | Get a Quote in Bulawayo, Zimbabwe"
-        description="Request a quote for a website, business email, hosting or IT support. Call or WhatsApp +263 77 914 6262 or email info@kuber.co.zw."
-        path="/contact"
-      />
+      <Seo {...seo.contact} />
       {/* Hero */}
       <PageHero
         eyebrow="Contact Us"

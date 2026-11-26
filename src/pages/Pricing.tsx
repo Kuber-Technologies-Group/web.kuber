@@ -7,6 +7,7 @@ import { Button } from "@/components/ui/button";
 import { EmailPlansSection } from "@/components/pricing/EmailPlansSection";
 
 import { Seo } from "@/components/Seo";
+import { seo } from "@/content/seo";
 import { domainPricing, DOMAINS_PATH } from "@/content/domains";
 
 const containerVariants = {
@@ -25,11 +26,7 @@ const itemVariants = {
 const Pricing = () => {
   return (
     <Layout>
-      <Seo
-        title="Pricing: Business Email, .co.zw Domains & Hosting | Kuber Technologies"
-        description="Transparent USD pricing for business email plans from $3.99/month and domain registration, including .co.zw from $5 a year. Custom quotes for websites and software."
-        path="/pricing"
-      />
+      <Seo {...seo.pricing} />
       {/* Hero */}
       <PageHero
         eyebrow="Pricing"

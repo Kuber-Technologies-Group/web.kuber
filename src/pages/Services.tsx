@@ -12,6 +12,7 @@ import servicesHero from "@/assets/hero/services.webp";
 import { Button } from "@/components/ui/button";
 
 import { Seo } from "@/components/Seo";
+import { seo } from "@/content/seo";
 /** Ordered by what Kuber sells most. `aliases` keep old #anchors (footer, shared links) working. */
 const serviceCategories = [
   {
@@ -146,11 +147,7 @@ const itemVariants = {
 const Services = () => {
   return (
     <Layout>
-      <Seo
-        title="Website Design, Business Email, Hosting & IT Services | Kuber Technologies"
-        description="Website design, business email, web hosting, .co.zw domain registration, custom software and IT support for businesses in Bulawayo and across Zimbabwe."
-        path="/services"
-      />
+      <Seo {...seo.services} />
       {/* Hero */}
       <PageHero
         eyebrow="Our Services"

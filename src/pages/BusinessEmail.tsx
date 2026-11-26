@@ -6,6 +6,7 @@ import { Layout } from "@/components/layout/Layout";
 import { PageHero } from "@/components/layout/PageHero";
 import emailHero from "@/assets/hero/email.webp";
 import { Seo } from "@/components/Seo";
+import { seo } from "@/content/seo";
 import { Button } from "@/components/ui/button";
 import { WebmailMock } from "@/components/home/WebmailMock";
 import { DomainCallout } from "@/components/domain/DomainCallout";
@@ -20,11 +21,7 @@ const BusinessEmail = () => {
 
   return (
     <Layout>
-      <Seo
-        title="Business Email Hosting Plans & Pricing | Kuber Technologies"
-        description="Professional business email on your own domain from $3.99 a month. Compare Kuber email hosting plans, mailboxes, aliases and shared storage, billed monthly or annually."
-        path="/services/business-email"
-      />
+      <Seo {...seo.businessEmail} />
 
       {/* Hero */}
       <PageHero

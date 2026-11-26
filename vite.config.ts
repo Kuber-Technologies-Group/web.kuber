@@ -3,6 +3,7 @@ import react from "@vitejs/plugin-react-swc";
 import path from "path";
 import { componentTagger } from "lovable-tagger";
 import { handleDomainCheck } from "./api/domain-check";
+import { seoPrerender } from "./seo-prerender";
 
 /** Serves /api/domain-check locally (dev and preview) with the same code Vercel runs in production. */
 function domainCheckApi(env: Record<string, string>): Plugin {
@@ -38,7 +39,7 @@ export default defineConfig(({ mode }) => {
       host: "::",
       port: 8080,
     },
-    plugins: [react(), domainCheckApi(env), mode === "development" && componentTagger()].filter(Boolean),
+    plugins: [react(), domainCheckApi(env), seoPrerender(), mode === "development" && componentTagger()].filter(Boolean),
     resolve: {
       alias: {
         "@": path.resolve(__dirname, "./src"),

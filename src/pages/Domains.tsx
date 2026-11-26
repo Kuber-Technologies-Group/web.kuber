@@ -3,7 +3,9 @@ import { motion } from "framer-motion";
 import { ArrowRight, Check, Code, FileCheck, Globe, Mail, Search, Settings2 } from "lucide-react";
 import { Layout } from "@/components/layout/Layout";
 import { PageHero } from "@/components/layout/PageHero";
+import domainsHero from "@/assets/hero/domains.webp";
 import { Seo } from "@/components/Seo";
+import { seo } from "@/content/seo";
 import { Button } from "@/components/ui/button";
 import { DomainSearch } from "@/components/domain/DomainSearch";
 import { domainPricing } from "@/content/domains";
@@ -41,11 +43,7 @@ const included = [
 const Domains = () => {
   return (
     <Layout>
-      <Seo
-        title=".co.zw Domain Name Search & Registration | Kuber Technologies"
-        description="Check if your .co.zw domain is available and register it with Kuber from $5 a year. We set up DNS and can add business email and a website on the same domain."
-        path="/services/domains"
-      />
+      <Seo {...seo.domains} />
 
       {/* Hero with the search */}
       {/* This is the only domain search on the site; other pages link here. */}
@@ -53,11 +51,11 @@ const Domains = () => {
         eyebrow="Domain Names"
         title="Find Your .co.zw Domain"
         description="Check if your business name is free, then let Kuber register it and set it up for your website and email."
+        image={domainsHero}
+        imagePosition="70% center"
       >
-        <div className="mx-auto max-w-2xl">
-          <DomainSearch />
-          <p className="mt-4 text-center text-sm text-white/50">.co.zw from $5 a year · DNS setup included</p>
-        </div>
+        <DomainSearch />
+        <p className="mt-4 text-sm text-white/60">.co.zw from $5 a year · DNS setup included</p>
       </PageHero>
 
       {/* How it works */}
