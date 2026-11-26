@@ -1,8 +1,9 @@
 import { useLocation, Link } from "react-router-dom";
 import { useEffect } from "react";
 import { motion } from "framer-motion";
-import kuberLogo from "@/assets/kuber-logo.svg";
+import kuberLogo from "@/assets/brand/kuber-logo-white.png";
 
+import { Seo } from "@/components/Seo";
 /* ☁️ CLOUD (visible on dark bg) */
 const Cloud = ({ className }: { className: string }) => (
   <motion.div
@@ -55,6 +56,12 @@ const NotFound = () => {
 
   return (
     <div className="relative flex min-h-screen items-center justify-center overflow-hidden bg-gradient-to-br from-[#050B18] via-[#070F25] to-[#020617]">
+      <Seo
+        title="Page Not Found | Kuber Technologies"
+        description="The page you are looking for could not be found."
+        path="/404"
+        noindex
+      />
 
       {/* ☁️ CLOUD LAYER */}
       <div className="absolute inset-0 z-0">
@@ -86,8 +93,8 @@ const NotFound = () => {
         >
           <img
             src={kuberLogo}
-            alt="Kuber Logo"
-            className="h-28 sm:h-32 md:h-36 w-auto"
+            alt="Kuber Technologies"
+            className="h-20 sm:h-24 w-auto"
           />
           <span className="text-sm tracking-wide text-slate-300">
             Empowering Smart Business Growth

@@ -1,11 +1,11 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url><loc>https://www.kuber.co.zw/</loc></url>
-  <url><loc>https://www.kuber.co.zw/services</loc></url>
-  <url><loc>https://www.kuber.co.zw/services/business-email</loc></url>
-  <url><loc>https://www.kuber.co.zw/pricing</loc></url>
-  <url><loc>https://www.kuber.co.zw/about</loc></url>
-  <url><loc>https://www.kuber.co.zw/contact</loc></url>
-  <url><loc>https://www.kuber.co.zw/privacy-policy</loc></url>
-  <url><loc>https://www.kuber.co.zw/terms</loc></url>
+  <url><loc>https://www.kuber.co.zw/</loc><lastmod>2026-11-25</lastmod><priority>1.0</priority></url>
+  <url><loc>https://www.kuber.co.zw/services</loc><lastmod>2026-11-25</lastmod><priority>0.9</priority></url>
+  <url><loc>https://www.kuber.co.zw/services/business-email</loc><lastmod>2026-11-25</lastmod><priority>0.9</priority></url>
+  <url><loc>https://www.kuber.co.zw/pricing</loc><lastmod>2026-11-25</lastmod><priority>0.8</priority></url>
+  <url><loc>https://www.kuber.co.zw/about</loc><lastmod>2026-11-25</lastmod><priority>0.7</priority></url>
+  <url><loc>https://www.kuber.co.zw/contact</loc><lastmod>2026-11-25</lastmod><priority>0.8</priority></url>
+  <url><loc>https://www.kuber.co.zw/privacy-policy</loc><lastmod>2026-11-25</lastmod><priority>0.3</priority></url>
+  <url><loc>https://www.kuber.co.zw/terms</loc><lastmod>2026-11-25</lastmod><priority>0.3</priority></url>
 </urlset>

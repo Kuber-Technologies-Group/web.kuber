@@ -1,10 +1,8 @@
 import { Layout } from "@/components/layout/Layout";
 import { HeroSection } from "@/components/home/HeroSection";
 import { ServicesOverview } from "@/components/home/ServicesOverview";
-import { WhyChooseUs } from "@/components/home/WhyChooseUs";
 import { IndustriesSection } from "@/components/home/IndustriesSection";
 import { PortfolioSection } from "@/components/home/PortfolioSection";
-import { Testimonials } from "@/components/home/Testimonials";
 import { CTASection } from "@/components/home/CTASection";
 import { ValueStrip } from "@/components/home/ValueStrip";
 import { EmailFeature } from "@/components/home/EmailFeature";
@@ -13,19 +11,24 @@ import { ProcessSection } from "@/components/home/ProcessSection";
 import { AboutBrief } from "@/components/home/AboutBrief";
 import { DomainSearch } from "@/components/domain/DomainSearch";
 
+import { Seo } from "@/components/Seo";
 const Index = () => {
   return (
     <Layout>
+      <Seo
+        title="Kuber Technologies | Websites, Business Email & IT in Bulawayo, Zimbabwe"
+        description="Professional websites, business email from $3.99/month, .co.zw domains, hosting and IT support for Zimbabwean businesses. Local team in Bulawayo."
+        path="/"
+      />
       <HeroSection />
       <ValueStrip />
       <ServicesOverview />
       <DomainSearch id="domains" />
-      <WhyChooseUs />
       <IndustriesSection />
       <WebsiteSolutions />
       <EmailFeature />
       <PortfolioSection />
-      <Testimonials />
+      {/* <Testimonials /> hidden until real client quotes are approved; edit content in Testimonials.tsx */}
       <ProcessSection />
       <AboutBrief />
       <CTASection />

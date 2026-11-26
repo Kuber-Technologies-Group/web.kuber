@@ -1,15 +1,12 @@
 import { motion } from "framer-motion";
-import { 
-  Wheat, Building2, Truck, ShoppingCart, Wrench, Rocket 
-} from "lucide-react";
+import { Wheat, Briefcase, Palette, Store } from "lucide-react";
 
+/** Each sector is backed by real client work; add a sector only when there is a project to point to. */
 const industries = [
-  { icon: Wheat, title: "Agriculture", description: "Smart farming and agritech solutions" },
-  { icon: Building2, title: "Real Estate", description: "Property management and digital tools" },
-  { icon: Truck, title: "Logistics", description: "Fleet management and supply chain tech" },
-  { icon: ShoppingCart, title: "E-Commerce", description: "Online stores and payment systems" },
-  { icon: Wrench, title: "Engineering", description: "Project management and CAD solutions" },
-  { icon: Rocket, title: "Startups", description: "MVP development and tech advisory" },
+  { icon: Wheat, title: "Agriculture", description: "Websites for farming and food producers", client: "Atomc Chickens" },
+  { icon: Briefcase, title: "Professional Services", description: "Corporate websites for advisory and consulting firms", client: "Drift Solutions" },
+  { icon: Palette, title: "Branding & Printing", description: "Websites that showcase work and bring in quote requests", client: "BrandingHub" },
+  { icon: Store, title: "Small Businesses", description: "Websites, email and domains for businesses getting online", client: null as string | null },
 ];
 
 const containerVariants = {
@@ -38,14 +35,14 @@ export function IndustriesSection() {
           className="text-center max-w-2xl mx-auto mb-16"
         >
           <span className="text-sm font-semibold text-primary uppercase tracking-wider">
-            Industries
+            Who We Work With
           </span>
           <h2 className="text-3xl md:text-4xl font-bold text-foreground mt-3 mb-4">
-            Expanding Across Industries
+            Businesses Like Yours
           </h2>
           <p className="text-muted-foreground">
-            Our adaptable technology platform serves diverse sectors — and we're 
-            always expanding into new frontiers.
+            From farms to consulting firms, we help Zimbabwean businesses look
+            professional online and keep their technology working.
           </p>
         </motion.div>
 
@@ -55,7 +52,7 @@ export function IndustriesSection() {
           initial="hidden"
           whileInView="visible"
           viewport={{ once: true }}
-          className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-4"
+          className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4"
         >
           {industries.map((industry) => (
             <motion.div
@@ -68,6 +65,9 @@ export function IndustriesSection() {
               </div>
               <h3 className="text-sm font-semibold text-foreground mb-1">{industry.title}</h3>
               <p className="text-xs text-muted-foreground">{industry.description}</p>
+              {industry.client && (
+                <p className="mt-3 text-xs font-medium text-primary">Client: {industry.client}</p>
+              )}
             </motion.div>
           ))}
         </motion.div>

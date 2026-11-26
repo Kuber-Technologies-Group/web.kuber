@@ -25,12 +25,12 @@ const reasons = [
   {
     icon: Shield,
     title: "Reliable & Secure",
-    description: "Enterprise-grade security and 99.9% uptime you can count on.",
+    description: "Secure hosting, spam protection and properly configured DNS, set up and maintained for you.",
   },
   {
     icon: Headphones,
     title: "Dedicated Support",
-    description: "24/7 expert support ensuring your operations never miss a beat.",
+    description: "A local team you can reach by phone, email or WhatsApp, Monday to Friday, 8am to 6pm.",
   },
 ];
 

@@ -2,29 +2,34 @@ import { motion } from "framer-motion";
 import { Link } from "react-router-dom";
 import { Target, Eye, Heart, Star, ArrowRight } from "lucide-react";
 import { Layout } from "@/components/layout/Layout";
+import { PageHero } from "@/components/layout/PageHero";
+import aboutHero from "@/assets/hero/about.webp";
 import { Button } from "@/components/ui/button";
 import teamCollaboration from "@/assets/team-collaboration.jpg";
+import kitsLogo from "@/assets/brand/kits-logo-color.webp";
+import kuberLogo from "@/assets/brand/kuber-logo-color.png";
 
+import { Seo } from "@/components/Seo";
 const values = [
   {
     icon: Star,
-    title: "Innovation",
-    description: "We continuously explore new technologies and methods to deliver cutting-edge solutions.",
+    title: "Practical",
+    description: "We recommend what your business actually needs, not the most expensive option.",
   },
   {
     icon: Heart,
     title: "Integrity",
-    description: "Honesty and transparency guide every interaction with our clients and partners.",
+    description: "Clear quotes, published prices and straight answers. No hidden fees.",
   },
   {
     icon: Target,
     title: "Reliability",
-    description: "We deliver on our promises with consistent, dependable service you can count on.",
+    description: "We do what we agreed, when we agreed, and stay reachable after launch.",
   },
   {
     icon: Eye,
-    title: "Excellence",
-    description: "We strive for the highest standards in everything we do, never settling for mediocrity.",
+    title: "Local",
+    description: "A Bulawayo-based team that understands how Zimbabwean businesses work.",
   },
 ];
 
@@ -44,31 +49,18 @@ const itemVariants = {
 const About = () => {
   return (
     <Layout>
+      <Seo
+        title="About Kuber Technologies | Kuber Intelligent Tech Systems (Pvt) Ltd"
+        description="Kuber Technologies is the trading name of Kuber Intelligent Tech Systems (Pvt) Ltd, a Bulawayo-based technology company helping Zimbabwean businesses get online."
+        path="/about"
+      />
       {/* Hero */}
-      <section className="dark-section relative overflow-hidden">
-        <div className="absolute inset-0">
-          <div className="absolute -top-1/3 left-1/4 w-[600px] h-[600px] rounded-full bg-primary/10 blur-[100px]" />
-        </div>
-        <div className="container-custom relative z-10 section-padding">
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.5 }}
-            className="max-w-3xl mx-auto text-center"
-          >
-            <span className="text-sm font-semibold text-kuber-cyan uppercase tracking-wider">
-              About Kuber Technologies
-            </span>
-            <h1 className="text-4xl md:text-5xl font-bold text-white mt-3 mb-6">
-              Empowering Businesses Through Technology
-            </h1>
-            <p className="text-lg text-white/60">
-              A diversified technology company delivering innovative, reliable, and 
-              scalable solutions across multiple industries.
-            </p>
-          </motion.div>
-        </div>
-      </section>
+      <PageHero
+        eyebrow="About Kuber Technologies"
+        title="Technology With Purpose"
+        description="A Zimbabwean technology company helping businesses get online, communicate professionally and run on technology that works."
+        image={aboutHero}
+      />
 
       {/* Story */}
       <section className="section-padding bg-background">
@@ -85,19 +77,19 @@ const About = () => {
               </h2>
               <div className="space-y-4 text-muted-foreground">
                 <p>
-                  Kuber Technologies was founded with a vision to bridge the digital gap 
-                  for businesses across Africa. What started as an IT consultancy has grown 
-                  into a full-service technology company trusted by hundreds of organizations.
+                  Kuber Technologies is the trading name of Kuber Intelligent Tech Systems (Pvt) Ltd,
+                  a technology company based in Bulawayo, Zimbabwe. What started as an IT consultancy
+                  now delivers websites, business email, hosting and software for businesses and organisations.
                 </p>
                 <p>
-                  We understand the unique challenges faced by businesses in our region and 
-                  have built a comprehensive suite of services — from custom software development 
-                  and IT infrastructure to digital marketing and hardware supply.
+                  Many businesses still run on a free email address and no website, or on systems
+                  that don't fit the way they work. We fix that, starting with whatever matters most
+                  to you, whether that is a professional email address, a website that brings in
+                  enquiries or a custom system.
                 </p>
                 <p>
-                  Today, we're proud to be expanding across industries including agriculture, 
-                  real estate, logistics, and e-commerce, bringing the same commitment to 
-                  innovation and reliability to every sector we serve.
+                  Our goal is simple: make technology practical, accessible and useful, and stay
+                  around to support it after launch.
                 </p>
               </div>
             </motion.div>
@@ -115,19 +107,71 @@ const About = () => {
                   className="w-full h-auto object-cover"
                 />
               </div>
-              <div className="absolute -bottom-6 -right-6 bg-card rounded-2xl p-6 shadow-lg border border-border">
-                <div className="grid grid-cols-2 gap-6">
-                  <div className="text-center">
-                    <div className="text-3xl font-bold text-primary">500+</div>
-                    <div className="text-xs text-muted-foreground">Happy Clients</div>
-                  </div>
-                  <div className="text-center">
-                    <div className="text-3xl font-bold text-primary">5+</div>
-                    <div className="text-xs text-muted-foreground">Years</div>
-                  </div>
-                </div>
-              </div>
             </motion.div>
+          </div>
+        </div>
+      </section>
+
+      {/* Company behind the brand */}
+      <section id="company" className="section-padding scroll-mt-20 bg-background">
+        <div className="container-custom">
+          <motion.div
+            initial={{ opacity: 0, y: 20 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            transition={{ duration: 0.5 }}
+            className="max-w-3xl mx-auto text-center mb-12"
+          >
+            <span className="text-sm font-semibold text-primary uppercase tracking-wider">
+              The Company Behind the Brand
+            </span>
+            <h2 className="text-3xl md:text-4xl font-bold text-foreground mt-3 mb-4">
+              Kuber Intelligent Tech Systems (Pvt) Ltd
+            </h2>
+            <p className="text-muted-foreground">
+              Kuber Technologies is the trading name of Kuber Intelligent Tech Systems (Pvt) Ltd, a registered
+              Zimbabwean company. You work with the Kuber Technologies team day to day, and your quotations,
+              agreements and invoices are issued by the registered company.
+            </p>
+          </motion.div>
+
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-6 max-w-4xl mx-auto">
+            {[
+              {
+                logo: kuberLogo,
+                alt: "Kuber Technologies",
+                w: 751,
+                h: 247,
+                label: "Our brand",
+                name: "Kuber Technologies",
+                body: "The name you see on our websites, email, support and marketing.",
+              },
+              {
+                logo: kitsLogo,
+                alt: "Kuber Intelligent Tech Systems (Pvt) Ltd",
+                w: 900,
+                h: 282,
+                label: "Registered company",
+                name: "Kuber Intelligent Tech Systems (Pvt) Ltd",
+                body: "The legal entity behind every quotation, agreement and invoice.",
+              },
+            ].map((item, i) => (
+              <motion.div
+                key={item.label}
+                initial={{ opacity: 0, y: 20 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true }}
+                transition={{ duration: 0.5, delay: i * 0.1 }}
+                className="bg-card rounded-2xl p-8 border border-border flex flex-col"
+              >
+                <div className="h-24 flex items-center mb-6">
+                  <img src={item.logo} alt={item.alt} width={item.w} height={item.h} loading="lazy" className="max-h-full w-auto max-w-full" />
+                </div>
+                <p className="text-xs font-semibold uppercase tracking-wider text-primary">{item.label}</p>
+                <h3 className="mt-1 text-lg font-bold text-foreground">{item.name}</h3>
+                <p className="mt-2 text-sm text-muted-foreground">{item.body}</p>
+              </motion.div>
+            ))}
           </div>
         </div>
       </section>
@@ -148,8 +192,8 @@ const About = () => {
               </div>
               <h3 className="text-2xl font-bold text-foreground mb-4">Our Mission</h3>
               <p className="text-muted-foreground">
-                To deliver innovative, reliable technology solutions that empower businesses 
-                to achieve their growth objectives and thrive in an increasingly connected world.
+                To make technology practical, accessible and useful for businesses, from a
+                professional email address to a complete website or custom system.
               </p>
             </motion.div>
             <motion.div
@@ -164,8 +208,8 @@ const About = () => {
               </div>
               <h3 className="text-2xl font-bold text-foreground mb-4">Our Vision</h3>
               <p className="text-muted-foreground">
-                To become Africa's most trusted technology company, setting the standard 
-                for excellence across software, infrastructure, and digital solutions.
+                To be the technology partner Zimbabwean businesses trust to get online,
+                stay online and grow.
               </p>
             </motion.div>
           </div>

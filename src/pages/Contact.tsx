@@ -4,16 +4,19 @@ import { emailPlans } from "@/content/emailPlans";
 import { motion } from "framer-motion";
 import { Mail, Phone, MapPin, MessageCircle, Send, Clock } from "lucide-react";
 import { Layout } from "@/components/layout/Layout";
+import { PageHero } from "@/components/layout/PageHero";
+import contactHero from "@/assets/hero/contact.webp";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
 import { useToast } from "@/hooks/use-toast";
 
+import { Seo } from "@/components/Seo";
 const contactInfo = [
   {
     icon: Mail,
     title: "Email Us",
-    description: "Sales, support and general enquiries",
+    description: "General enquiries & support",
     value: "info@kuber.co.zw",
     href: "mailto:info@kuber.co.zw",
   },
@@ -21,7 +24,7 @@ const contactInfo = [
     icon: Phone,
     title: "Call Us",
     description: "Mon-Fri, 8am-6pm CAT",
-    value: "+263 779 146 262",
+    value: "+263 77 914 6262",
     href: "tel:+263779146262",
   },
   {
@@ -33,10 +36,10 @@ const contactInfo = [
   },
   {
     icon: MapPin,
-    title: "Visit Us",
-    description: "Come say hello",
+    title: "Location",
+    description: "Serving businesses across Zimbabwe",
     value: "Bulawayo, Zimbabwe",
-    href: "#",
+    href: "",
   },
 ];
 
@@ -44,12 +47,13 @@ const INFO_EMAIL = "info@kuber.co.zw"; // delivers to both the support and sales
 const WHATSAPP_NUMBER = "263779146262";
 
 const serviceLabels: Record<string, string> = {
+  websites: "Website",
+  email: "Business Email",
+  hosting: "Hosting & Domains",
   software: "Software Development",
-  infrastructure: "IT Infrastructure",
-  consulting: "IT Consulting",
-  digital: "Digital Marketing",
+  infrastructure: "IT Support & Infrastructure",
   hardware: "Hardware Supply",
-  hosting: "Email & Web Hosting",
+  digital: "Branding, Marketing & Media",
   other: "Other",
 };
 
@@ -57,8 +61,9 @@ const Contact = () => {
   const { toast } = useToast();
   const [params] = useSearchParams();
   const svcMap: Record<string, string> = {
-    email: "hosting", hosting: "hosting", software: "software", websites: "software",
-    domains: "infrastructure", consulting: "consulting", hardware: "hardware", digital: "digital",
+    websites: "websites", email: "email", hosting: "hosting", domains: "hosting",
+    software: "software", infrastructure: "infrastructure", consulting: "infrastructure",
+    hardware: "hardware", digital: "digital",
   };
   const planParam = params.get("plan");
   const domainParam = (params.get("domain") ?? "").toLowerCase();
@@ -137,31 +142,18 @@ const Contact = () => {
 
   return (
     <Layout>
+      <Seo
+        title="Contact Kuber Technologies | Get a Quote in Bulawayo, Zimbabwe"
+        description="Request a quote for a website, business email, hosting or IT support. Call or WhatsApp +263 77 914 6262 or email info@kuber.co.zw."
+        path="/contact"
+      />
       {/* Hero */}
-      <section className="dark-section relative overflow-hidden">
-        <div className="absolute inset-0">
-          <div className="absolute -top-1/3 right-1/4 w-[600px] h-[600px] rounded-full bg-primary/10 blur-[100px]" />
-        </div>
-        <div className="container-custom relative z-10 section-padding">
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.5 }}
-            className="max-w-3xl mx-auto text-center"
-          >
-            <span className="text-sm font-semibold text-kuber-cyan uppercase tracking-wider">
-              Contact Us
-            </span>
-            <h1 className="text-4xl md:text-5xl font-bold text-white mt-3 mb-6">
-              Let's Build Something Great Together
-            </h1>
-            <p className="text-lg text-white/60">
-              Have a question or ready to get started? Our team is here to help
-              you find the perfect technology solution.
-            </p>
-          </motion.div>
-        </div>
-      </section>
+      <PageHero
+        eyebrow="Contact Us"
+        title="Let's Build Something Great Together"
+        description="Have a question or ready to get started? Our team is here to help you find the perfect technology solution."
+        image={contactHero}
+      />
 
       {/* Contact Info Cards */}
       <section className="py-12 bg-background">
@@ -170,7 +162,7 @@ const Contact = () => {
             {contactInfo.map((info, index) => (
               <motion.a
                 key={info.title}
-                href={info.href}
+                href={info.href || undefined}
                 target={info.href.startsWith("http") ? "_blank" : undefined}
                 rel={info.href.startsWith("http") ? "noopener noreferrer" : undefined}
                 initial={{ opacity: 0, y: 20 }}
@@ -241,13 +233,9 @@ const Contact = () => {
                       className="w-full h-12 px-4 rounded-xl border border-input bg-background text-foreground focus:outline-none focus:ring-2 focus:ring-ring"
                     >
                       <option value="">Select a service</option>
-                      <option value="software">Software Development</option>
-                      <option value="infrastructure">IT Infrastructure</option>
-                      <option value="consulting">IT Consulting</option>
-                      <option value="digital">Digital Marketing</option>
-                      <option value="hardware">Hardware Supply</option>
-                      <option value="hosting">Email & Web Hosting</option>
-                      <option value="other">Other</option>
+                      {Object.entries(serviceLabels).map(([value, label]) => (
+                        <option key={value} value={value}>{label}</option>
+                      ))}
                     </select>
                   </div>
 
@@ -319,12 +307,12 @@ const Contact = () => {
                 <h3 className="font-semibold text-foreground mb-3">Which address should I use?</h3>
                 <ul className="space-y-3 text-sm text-muted-foreground">
                   <li>
-                    <a href="mailto:sales@kuber.co.zw" className="font-medium text-primary hover:underline">sales@kuber.co.zw</a>
-                    <span className="block">New projects, quotes and plan enquiries.</span>
+                    <a href="mailto:info@kuber.co.zw" className="font-medium text-primary hover:underline">info@kuber.co.zw</a>
+                    <span className="block">General enquiries and support. Reaches both our support and sales teams.</span>
                   </li>
                   <li>
-                    <a href="mailto:info@kuber.co.zw" className="font-medium text-primary hover:underline">info@kuber.co.zw</a>
-                    <span className="block">General questions and support. Reaches both our support and sales teams.</span>
+                    <a href="mailto:sales@kuber.co.zw" className="font-medium text-primary hover:underline">sales@kuber.co.zw</a>
+                    <span className="block">Quotes, orders and new projects.</span>
                   </li>
                 </ul>
                 <p className="mt-4 text-sm text-muted-foreground">For urgent matters, please call or WhatsApp us directly.</p>

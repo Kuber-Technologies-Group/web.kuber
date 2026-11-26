@@ -1,71 +1,7 @@
 import { motion } from "framer-motion";
 import { ArrowRight, ExternalLink } from "lucide-react";
-import atomChickensImg from "@/assets/portfolio-atomchickens.png";
-import brandingHubImg from "@/assets/portfolio-brandinghub-new.png";
-import kuberImg from "@/assets/portfolio-kuber.png";
-import ecommerceImg from "@/assets/portfolio-ecommerce.jpg";
-import mobileAppImg from "@/assets/portfolio-mobileapp.jpg";
-import itInfraImg from "@/assets/portfolio-itinfra.jpg";
 import { DriftPreview } from "./DriftPreview";
-
-const projects: {
-  title: string;
-  category: string;
-  description: string;
-  image?: string;
-  url: string;
-  preview?: boolean;
-}[] = [
-  {
-    title: "Drift Solutions",
-    category: "Website Design & Development",
-    description: "A corporate website for DRIFT People & Management Solutions, a people and management advisory firm, built around its navy and gold identity.",
-    url: "/contact?service=websites",
-    preview: true,
-  },
-  {
-    title: "Atomc Chickens",
-    category: "Website Development",
-    description: "Designed and developed a modern website for a leading poultry farming company, showcasing their products and services.",
-    image: atomChickensImg,
-    url: "https://atomcchickens.co.zw",
-  },
-  {
-    title: "BrandingHub",
-    category: "Website Development",
-    description: "Built a sleek, creative agency website for a branding and design company, featuring portfolio showcases and service listings.",
-    image: brandingHubImg,
-    url: "https://brandinghub.co.zw",
-  },
-  {
-    title: "Kuber Technologies",
-    category: "Website Development",
-    description: "Our own corporate website — a full-service technology company site built with modern design principles and seamless UX.",
-    image: kuberImg,
-    url: "https://kuber.co.zw",
-  },
-  {
-    title: "ShopEase Online Store",
-    category: "E-Commerce Platform",
-    description: "Developed a full-featured e-commerce platform with product management, secure checkout, and inventory tracking for a retail client.",
-    image: ecommerceImg,
-    url: "#",
-  },
-  {
-    title: "FinTrack Mobile App",
-    category: "Mobile App Development",
-    description: "Built a cross-platform mobile application for financial portfolio tracking with real-time analytics and data visualization.",
-    image: mobileAppImg,
-    url: "#",
-  },
-  {
-    title: "NetGuard IT Dashboard",
-    category: "IT Infrastructure",
-    description: "Created an enterprise server monitoring dashboard with real-time uptime tracking, alerts, and performance analytics.",
-    image: itInfraImg,
-    url: "#",
-  },
-];
+import { projects } from "@/data/projects";
 
 export function PortfolioSection() {
   return (
