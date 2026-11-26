@@ -35,13 +35,8 @@ export default defineConfig(({ mode }) => {
   const env = loadEnv(mode, process.cwd(), "");
   return {
     server: {
-      proxy: {
-        "/api/name": {
-          target: "https://api.name.co.zw",
-          changeOrigin: true,
-          rewrite: (path) => path.replace(/^\/api\/name/, "/v1"),
-        },
-      },
+      host: "::",
+      port: 8080,
     },
     plugins: [react(), domainCheckApi(env), mode === "development" && componentTagger()].filter(Boolean),
     resolve: {

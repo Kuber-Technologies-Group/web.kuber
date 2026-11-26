@@ -9,7 +9,7 @@ import { EmailFeature } from "@/components/home/EmailFeature";
 import { WebsiteSolutions } from "@/components/home/WebsiteSolutions";
 import { ProcessSection } from "@/components/home/ProcessSection";
 import { AboutBrief } from "@/components/home/AboutBrief";
-import { DomainSearch } from "@/components/domain/DomainSearch";
+import { DomainCallout } from "@/components/domain/DomainCallout";
 
 import { Seo } from "@/components/Seo";
 const Index = () => {
@@ -23,7 +23,7 @@ const Index = () => {
       <HeroSection />
       <ValueStrip />
       <ServicesOverview />
-      <DomainSearch id="domains" />
+      <DomainCallout id="domains" />
       <IndustriesSection />
       <WebsiteSolutions />
       <EmailFeature />

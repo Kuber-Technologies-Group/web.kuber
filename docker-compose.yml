@@ -1,8 +1,11 @@
 # Kuber Technologies website (www.kuber.co.zw)
 #
-# No ports are published to the server or the internet. The container only exposes
+# No ports are published to the server or the internet. The website container only exposes
 # port 80 inside the "kuber-proxy" Docker network, where Nginx Proxy Manager reaches it
 # by name (kuber-website:80) and serves it publicly on the domain with HTTPS.
+#
+# The domain-api container answers the domain search. It sits on a private network that
+# only the website container can reach; nginx forwards /api/ to it.
 #
 #   cp .env.example .env
 #   docker compose up -d --build
@@ -14,6 +17,7 @@ services:
     build:
       context: .
       dockerfile: Dockerfile
+      target: website
     image: kuber/website:${IMAGE_TAG:-latest}
     container_name: ${CONTAINER_NAME:-kuber-website}
     restart: unless-stopped
@@ -21,6 +25,9 @@ services:
       - "80"
     networks:
       - kuber-proxy
+      - internal
+    depends_on:
+      - domain-api
     security_opt:
       - no-new-privileges:true
     read_only: true
@@ -34,7 +41,37 @@ services:
         max-size: "10m"
         max-file: "3"
 
+  domain-api:
+    build:
+      context: .
+      dockerfile: Dockerfile
+      target: domain-api
+    image: kuber/domain-api:${IMAGE_TAG:-latest}
+    container_name: ${CONTAINER_NAME:-kuber-website}-domain-api
+    restart: unless-stopped
+    environment:
+      # From .env next to this file. Never commit the real key.
+      # If it is missing the site still runs; searches show a friendly error and the API logs a warning.
+      NAME_CO_ZW_API_KEY: ${NAME_CO_ZW_API_KEY:-}
+      NAME_CO_ZW_API_URL: ${NAME_CO_ZW_API_URL:-https://api.name.co.zw/v1}
+    expose:
+      - "3000"
+    networks:
+      internal:
+        aliases:
+          - kuber-domain-api
+    security_opt:
+      - no-new-privileges:true
+    read_only: true
+    logging:
+      driver: json-file
+      options:
+        max-size: "10m"
+        max-file: "3"
+
 networks:
+  # Private network between the website and the domain API (no internet-facing ports)
+  internal:
   # The existing network that Nginx Proxy Manager is attached to
   kuber-proxy:
     external: true

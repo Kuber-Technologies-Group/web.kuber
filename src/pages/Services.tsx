@@ -58,7 +58,7 @@ const serviceCategories = [
     title: "Hosting & Domains",
     description:
       "Register your .co.zw or .com domain, host your website and have your DNS set up correctly, so your site and email just work. .co.zw domains from $5 a year.",
-    cta: { label: "See Domain Pricing", href: "/pricing" },
+    cta: { label: "Search Domains", href: "/services/domains" },
     services: [
       { icon: Globe, text: "Domain Registration (.co.zw, .com, .org)" },
       { icon: Server, text: "Website Hosting" },

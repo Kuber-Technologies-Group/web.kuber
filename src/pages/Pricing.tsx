@@ -4,17 +4,10 @@ import { Check, ArrowRight, Mail, Globe, Zap } from "lucide-react";
 import { Layout } from "@/components/layout/Layout";
 import { PageHero } from "@/components/layout/PageHero";
 import { Button } from "@/components/ui/button";
-import { DomainSearch } from "@/components/domain/DomainSearch";
 import { EmailPlansSection } from "@/components/pricing/EmailPlansSection";
 
 import { Seo } from "@/components/Seo";
-const domainPricing = [
-  { tld: ".com", price: "$25", period: "/year", popular: false },
-  { tld: ".co.zw", price: "$5", period: "/year", popular: true },
-  { tld: ".org", price: "$30", period: "/year", popular: false },
-  { tld: ".net", price: "$25", period: "/year", popular: false },
-  { tld: "Custom TLD", price: "Get Quote", period: "/year", popular: false },
-];
+import { domainPricing, DOMAINS_PATH } from "@/content/domains";
 
 const containerVariants = {
   hidden: { opacity: 0 },
@@ -46,9 +39,6 @@ const Pricing = () => {
 
       {/* Email Plans */}
       <EmailPlansSection />
-
-      {/* Domain search */}
-      <DomainSearch className="bg-background" />
 
       {/* Domain Pricing */}
       <section className="section-padding bg-secondary/30">
@@ -96,10 +86,18 @@ const Pricing = () => {
                 )}
                 <p className="text-lg font-bold text-foreground mb-1">{domain.tld}</p>
                 <p className="text-2xl font-bold text-primary">{domain.price}</p>
-                <p className="text-xs text-muted-foreground">{domain.period}</p>
+                {domain.period && <p className="text-xs text-muted-foreground">{domain.period}</p>}
               </motion.div>
             ))}
           </motion.div>
+          <div className="mt-8 text-center">
+            <Button variant="outline" asChild>
+              <Link to={DOMAINS_PATH}>
+                Search and register a domain
+                <ArrowRight className="w-4 h-4" />
+              </Link>
+            </Button>
+          </div>
         </div>
       </section>
 
