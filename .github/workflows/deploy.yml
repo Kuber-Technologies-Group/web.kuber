@@ -1,0 +1,83 @@
+name: Build and deploy
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+concurrency:
+  group: deploy-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+  packages: write
+
+env:
+  REGISTRY: ghcr.io
+  WEBSITE_IMAGE: ghcr.io/tkdzw/web.kuber
+  API_IMAGE: ghcr.io/tkdzw/web.kuber-domain-api
+
+jobs:
+  build-and-deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci --no-audit --no-fund
+
+      - name: Lint
+        run: npm run lint
+        continue-on-error: true
+
+      - name: Build site and API
+        run: npm run build && npm run build:api
+
+      - name: Set up Docker Buildx
+        uses: docker/setup-buildx-action@v3
+
+      - name: Log in to GHCR
+        uses: docker/login-action@v3
+        with:
+          registry: ${{ env.REGISTRY }}
+          username: ${{ github.actor }}
+          password: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Build and push website image
+        uses: docker/build-push-action@v6
+        with:
+          context: .
+          target: website
+          push: true
+          tags: |
+            ${{ env.WEBSITE_IMAGE }}:${{ github.sha }}
+            ${{ env.WEBSITE_IMAGE }}:latest
+          cache-from: type=gha,scope=website
+          cache-to: type=gha,mode=max,scope=website
+
+      - name: Build and push domain API image
+        uses: docker/build-push-action@v6
+        with:
+          context: .
+          target: domain-api
+          push: true
+          tags: |
+            ${{ env.API_IMAGE }}:${{ github.sha }}
+            ${{ env.API_IMAGE }}:latest
+          cache-from: type=gha,scope=domain-api
+          cache-to: type=gha,mode=max,scope=domain-api
+
+      - name: Deploy on Kuber
+        run: |
+          curl -fsS -X POST "https://portal.kuber.co.zw/api/v1/hooks/apps/01a23262-4e02-789e-a0ee-4c5e22fea777/deploy" \
+            -H "Authorization: Bearer ${{ secrets.KUBER_DEPLOY_TOKEN }}" \
+            -H "Content-Type: application/json" \
+            -d '{"image":"${{ env.WEBSITE_IMAGE }}:${{ github.sha }}"}'
