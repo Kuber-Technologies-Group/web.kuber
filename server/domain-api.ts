@@ -7,7 +7,8 @@
  *
  * No dependencies: built with `npm run build:api` into dist-server/domain-api.js and run
  * with plain `node`. Reads NAME_CO_ZW_API_KEY (and optional NAME_CO_ZW_API_URL) from the
- * environment. The key never reaches the browser.
+ * environment. The key never reaches the browser. ALLOWED_ORIGINS (comma-separated) sets which
+ * sites may call it from the browser; defaults to https://kuber.co.zw and https://www.kuber.co.zw.
  */
 
 import { createServer, type IncomingMessage, type ServerResponse } from "node:http";
@@ -20,10 +21,31 @@ const RATE_LIMIT = Number(process.env.DOMAIN_API_RATE_LIMIT) || 30; // requests
 const RATE_WINDOW_MS = 60_000; // per minute
 const hits = new Map<string, { count: number; resetAt: number }>();
 
+// The site calls this API cross-origin (e.g. www.kuber.co.zw -> api.kuber.co.zw), so allow those origins.
+const ALLOWED_ORIGINS = new Set(
+  (process.env.ALLOWED_ORIGINS || "https://kuber.co.zw,https://www.kuber.co.zw")
+    .split(",")
+    .map((o) => o.trim().replace(/\/+$/, ""))
+    .filter(Boolean),
+);
+
+function applyCors(req: IncomingMessage, res: ServerResponse) {
+  const origin = req.headers.origin;
+  res.setHeader("Vary", "Origin");
+  if (origin && (ALLOWED_ORIGINS.has(origin) || ALLOWED_ORIGINS.has("*"))) {
+    res.setHeader("Access-Control-Allow-Origin", origin);
+    res.setHeader("Access-Control-Allow-Methods", "GET, HEAD, OPTIONS");
+    res.setHeader("Access-Control-Allow-Headers", "Accept, Content-Type");
+    res.setHeader("Access-Control-Max-Age", "86400");
+  }
+}
+
 function clientIp(req: IncomingMessage): string {
-  // nginx in the website container sets X-Real-IP to the visitor's address
+  // nginx in the website container sets X-Real-IP; other reverse proxies set X-Forwarded-For
   const real = req.headers["x-real-ip"];
-  return (Array.isArray(real) ? real[0] : real) || req.socket.remoteAddress || "unknown";
+  const forwarded = req.headers["x-forwarded-for"];
+  const firstForwarded = (Array.isArray(forwarded) ? forwarded[0] : forwarded)?.split(",")[0]?.trim();
+  return (Array.isArray(real) ? real[0] : real) || firstForwarded || req.socket.remoteAddress || "unknown";
 }
 
 function overLimit(ip: string): boolean {
@@ -52,6 +74,12 @@ const server = createServer(async (req, res) => {
   const url = new URL(req.url ?? "/", "http://localhost");
 
   if (url.pathname === "/healthz") return send(res, 200, "ok\n", "text/plain");
+
+  applyCors(req, res);
+  if (req.method === "OPTIONS") {
+    res.writeHead(204);
+    return res.end();
+  }
 
   if (url.pathname !== "/api/domain-check") {
     return send(res, 404, JSON.stringify({ status: "error", code: "not_found", message: "Not found." }));

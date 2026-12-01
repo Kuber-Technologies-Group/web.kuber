@@ -11,6 +11,9 @@ COPY package.json package-lock.json ./
 RUN npm ci --no-audit --no-fund
 
 COPY . .
+# Public URL of the domain search API, baked into the site (empty = same-origin /api)
+ARG VITE_DOMAIN_API_URL=""
+ENV VITE_DOMAIN_API_URL=$VITE_DOMAIN_API_URL
 RUN npm run build && npm run build:api
 
 # ---- Domain search API ----

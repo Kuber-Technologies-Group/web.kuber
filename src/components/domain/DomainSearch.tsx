@@ -13,6 +13,18 @@ type Result =
 const SUFFIX = ".co.zw";
 const INVALID_MESSAGE = "Use letters, numbers and hyphens only, with no hyphen at the start or end.";
 
+/**
+ * Where the domain API lives. Production builds use VITE_DOMAIN_API_URL (e.g. https://api.kuber.co.zw);
+ * dev, preview without it, and the Docker/nginx setup fall back to the same-origin /api route.
+ */
+function domainApiBase(): string {
+  const raw = import.meta.env.PROD ? import.meta.env.VITE_DOMAIN_API_URL?.trim() : "";
+  if (!raw) return "";
+  const withScheme = /^https?:\/\//i.test(raw) ? raw : `https://${raw}`;
+  return withScheme.replace(/\/+$/, "");
+}
+const DOMAIN_API_BASE = domainApiBase();
+
 /** A few close alternatives to try when a name is taken. Each is checked only when clicked. */
 function suggestionsFor(label: string): string[] {
   const options = [`${label}zw`, `${label}-online`, `get${label}`, `${label}-group`];
@@ -58,7 +70,7 @@ export function DomainSearch({ className }: Props) {
     setResult(null);
 
     try {
-      const res = await fetch(`/api/domain-check?name=${encodeURIComponent(domain)}`, {
+      const res = await fetch(`${DOMAIN_API_BASE}/api/domain-check?name=${encodeURIComponent(domain)}`, {
         headers: { Accept: "application/json" },
         signal: controller.signal,
       });

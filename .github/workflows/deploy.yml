@@ -17,6 +17,8 @@ env:
   REGISTRY: ghcr.io
   WEBSITE_IMAGE: ghcr.io/tkdzw/web.kuber
   API_IMAGE: ghcr.io/tkdzw/web.kuber-domain-api
+  # Public URL of the domain search API (override with a repo variable DOMAIN_API_URL)
+  VITE_DOMAIN_API_URL: ${{ vars.DOMAIN_API_URL || 'https://api.kuber.co.zw' }}
 
 jobs:
   build-and-deploy:
@@ -57,6 +59,8 @@ jobs:
           context: .
           target: website
           push: true
+          build-args: |
+            VITE_DOMAIN_API_URL=${{ env.VITE_DOMAIN_API_URL }}
           tags: |
             ${{ env.WEBSITE_IMAGE }}:${{ github.sha }}
             ${{ env.WEBSITE_IMAGE }}:latest

@@ -60,9 +60,24 @@ const PORT = Number(process.env.PORT) || 3e3;
 const RATE_LIMIT = Number(process.env.DOMAIN_API_RATE_LIMIT) || 30;
 const RATE_WINDOW_MS = 6e4;
 const hits = /* @__PURE__ */ new Map();
+const ALLOWED_ORIGINS = new Set(
+  (process.env.ALLOWED_ORIGINS || "https://kuber.co.zw,https://www.kuber.co.zw").split(",").map((o) => o.trim().replace(/\/+$/, "")).filter(Boolean)
+);
+function applyCors(req, res) {
+  const origin = req.headers.origin;
+  res.setHeader("Vary", "Origin");
+  if (origin && (ALLOWED_ORIGINS.has(origin) || ALLOWED_ORIGINS.has("*"))) {
+    res.setHeader("Access-Control-Allow-Origin", origin);
+    res.setHeader("Access-Control-Allow-Methods", "GET, HEAD, OPTIONS");
+    res.setHeader("Access-Control-Allow-Headers", "Accept, Content-Type");
+    res.setHeader("Access-Control-Max-Age", "86400");
+  }
+}
 function clientIp(req) {
   const real = req.headers["x-real-ip"];
-  return (Array.isArray(real) ? real[0] : real) || req.socket.remoteAddress || "unknown";
+  const forwarded = req.headers["x-forwarded-for"];
+  const firstForwarded = (Array.isArray(forwarded) ? forwarded[0] : forwarded)?.split(",")[0]?.trim();
+  return (Array.isArray(real) ? real[0] : real) || firstForwarded || req.socket.remoteAddress || "unknown";
 }
 function overLimit(ip) {
   const now = Date.now();
@@ -85,6 +100,11 @@ function send(res, status, body, type = "application/json") {
 const server = createServer(async (req, res) => {
   const url = new URL(req.url ?? "/", "http://localhost");
   if (url.pathname === "/healthz") return send(res, 200, "ok\n", "text/plain");
+  applyCors(req, res);
+  if (req.method === "OPTIONS") {
+    res.writeHead(204);
+    return res.end();
+  }
   if (url.pathname !== "/api/domain-check") {
     return send(res, 404, JSON.stringify({ status: "error", code: "not_found", message: "Not found." }));
   }
