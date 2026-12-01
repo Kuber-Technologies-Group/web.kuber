@@ -1,8 +1,8 @@
 # Kuber Technologies website (www.kuber.co.zw)
 #
 # No ports are published to the server or the internet. The website container only exposes
-# port 80 inside the "kuber-proxy" Docker network, where Nginx Proxy Manager reaches it
-# by name (kuber-website:80) and serves it publicly on the domain with HTTPS.
+# port 8080 inside the "kuber-proxy" Docker network, where Nginx Proxy Manager reaches it
+# by name (kuber-website:8080) and serves it publicly on the domain with HTTPS.
 #
 # The domain-api container answers the domain search. It sits on a private network that
 # only the website container can reach; nginx forwards /api/ to it.
