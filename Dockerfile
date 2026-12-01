@@ -30,12 +30,13 @@ HEALTHCHECK --interval=30s --timeout=5s --start-period=5s --retries=3 \
 CMD ["node", "domain-api.js"]
 
 # ---- Website (last, so it stays the default target) ----
-FROM nginx:1.27-alpine AS website
+# Non-root nginx: Kuber runs containers with all capabilities dropped, so stock nginx can't start.
+FROM nginxinc/nginx-unprivileged:1.27-alpine AS website
 
 COPY deploy/nginx.conf /etc/nginx/conf.d/default.conf
 COPY --from=build /app/dist /usr/share/nginx/html
 
-EXPOSE 80
+EXPOSE 8080
 
 HEALTHCHECK --interval=30s --timeout=5s --start-period=10s --retries=3 \
-  CMD wget -q --spider http://127.0.0.1/healthz || exit 1
+  CMD wget -q --spider http://127.0.0.1:8080/healthz || exit 1
