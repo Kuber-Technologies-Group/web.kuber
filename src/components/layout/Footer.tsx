@@ -1,5 +1,6 @@
 import { Link } from "react-router-dom";
-import { Mail, Phone, MapPin, Linkedin, Twitter, Facebook } from "lucide-react";
+import { Mail, Phone, MapPin } from "lucide-react";
+import { SocialLinks } from "@/components/SocialLinks";
 import kuberLogo from "@/assets/brand/kuber-logo-white.png";
 import kitsLogo from "@/assets/brand/kits-logo-white.webp";
 
@@ -24,12 +25,6 @@ const footerLinks = {
 
 };
 
-const socialLinks = [
-  { label: "LinkedIn", icon: Linkedin, href: "" },
-  { label: "X (Twitter)", icon: Twitter, href: "" },
-  { label: "Facebook", icon: Facebook, href: "" },
-];
-
 export function Footer() {
   return (
     <footer className="dark-section text-white">
@@ -49,23 +44,8 @@ export function Footer() {
               Websites, business email, hosting and IT support for businesses in Zimbabwe,
               from a local team in Bulawayo.
             </p>
-            {/* Social icons: only profiles with a real URL are shown. Fill in href to publish one. */}
-            {socialLinks.some((s) => s.href) &&
-            <div className="flex items-center gap-3 pt-2">
-              {socialLinks.filter((s) => s.href).map((social) =>
-              <a
-                key={social.label}
-                href={social.href}
-                target="_blank"
-                rel="noopener noreferrer"
-                aria-label={social.label}
-                className="w-10 h-10 rounded-xl bg-white/10 flex items-center justify-center hover:bg-primary/30 transition-colors">
-
-                  <social.icon className="w-4 h-4 text-white/70" />
-                </a>
-              )}
-            </div>
-            }
+            {/* Profiles are set in src/content/social.ts; hidden until a URL is filled in. */}
+            <SocialLinks tone="dark" className="pt-2" />
           </div>
 
           {/* Services */}

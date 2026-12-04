@@ -12,6 +12,8 @@ import { Textarea } from "@/components/ui/textarea";
 import { useToast } from "@/hooks/use-toast";
 
 import { Seo } from "@/components/Seo";
+import { SocialLinks } from "@/components/SocialLinks";
+import { hasSocialProfiles } from "@/content/social";
 import { seo } from "@/content/seo";
 const contactInfo = [
   {
@@ -266,11 +268,28 @@ const Contact = () => {
               transition={{ duration: 0.5 }}
               className="space-y-8"
             >
-              <div className="bg-secondary/50 rounded-2xl h-80 flex items-center justify-center border border-border">
-                <div className="text-center">
-                  <MapPin className="w-12 h-12 text-muted-foreground mx-auto mb-4" />
-                  <p className="text-muted-foreground">Map will be displayed here</p>
-                  <p className="text-sm text-muted-foreground">Bulawayo, Zimbabwe</p>
+              <div className="rounded-2xl overflow-hidden border border-border bg-secondary/50">
+                <iframe
+                  title="Map of Bulawayo, Zimbabwe"
+                  src="https://maps.google.com/maps?q=Bulawayo%2C%20Zimbabwe&z=12&output=embed"
+                  className="w-full h-80 block border-0"
+                  loading="lazy"
+                  referrerPolicy="no-referrer-when-downgrade"
+                  allowFullScreen
+                />
+                <div className="flex items-center justify-between gap-3 px-5 py-4 bg-card border-t border-border text-sm">
+                  <span className="flex items-center gap-2 text-foreground">
+                    <MapPin className="w-4 h-4 text-primary" />
+                    Bulawayo, Zimbabwe
+                  </span>
+                  <a
+                    href="https://www.google.com/maps/search/?api=1&query=Bulawayo%2C%20Zimbabwe"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="font-medium text-primary hover:underline"
+                  >
+                    Open in Google Maps
+                  </a>
                 </div>
               </div>
 
@@ -299,6 +318,14 @@ const Contact = () => {
                   </div>
                 </div>
               </div>
+
+              {hasSocialProfiles && (
+                <div className="bg-card rounded-2xl p-8 border border-border">
+                  <h3 className="font-semibold text-foreground">Follow Us</h3>
+                  <p className="text-sm text-muted-foreground mt-1 mb-5">Updates, tips and recent work from the team.</p>
+                  <SocialLinks />
+                </div>
+              )}
 
               <div className="bg-gradient-to-br from-primary/10 to-accent/10 rounded-2xl p-8 border border-primary/20">
                 <h3 className="font-semibold text-foreground mb-3">Which address should I use?</h3>

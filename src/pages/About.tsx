@@ -10,6 +10,8 @@ import kitsLogo from "@/assets/brand/kits-logo-color.webp";
 import kuberLogo from "@/assets/brand/kuber-logo-color.png";
 
 import { Seo } from "@/components/Seo";
+import { SocialLinks } from "@/components/SocialLinks";
+import { hasSocialProfiles } from "@/content/social";
 import { seo } from "@/content/seo";
 const values = [
   {
@@ -280,6 +282,12 @@ const About = () => {
                 <ArrowRight className="w-5 h-5" />
               </Link>
             </Button>
+            {hasSocialProfiles && (
+              <div className="mt-10 flex flex-col items-center gap-4">
+                <p className="text-sm text-white/50">Or follow what we're working on</p>
+                <SocialLinks tone="dark" className="justify-center" />
+              </div>
+            )}
           </motion.div>
         </div>
       </section>
