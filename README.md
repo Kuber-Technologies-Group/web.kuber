@@ -6,6 +6,8 @@ The website for **Kuber Technologies** (www.kuber.co.zw), the trading name of
 Websites, business email, hosting and domains, software development and IT support
 for Zimbabwean businesses.
 
+Empowering Smart Business Growth 
+
 ## Tech stack
 
 - [Vite](https://vitejs.dev/) + React 18 + TypeScript
